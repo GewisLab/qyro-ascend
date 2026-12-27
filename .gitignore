@@ -27,4 +27,14 @@ reports/*.json
 *.tmp
 *.log
 
+# Frozen GoldenPacks & Q-Loop LFS artifacts are explicitly tracked via .gitattributes (Git LFS)
+!golden_packs/
+!golden_packs/**
+!.qloop/
+!.qloop/**/
+!.qloop/**/*.npz
+!.qloop/**/*.pt
+!.qloop/**/*.onnx
+!.qloop/**/*.om
+
 .claude/settings.local.json
