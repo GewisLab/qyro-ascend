@@ -115,7 +115,7 @@ commit b19e83d。
 
 ## 4. 已知偏离
 
-- SuperMimic 采样模式用 `adaptive`（默认的 `return`/`external` PrimebotTech
+- SuperMimic 采样模式用 `adaptive`（默认的 `return`/`external` QyroTech
   的 MotionCommand 不支持）
 - torch 2.7.1 无 `optim.Muon`，SuperMimic 隐藏层退 AdamW
 - SuperMimic 物理仍是 mjlab 的 warp CPU 后端（8 环境 168ms/步），

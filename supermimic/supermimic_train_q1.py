@@ -41,9 +41,9 @@ def _ensure_path() -> None:
             "/workspace/q1-ascend/upstream/supermimic\n"
             "  git clone https://github.com/HybridRobotics/mjlab_research.git "
             "/workspace/q1-ascend/upstream/mjlab_research\n"
-            "  git clone https://atomgit.com/PrimebotTech/mjlab.git "
+            "  git clone https://atomgit.com/QyroTech/mjlab.git "
             "/workspace/q1-ascend/upstream/mjlab\n"
-            "  git clone https://atomgit.com/PrimebotTech/primebot_rl_mjlab.git "
+            "  git clone https://atomgit.com/QyroTech/primebot_rl_mjlab.git "
             "/workspace/q1-ascend/upstream/primebot_rl_mjlab")
 
 
@@ -59,7 +59,7 @@ from motion_loader_adapter import (  # noqa: E402
     install_packed_motion_support,
 )
 
-# 给 PrimebotTech 的 MotionLoader 补上 SuperMimic 要的接口
+# 给 QyroTech 的 MotionLoader 补上 SuperMimic 要的接口
 # （motion_ends / root_*_w / fk / body_state，外加打包目录多动作支持）
 install_packed_motion_support()
 # torch 2.7.1 没有 optim.Muon，fused Adam 也只在 CUDA 上有 —— 等价降级

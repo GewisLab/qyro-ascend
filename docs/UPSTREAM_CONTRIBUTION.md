@@ -2,8 +2,8 @@
 
 ## 目标仓库
 
-- `QyroTech/qyro_rl_mjlab`：Q1 任务、资产与运行入口，优先接收通用设备解析、benchmark schema、parity 工具和 checkpoint 契约。
-- `PrimebotTech/mjlab`：通用框架，仅接收无厂商依赖的小接口改进；新功能先开 issue，并通过 `make test-all` 与 changelog 检查。
+- `QyroTech/primebot_rl_mjlab`（GitHub: `QyroTech/qyro_rl_mjlab`）：Q1 任务、资产与运行入口，优先接收通用设备解析、benchmark schema、parity 工具和 checkpoint 契约。
+- `QyroTech/mjlab`：通用框架，仅接收无厂商依赖的小接口改进；新功能先开 issue，并通过 `make test-all` 与 changelog 检查。
 
 ## 可上游
 
@@ -34,4 +34,4 @@
 - PR #2 已创建并保持 open：`QyroTech/qyro_rl_mjlab#2`，head `e2dc920`。
 - PR 仅导入 `upstream/primebot_rl_mjlab/` 下四个通用文件，已用 Git blob SHA 锁定逐字节一致。
 - Ascend kernel、HCCL、TorchAir、CANN 检测、NPU 物理与性能报告仍保留在本仓库，不进入上游 PR。
-- AtomGit 是唯一发布源；GewisLab GitHub 自有仓库不再镜像。
+- AtomGit 是唯一开发主仓；GitHub `GewisLab/*` 由 GitHub Actions 定期单向镜像；官方 `QyroTech/*` PR/Issue 仅由 Maintainer 控制面提交。

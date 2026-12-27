@@ -8,7 +8,7 @@
 ## 架构：一个事实来源，两个设备栈
 
 ```
-PrimebotTech/primebot_rl_mjlab   ← 官方环境、任务与精度基准
+QyroTech/primebot_rl_mjlab   ← 官方环境、任务与精度基准
         │
         ▼
 q1_ascend/
@@ -111,7 +111,7 @@ Q1_ASCEND_HOME="$PWD" Q1_SMOKE_RUN_DIR="$PWD/../runs/smoke" bash scripts/smoke.s
 资产解析顺序：`Q1_XML` / `Q1_MOTION` 环境变量 > 本机缓存
 `/workspace/q1-ascend/assets/q1/` > `~/primebot_rl_mjlab`。
 parity 对标还需要官方 mjlab + primebot_rl_mjlab 两个 clone，跑前现拉：
-`git clone https://atomgit.com/PrimebotTech/{mjlab,primebot_rl_mjlab}.git /workspace/q1-ascend/upstream/`
+`git clone https://atomgit.com/QyroTech/{mjlab,primebot_rl_mjlab}.git /workspace/q1-ascend/upstream/`
 
 ## 设备解析规则
 
@@ -220,5 +220,5 @@ python -m q1_ascend.tools.accuracy_suite \
 
 ## 上游与致谢
 
-启元 Q1 SDK / URDF / 训练链（`PrimebotTech`）、`mjlab`、`mujoco_warp`、`rsl_rl`。
+启元 Q1 SDK / URDF / 训练链（`QyroTech`）、`mjlab`、`mujoco_warp`、`rsl_rl`。
 配套仓库：`GewisLab/q1-task-bench`（任务清单 + 数据集 + benchmark 协议）。

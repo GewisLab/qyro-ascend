@@ -9,7 +9,7 @@
 
 - 内容：`resolve_device()`（`GMR_DEVICE` 环境变量 > cuda > npu > cpu）+ 4 个脚本去硬编码
 - 验证：本机 910B 上解析到 `npu:0`；FK 张量运算正常
-- 形态：PR 到 `PrimebotTech/GMR`（MIT，改动 <100 行）
+- 形态：PR 到 `QyroTech/GMR`（MIT，改动 <100 行）
 - 注意：此前曾提前提交 PR #1，已按要求关闭；重新提交时附完整验证日志
 
 ### 2. 已提交的对外 issue（均为建设性、带证据）

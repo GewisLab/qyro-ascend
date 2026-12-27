@@ -1,9 +1,9 @@
-"""把 PrimebotTech 的 MotionLoader 适配成 SuperMimic 需要的接口。
+"""把 QyroTech 的 MotionLoader 适配成 SuperMimic 需要的接口。
 
 为什么需要适配
 --------------
 SuperMimic 建在 `HybridRobotics/mjlab_research` 上，它的 MotionLoader 比
-`PrimebotTech/mjlab`（我们锁版能跑的那份）多三样东西：
+`QyroTech/mjlab`（我们锁版能跑的那份）多三样东西：
 
     motion_ends   多动作库的片段边界（searchsorted 用）
     root_*_w      根链路（pelvis）的世界位姿与速度
@@ -29,7 +29,7 @@ mjlab_research 那份用不了：它要新版 mujoco（`mujoco.mjtCtrlInput`，3
 
 多动作怎么进来
 --------------
-PrimebotTech 的 MotionLoader 只吃单文件。多动作走官方
+QyroTech 的 MotionLoader 只吃单文件。多动作走官方
 `mjlab/scripts/pack_motions.py` 的打包目录（`<field>.npy` +
 `motion_ends.npy` + `joint_names.json`），由本模块的
 `install_packed_motion_support()` 给 loader 加上"读打包目录"的能力，
@@ -83,7 +83,7 @@ def read_packed(root: str):
 # ---------------------------------------------------------------- 适配
 def augment_motion_loader(loader, env, body_indexes: torch.Tensor,
                           device: str) -> None:
-    """给 PrimebotTech 的 MotionLoader 补上 SuperMimic 要的属性。"""
+    """给 QyroTech 的 MotionLoader 补上 SuperMimic 要的属性。"""
     # --- motion_ends：单文件就是一条 ---
     total = int(loader.time_step_total)
     if not hasattr(loader, "motion_ends"):
@@ -161,7 +161,7 @@ def install_optimizer_fallback() -> None:
 
 
 def install_packed_motion_support() -> None:
-    """给 PrimebotTech 的 MotionLoader 加"读打包目录"的能力（monkey-patch）。
+    """给 QyroTech 的 MotionLoader 加"读打包目录"的能力（monkey-patch）。
 
     pack_motions.py 的目录格式：`joint_pos.npy` / `joint_vel.npy` /
     `root_pos_w.npy` / `root_quat_w.npy` / `root_lin_vel_w.npy` /

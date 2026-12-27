@@ -3,10 +3,9 @@
 > 当前状态：`QyroTech/qyro_rl_mjlab` issue #1 与 PR #2 已创建并保持 open。
 > PR #2 head：`e2dc92091671335a1c3cac494dfe6523222878cb`。
 > 四个贡献文件与 `upstream/primebot_rl_mjlab/` 本地 bundle 的 Git blob SHA 完全一致。
-> AtomGit 是唯一发布源；GewisLab GitHub 自有仓库不再镜像。
+> AtomGit 是唯一开发主仓；GitHub `GewisLab/*` 由 GitHub Actions 单向镜像。
 >
-> 本机当前缺少 `gh`、GitHub token 与可用 GitHub 直连，因此外部 PR/Issue 更新需用户提供通道；
-> 本轮只更新可审查材料并提交 AtomGit。
+> 云端 NPU 节点仅配置 AtomGit 凭证，不持有 GitHub 凭证；上游 `QyroTech/mjlab` 与 `QyroTech/qyro_rl_mjlab` 的 PR/Issue 统一由 Maintainer 控制面（Mac Mini）提交。
 
 ## 当前 PR #2 范围
 
@@ -23,7 +22,7 @@
 
 ## 1. Issue（先提）：CircularBuffer 的两次强制设备同步
 
-**目标仓库**：`PrimebotTech/mjlab`
+**目标仓库**：`QyroTech/mjlab`
 
 ### 标题
 
@@ -92,13 +91,13 @@ RTX 4080 SUPER，4096 envs，同 iteration 数对比：
 
 ## 2. PR（issue 讨论后再提）：同一个补丁
 
-**目标仓库**：`PrimebotTech/mjlab`，base 分支 `main`
+**目标仓库**：`QyroTech/mjlab`，base 分支 `main`
 
 ### 分支与 commit
 
 ```bash
 # 1) fork（网页或 API）
-gh repo fork PrimebotTech/mjlab
+gh repo fork QyroTech/mjlab
 
 # 2) 本地准备分支（基于上游 HEAD 4a19cb6）
 cd /root/autodl-tmp/repos/mjlab
@@ -136,7 +135,7 @@ MSG
 git push origin perf/circular-buffer-no-sync
 
 # 5) 提 PR
-gh pr create --repo PrimebotTech/mjlab --base main \
+gh pr create --repo QyroTech/mjlab --base main \
   --head <your-user>:perf/circular-buffer-no-sync \
   --title "Avoid two forced device syncs in CircularBuffer (-26.6% iter time @4096 envs)" \
   --body-file <(sed -n '/```markdown/,/```/p' 本文档 | sed '1d;$d')
@@ -194,7 +193,7 @@ mechanism, no config or behaviour change.
 
 ## 3. NPU PR：设备解析规范化
 
-**目标仓库**：`PrimebotTech/primebot_rl_mjlab`
+**目标仓库**：`QyroTech/qyro_rl_mjlab`
 **本地分支**：`ascend/device-param`，1 个 commit 领先上游 main：
 `58b0036 Add Ascend NPU training support via device resolution and sim/policy device split`
 
@@ -208,11 +207,11 @@ ASCEND_RT_VISIBLE_DEVICES → cpu`，与上游 `scripts/train.py` 的
 
 ```bash
 # 该分支从未 push 过，remote 直接指向上游（不是 fork），所以要先建 fork
-gh repo fork PrimebotTech/primebot_rl_mjlab
+gh repo fork QyroTech/qyro_rl_mjlab
 cd /root/autodl-tmp/repos/primebot_rl_mjlab
 git remote add fork https://github.com/<your-user>/primebot_rl_mjlab.git
 git push fork ascend/device-param
-gh pr create --repo PrimebotTech/primebot_rl_mjlab --base main \
+gh pr create --repo QyroTech/qyro_rl_mjlab --base main \
   --head <your-user>:ascend/device-param \
   --title "Ascend NPU: device resolution + sim/policy device split"
 ```
@@ -224,7 +223,7 @@ gh pr create --repo PrimebotTech/primebot_rl_mjlab --base main \
 
 ## 4. 可选的 Issue：Q1 的 `ee_body_pos` 阈值对大幅度动作库过紧
 
-**目标仓库**：`PrimebotTech/primebot_rl_mjlab`（或 mjlab，取决于该配置归属）
+**目标仓库**：`QyroTech/qyro_rl_mjlab`（或 mjlab，取决于该配置归属）
 
 素材（全部实测，见 `q1-task-bench/reports/lafan1_motion_difficulty_ranking.md`）：
 

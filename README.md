@@ -10,7 +10,7 @@ MJCF/URDF 资产来自启元官方仓库（仅引用不分发）。
 本仓库是 GewisLab Q1 技术栈的**任务、数据与异构执行中枢**：
 
 ```text
-PrimebotTech/primebot_rl_mjlab  ← 官方 Q1 任务、资产与精度参考
+QyroTech/primebot_rl_mjlab  ← 官方 Q1 任务、资产与精度参考
             │
             ▼
 GewisLab/q1-task-bench          ← 任务/数据/benchmark + Ascend 训练、推理、物理算子
@@ -52,8 +52,8 @@ GewisLab/q1-docker              ← 可复现镜像与运行编排（独立仓�
 
 ```bash
 # 1. 准备官方 Q1 栈（上游，不建 fork）
-git clone https://atomgit.com/PrimebotTech/primebot_rl_mjlab.git
-git clone https://atomgit.com/PrimebotTech/mjlab.git
+git clone https://atomgit.com/QyroTech/primebot_rl_mjlab.git
+git clone https://atomgit.com/QyroTech/mjlab.git
 
 # 2. 安装 Ascend 运行时
 cd ascend
@@ -89,8 +89,8 @@ q1-ascend-physics-bench --output reports/physics_benchmark.json
 ## 上游协作
 
 - Issue / PR 走**临时 fork** 流程：`ag-cli repo fork` → 修改 → PR → 合并后删除 fork
-- 当前进行中：`QyroTech/qyro_rl_mjlab` issue #1（DevicePlan 提案）+ PR #2（vendor-neutral device/benchmark/parity bundle）
-- AtomGit 是唯一发布源；GitHub 仅用于启元上游 PR/Issue，不同步 GewisLab 自有仓库。
+- 当前进行中：AtomGit `QyroTech/primebot_rl_mjlab#1,#2` & GitHub `QyroTech/qyro_rl_mjlab#1` + PR `#2`（vendor-neutral device/benchmark/parity bundle）
+- AtomGit 是唯一开发主仓；GitHub `GewisLab/*` 由 GitHub Actions 定期镜像；官方 `QyroTech/*` PR/Issue 仅由 Maintainer 控制面提交。
 
 ## 许可
 

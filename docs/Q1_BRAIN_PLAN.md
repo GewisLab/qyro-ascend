@@ -95,7 +95,7 @@ body_lin_vel_w [T,26,3]、body_ang_vel_w [T,26,3]
 
 ```
 BVH 文件
-   │  GMR（PrimebotTech/GMR，已支持 --robot q1）
+   │  GMR（QyroTech/GMR，已支持 --robot q1）
    ▼
 Q1 T-pose IK 重定向（GMR 的 IK 配置生成）
    │  scripts/bvh_to_robot.py --format lafan1 --robot q1
@@ -220,7 +220,7 @@ python benchmark.py --task Q1-Tracking-No-State-Estimation --device npu:0 --epis
 
 | 项 | 状态 |
 |---|---|
-| `PrimebotTech/primebot_rl_mjlab#1`（NPU 后端讨论） | open，等回复 |
+| `QyroTech/primebot_rl_mjlab#1`（NPU 后端讨论） | open，等回复 |
 | PR #1（`ascend/device-param` 设备抽象，53+/11-） | open，等 review |
 
 ### 可以提的（按价值排序）
@@ -272,7 +272,7 @@ python benchmark.py --task Q1-Tracking-No-State-Estimation --device npu:0 --epis
 | 一键环境 | `GewisLab/q1-docker`（四变体 + CI/CD） |
 | 任务与评测 | `GewisLab/q1-task-bench`（任务清单/数据集/benchmark/报告） |
 | 设备抽象与 NPU | `GewisLab/primebot-ascend`（devices/benchmark/sim2sim） |
-| 官方栈 | `PrimebotTech/primebot_rl_mjlab` + `mjlab`（只读引用，临时 fork 提 PR） |
+| 官方栈 | `QyroTech/primebot_rl_mjlab` + `mjlab`（只读引用，临时 fork 提 PR） |
 | 数据 | `/autodl-fs/data/datasets/`（227MB 已下载） |
 
 ---

@@ -1,7 +1,7 @@
 # Upstream contribution bundle
 
 This directory contains vendor-neutral code proposed for
-`PrimebotTech/primebot_rl_mjlab`. It is not installed by `q1-ascend` and does not
+`QyroTech/primebot_rl_mjlab`. It is not installed by `q1-ascend` and does not
 modify the upstream working tree.
 
 ## Proposed files

@@ -1,6 +1,6 @@
 # 上游仓库档案
 
-`upstream/` 下的 9 个仓库，全部从 AtomGit `PrimebotTech` 拉取（`--depth 1`）。
+`upstream/` 下的 9 个仓库，全部从 AtomGit `QyroTech` 拉取（`--depth 1`）。
 需要提交 patch 时对目标仓库 `git fetch --unshallow`。
 
 ## 会提 PR 的（对应 GewisLab 的 fork）
@@ -45,7 +45,7 @@ GitHub 侧另有 `primebot-t1-sdk`、`primebot-t1-urdf`、`primebot-q1-diy-shell
 
 ## AtomGit 上不属于启元的仓库
 
-PrimebotTech 组织下还有 5 个**社区贡献者**的技能仓库，不是启元官方的，
+QyroTech 组织下还有 5 个**社区贡献者**的技能仓库，不是启元官方的，
 引用时注意归属：`carry-clothes`、`didi_taxi_agent`、`luobodun_game`、
 `robot_video_call`、`weather_forecast`。
 

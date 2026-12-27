@@ -3,8 +3,8 @@
 #
 # 启元官方仓库未附 LICENSE，因此这里只做"本机缓存 + 环境变量引用"，
 # 不把资产提交进任何对外仓库。上游地址：
-#   https://atomgit.com/PrimebotTech/primebot_rl_mjlab.git
-#   https://github.com/PrimebotTech/primebot_rl_mjlab.git
+#   https://atomgit.com/QyroTech/primebot_rl_mjlab.git
+#   https://github.com/QyroTech/qyro_rl_mjlab.git
 #
 # 用法：
 #   bash scripts/sync_assets.sh            # 增量同步（幂等）
@@ -13,7 +13,7 @@ set -euo pipefail
 
 ASSETS_DIR="${ASSETS_DIR:-/workspace/q1-ascend/assets/q1}"
 UPSTREAM_DIR="${UPSTREAM_DIR:-/workspace/q1-ascend/upstream/primebot_rl_mjlab}"
-REMOTE="${Q1_UPSTREAM_REMOTE:-https://atomgit.com/PrimebotTech/primebot_rl_mjlab.git}"
+REMOTE="${Q1_UPSTREAM_REMOTE:-https://atomgit.com/QyroTech/primebot_rl_mjlab.git}"
 
 mkdir -p "$ASSETS_DIR"
 

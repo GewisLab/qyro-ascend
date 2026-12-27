@@ -1,7 +1,7 @@
 # Q1 任务定义
 
 **只收录 Q1（启元探索版）能做的任务**。环境与 MDP 实现以上游
-`PrimebotTech/primebot_rl_mjlab` 为唯一事实来源，本目录只放：
+`QyroTech/primebot_rl_mjlab` 为唯一事实来源，本目录只放：
 任务清单、Q1 专属配置覆盖、以及新增任务的配置代码。
 
 ## Q1 本体参数（配置时的事实基准）

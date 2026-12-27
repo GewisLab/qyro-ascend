@@ -11,7 +11,7 @@ Task definitions, motion datasets and a unified benchmark for the **Q1 (QYRO Q1)
 This repository is the **tasks, data and heterogeneous-execution hub** of the GewisLab Q1 stack:
 
 ```text
-PrimebotTech/primebot_rl_mjlab  ← official Q1 tasks, assets and precision reference
+QyroTech/primebot_rl_mjlab  ← official Q1 tasks, assets and precision reference
             │
             ▼
 GewisLab/q1-task-bench          ← tasks / data / benchmark + Ascend training, inference, physics ops
@@ -53,8 +53,8 @@ Aligned with mjlab's official `scripts/benchmarks/generate_report.py`:
 
 ```bash
 # 1. Prepare the official Q1 stack (upstream, no long-lived fork)
-git clone https://atomgit.com/PrimebotTech/primebot_rl_mjlab.git
-git clone https://atomgit.com/PrimebotTech/mjlab.git
+git clone https://atomgit.com/QyroTech/primebot_rl_mjlab.git
+git clone https://atomgit.com/QyroTech/mjlab.git
 
 # 2. Install the Ascend runtime
 cd ascend
@@ -90,7 +90,7 @@ See `datasets/README.md` for details.
 ## Upstream collaboration
 
 - Issue/PR flow uses a **temporary fork**: `ag-cli repo fork` → modify → PR → delete fork after merge
-- In progress: PrimebotTech/primebot_rl_mjlab#1 (device abstraction discussion) + PR#1
+- In progress: AtomGit `QyroTech/primebot_rl_mjlab#1,#2` & GitHub `QyroTech/qyro_rl_mjlab#1` + PR `#2`
 
 ## License
 

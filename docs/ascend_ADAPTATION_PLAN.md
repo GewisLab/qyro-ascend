@@ -67,7 +67,7 @@ RSL-RL 训练器是纯 torch，torch_npu 直接可用。
   remote `primebot` 已配置 —— fork 工作流完好，无需重建。
 - `GewisLab/primebot-ascend`：统一入口仓库，本文件所在。
 - 第一个 PR 建议：GMR `cuda:0` → 设备参数化（4 个脚本 9 处，MIT 许可，最浅）。
-- issue 方向（PrimebotTech 三个仓库 issue 区目前全空）：
+- issue 方向（QyroTech 三个仓库 issue 区目前全空）：
   1. q1-sdk：补 LICENSE（无证仓库对外部贡献者是硬障碍）；
   2. primebot_rl_mjlab：train.py 设备抽象 PR 预告（先 issue 后 PR 的礼节）；
   3. mjlab：CPU 后端训练可行性 + 本组实测数据回帖。

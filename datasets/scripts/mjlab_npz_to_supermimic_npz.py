@@ -3,7 +3,7 @@
 
 两份 MotionLoader 的字段约定不同
 --------------------------------
-- `PrimebotTech/primebot_rl_mjlab` 的 MotionLoader 读
+- `QyroTech/primebot_rl_mjlab` 的 MotionLoader 读
   `joint_pos / joint_vel / body_pos_w / body_quat_w / body_lin_vel_w / body_ang_vel_w`
   （26 个 body 的世界位姿），reward 直接用 body 项
 - `HybridRobotics/mjlab_research` 的 MotionLoader（SuperMimic 依赖的那份）

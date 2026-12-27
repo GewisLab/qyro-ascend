@@ -100,12 +100,12 @@ tracking 任务的补充动作，但需先转成 mjlab 的 npz 格式（见 `scr
 结构：`fps`、`joint_pos [T,22]`、`joint_vel [T,22]`、`body_pos_w [T,26,3]`、
 `body_quat_w [T,26,4]`、`body_lin_vel_w [T,26,3]`、`body_ang_vel_w [T,26,3]`。
 
-来源：`PrimebotTech/primebot_rl_mjlab` 的 `src/assets/motions/q1/`（仅引用）。
+来源：`QyroTech/primebot_rl_mjlab` 的 `src/assets/motions/q1/`（仅引用）。
 
 ## 4. 社区重定向数据集（候选）
 
 LAFAN1 系列在 HuggingFace 上有多个 Q1/人形重定向版本，可用 GMR
-（`PrimebotTech/GMR`，已支持 Q1）做本体适配后扩充动作库：
+（`QyroTech/GMR`，已支持 Q1）做本体适配后扩充动作库：
 
 | 数据集 | 说明 |
 |---|---|
