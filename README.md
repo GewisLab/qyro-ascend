@@ -16,7 +16,7 @@ QyroTech/primebot_rl_mjlab  ← 官方 Q1 任务、资产与精度参考
 GewisLab/q1-task-bench          ← 任务/数据/benchmark + Ascend 训练、推理、物理算子
             │
             ▼
-GewisLab/q1-docker              ← 可复现镜像与运行编排（独立仓库）
+GewisLab/qyro-env                ← 无 Docker 一键环境配置与自检（原 q1-docker）
 ```
 
 `ascend/` 是 Ascend 专属实现；通用设备抽象、benchmark schema 和精度工具按小 PR 向上游贡献。

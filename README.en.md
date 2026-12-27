@@ -17,7 +17,7 @@ QyroTech/primebot_rl_mjlab  ← official Q1 tasks, assets and precision referenc
 GewisLab/q1-task-bench          ← tasks / data / benchmark + Ascend training, inference, physics ops
             │
             ▼
-GewisLab/q1-docker              ← reproducible images and runtime orchestration (separate repo)
+GewisLab/qyro-env                ← No-Docker one-command env bootstrap & doctor (renamed from q1-docker)
 ```
 
 `ascend/` contains Ascend-specific implementations; generic device abstraction, benchmark schema and parity tools are contributed upstream as small PRs.

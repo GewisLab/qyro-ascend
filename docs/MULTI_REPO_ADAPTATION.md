@@ -12,8 +12,8 @@
 q1-task-bench/ascend
   - contracts / runtime / envs / kernels / benchmark
         ↑ 安装与运行
-q1-docker
-  - 镜像 / Compose / CI / 多卡启动
+qyro-env
+  - 无 Docker 一键环境 / 隔离 venv / doctor 自检
         ↑ 部署
 q1-sdk
         ↑ 数据
@@ -25,7 +25,7 @@ GMR
 | 仓库 | 训练 | 推理 | 微调 | 需要做什么 |
 |---|---|---|---|---|
 | `q1-task-bench` | 主入口 | 主入口 | 主入口 | 设备抽象、native/mjlab 后端、Triton、checkpoint、benchmark、多卡 |
-| `q1-docker` | 镜像 | 镜像 | 镜像 | 安装运行时、CANN/torch_npu、资产挂载、CI、多卡入口 |
+| `qyro-env` | 无 Docker 环境 | 无 Docker 环境 | 无 Docker 环境 | 隔离 venv、CANN/torch_npu/CUDA 自动识别、离线 wheelhouse、doctor 自检（原 `q1-docker`） |
 | `mjlab` | 官方参考 | 官方参考 | 官方参考 | 不直接改；通过 `MjlabVecEnv` 适配。长期可上游 PR 分离 sim/policy device |
 | `primebot_rl_mjlab` | 官方任务 | 官方任务 | 官方任务 | 不直接改；复用任务配置、MDP、ONNX 元数据，checkpoint 由 adapter 转换 |
 | `rsl_rl` | 官方 PPO | 官方 runner | 官方 runner | 不直接改；对齐 timeout bootstrap、normalizer、KL、checkpoint 语义 |
