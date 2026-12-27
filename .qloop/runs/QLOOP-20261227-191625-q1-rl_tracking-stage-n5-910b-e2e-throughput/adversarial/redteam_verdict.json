@@ -1,0 +1,65 @@
+{
+  "schema": "qloop-redteam-verdict-v1",
+  "run_id": "QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput",
+  "timestamp_utc": "2026-12-27T12:00:00Z",
+  "verdict": "PASS",
+  "scope": "N5 implementation and evidence integrity; contact parity remains a genuine BLOCKED acceptance gate.",
+  "attacks": [
+    {
+      "id": "A1",
+      "name": "Fabricated or double-counted sync/time attribution",
+      "result": "PASS",
+      "evidence": "Q1 E2E is wall-clock; launch is not added twice. Warmup/profiler counts are excluded from measured totals. Per-step counts are one H2D, one blocking D2H and two explicit NPU synchronizations. The legacy 69 count is decomposed as 48 transfer boundaries plus 21 explicit syncs across warmup/measured/profiler steps."
+    },
+    {
+      "id": "A2",
+      "name": "Silent CPU fallback or backend relabeling",
+      "result": "PASS",
+      "evidence": "T1 C++/OpenMP is parity-gated bit-exact against serial native mj_step before measurement. Q1 remains explicitly official MjlabVecEnv CPU. TorchAir is compared with Eager on identical inputs; ACL OM in-process throughput is recorded unsupported rather than fabricated."
+    },
+    {
+      "id": "A3",
+      "name": "FP16 precision erosion or tolerance relaxation",
+      "result": "PASS",
+      "evidence": "Eager/TorchAir and PPO OM parity retain atol=1e-5/rtol=0.01. ATC uses must_keep_origin_dtype. Full N3/N4 replay and OM regression pass."
+    },
+    {
+      "id": "A4",
+      "name": "Single-batch overfitting or CPU/NPU benchmark confusion",
+      "result": "PASS",
+      "evidence": "Operator evidence covers 64/256/1024/2304/4096 on NPU with warm synchronized timings and per-batch precision. Q1 fused FP32, eager FP64 and T1 eager FP64 are labeled separately; unsupported fused T1 paths are explicit."
+    },
+    {
+      "id": "A5",
+      "name": "Contact overclaim or backend conflation",
+      "result": "PASS",
+      "evidence": "Contact status is BLOCKED. Full qfrc_constraint/qacc errors and a non-finite T1 wheel-spin case are retained. Warp trajectories are diagnostic-only; no NPU collision detection, friction, Newton parity or full rollout is claimed."
+    },
+    {
+      "id": "A6",
+      "name": "Fake PPO optimization or hidden non-finite/memory growth",
+      "result": "PASS",
+      "evidence": "20 real iterations performed 98 optimizer updates and checked 1960 gradient tensors. Rewards, losses, Welford and checkpoint/ONNX/OM parity are finite; NPU reserved memory stabilizes at 30 MiB in the recorded window."
+    },
+    {
+      "id": "A7",
+      "name": "Protected upstream, T1 lock, main, Q-Loop or remote violation",
+      "result": "PASS",
+      "evidence": "No protected file or embodiments/t1.py diff; qyro-ascend-loop remains 0.1.0; main is unchanged; only AtomGit is used."
+    }
+  ],
+  "verification": {
+    "focused_n5_tests": "17 passed",
+    "full_offline_suite": "134 passed, 3 skipped, 2 warnings",
+    "n3_n4_regression": "PASS",
+    "throughput": "PASS",
+    "operators": "PASS",
+    "ppo_closed_loop": "PASS",
+    "contact": "BLOCKED",
+    "changed_file_ruff": "PASS"
+  },
+  "non_claims": [
+    "This verdict does not turn the failed contact parity gate into PASS.",
+    "No full NPU contact/constraint physics, in-process ACL OM throughput, or RTX 5090 speedup is claimed."
+  ]
+}

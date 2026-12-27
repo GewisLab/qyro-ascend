@@ -1,0 +1,2765 @@
+{
+  "schema": "n5-contact-v1",
+  "generated_at_utc": "2026-12-27T11:30:28.864657+00:00",
+  "device": "npu:0",
+  "device_name": "Ascend910_9382",
+  "status": "BLOCKED",
+  "frames": [
+    20,
+    100,
+    500
+  ],
+  "frame_indexing": "Frozen capture frame 20/100/500 corresponds to zero-based NPZ row 19/99/499.",
+  "scene_provenance": {
+    "q1_xml": "/workspace/q1/repos/primebot_rl_mjlab/src/assets/robots/q1_v3/xml/q1_v3_mc_without_scene.xml",
+    "t1_scene_xml": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/t1_plane_scene.xml",
+    "t1_base_xml_sha256": "9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267",
+    "t1_scene_derivation": "Same plane size, rgba, timestep and pinned T1-V2 include as capture_t1_golden_pack_6d.prepare_t1_scene_xml; compiler meshdir only relocates asset lookup to the evidence directory."
+  },
+  "non_claims": [
+    "No NPU collision detection, broadphase/narrowphase, friction cone, friction-loss, equality, or full mj_step is claimed.",
+    "MuJoCo CPU is authoritative for collision/efc extraction and same-state reference forces/acceleration.",
+    "Warp CPU/CUDA trajectories are diagnostic-only and cannot change the NPU parity verdict.",
+    "This is teacher-forced same-state validation, not a closed-loop or full rollout.",
+    "The projected-gradient solver does not implement MuJoCo efc_R regularization or its Newton solver."
+  ],
+  "embodiments": {
+    "q1": {
+      "status": "BLOCKED",
+      "frames": [
+        {
+          "scenario": "d3_policy",
+          "frame": 20,
+          "frozen_index": 19,
+          "ncon": 3,
+          "nefc": 12,
+          "finite": true,
+          "contact_normal_rows": 3,
+          "contact_friction_rows": 9,
+          "limit_rows": 0,
+          "selected_rows": 3,
+          "regularization_max_abs": 0.05960965602955778,
+          "cpu_mj_forward_s": 0.00013180985115468502,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 11.626150582288385,
+              "rmse": 3.5394264993782154,
+              "max_scaled_error": 392924.5737836311,
+              "failed_elements": 18,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 303.45943503401486,
+              "rmse": 77.52996299951894,
+              "max_scaled_error": 232.54086816663,
+              "failed_elements": 13,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 278.8119522897732,
+              "rmse": 72.84614585319527,
+              "max_scaled_error": 232.10497658432584,
+              "failed_elements": 15,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 8.778305125345078,
+              "rmse": 2.957020800209473,
+              "max_scaled_error": 392924.5737836311,
+              "failed_elements": 17,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 18.17353637229332,
+              "rmse": 11.811686225354686,
+              "max_scaled_error": 939523.1246948241,
+              "failed_elements": 2,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 67.70227577152407,
+              "rmse": 45.499474763217655,
+              "max_scaled_error": 6243.764286647116,
+              "failed_elements": 3,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 66.61895751953125,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 287.54266323573654,
+              "rmse": 67.75027601775932,
+              "max_scaled_error": 350.9682467260736,
+              "failed_elements": 12,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 0.00027775971102528274,
+            "mujoco_complementarity_max_abs": 19.687723655360763,
+            "npu_contact_complementarity_max_abs": 0.00027775971102528274,
+            "npu_limit_residual_max_abs": 0.0,
+            "friction_contribution_norm": 3.947710029494285
+          }
+        },
+        {
+          "scenario": "d3_policy",
+          "frame": 100,
+          "frozen_index": 99,
+          "ncon": 1,
+          "nefc": 4,
+          "finite": true,
+          "contact_normal_rows": 1,
+          "contact_friction_rows": 3,
+          "limit_rows": 0,
+          "selected_rows": 1,
+          "regularization_max_abs": 0.05225749601360936,
+          "cpu_mj_forward_s": 7.430999539792538e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 10.98132822607476,
+              "rmse": 2.920655248203871,
+              "max_scaled_error": 51766.27841656511,
+              "failed_elements": 12,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 146.2026684865889,
+              "rmse": 39.06523062694739,
+              "max_scaled_error": 124.10465875499183,
+              "failed_elements": 9,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 14.037825390904317,
+              "rmse": 3.0953171180882038,
+              "max_scaled_error": 7.237147083876454,
+              "failed_elements": 2,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 0.8627712726593018,
+              "rmse": 0.21825673895315761,
+              "max_scaled_error": 86277.12726593018,
+              "failed_elements": 11,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 0.8627712726593018,
+              "rmse": 0.8627712726593018,
+              "max_scaled_error": 86277.12726593018,
+              "failed_elements": 1,
+              "elements": 1,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 30.09665641058051,
+              "rmse": 30.09665641058051,
+              "max_scaled_error": 99.99667748217216,
+              "failed_elements": 1,
+              "elements": 1,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 0.0,
+            "npu_force_min": 0.8627712726593018,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 28.07552655241821,
+              "rmse": 6.190772944683545,
+              "max_scaled_error": 15.603465906186361,
+              "failed_elements": 3,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 0.0,
+            "mujoco_complementarity_max_abs": 0.0,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 0.0,
+            "friction_contribution_norm": 16.342362085001263
+          }
+        },
+        {
+          "scenario": "d3_policy",
+          "frame": 500,
+          "frozen_index": 499,
+          "ncon": 2,
+          "nefc": 8,
+          "finite": true,
+          "contact_normal_rows": 2,
+          "contact_friction_rows": 6,
+          "limit_rows": 0,
+          "selected_rows": 2,
+          "regularization_max_abs": 0.09670569730365955,
+          "cpu_mj_forward_s": 7.663015276193619e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 25.58141787640839,
+              "rmse": 6.04893942480818,
+              "max_scaled_error": 99.99609106533701,
+              "failed_elements": 18,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 363.61029900791266,
+              "rmse": 92.23053198199788,
+              "max_scaled_error": 104.1007293811651,
+              "failed_elements": 21,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 194.46994226625884,
+              "rmse": 51.46982271230465,
+              "max_scaled_error": 93.7306089311721,
+              "failed_elements": 19,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 14.289532794717624,
+              "rmse": 3.4856616575825883,
+              "max_scaled_error": 99.9930023602733,
+              "failed_elements": 17,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 12.623997753484472,
+              "rmse": 9.003869341942844,
+              "max_scaled_error": 99.99207920651133,
+              "failed_elements": 2,
+              "elements": 2,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 68.03352635534037,
+              "rmse": 48.24606732307859,
+              "max_scaled_error": 5643.9104424622,
+              "failed_elements": 2,
+              "elements": 2,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 66.82909393310547,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": true,
+              "finite": true,
+              "max_abs": 0.0008064518024184508,
+              "rmse": 0.00025179653729017084,
+              "max_scaled_error": 0.000557187428938792,
+              "failed_elements": 0,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 0.0,
+            "mujoco_complementarity_max_abs": 15.204752192517196,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 0.0,
+            "friction_contribution_norm": 15.584871964750025
+          }
+        },
+        {
+          "scenario": "d4_adversarial",
+          "frame": 20,
+          "frozen_index": 19,
+          "ncon": 3,
+          "nefc": 12,
+          "finite": true,
+          "contact_normal_rows": 3,
+          "contact_friction_rows": 9,
+          "limit_rows": 0,
+          "selected_rows": 3,
+          "regularization_max_abs": 0.09518071664181803,
+          "cpu_mj_forward_s": 7.998012006282806e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 36.875393736726885,
+              "rmse": 8.727984997334048,
+              "max_scaled_error": 700289.4679820314,
+              "failed_elements": 18,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 397.7985263935954,
+              "rmse": 133.1974589148222,
+              "max_scaled_error": 1584.9378282958246,
+              "failed_elements": 20,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 170.3937236849531,
+              "rmse": 41.38300434633528,
+              "max_scaled_error": 42.60101102493511,
+              "failed_elements": 16,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 11.671490669250488,
+              "rmse": 2.9800040674831516,
+              "max_scaled_error": 1167149.0669250488,
+              "failed_elements": 11,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 11.671490669250488,
+              "rmse": 6.738538279735975,
+              "max_scaled_error": 1167149.0669250488,
+              "failed_elements": 1,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 71.14150539365441,
+              "rmse": 41.85763866525248,
+              "max_scaled_error": 99.99859973253594,
+              "failed_elements": 3,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 36.506813049316406,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 340.78735574662073,
+              "rmse": 82.76599284247816,
+              "max_scaled_error": 148.43983521467908,
+              "failed_elements": 16,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 4.452320354175754e-05,
+            "mujoco_complementarity_max_abs": 0.0,
+            "npu_contact_complementarity_max_abs": 4.452320354175754e-05,
+            "npu_limit_residual_max_abs": 0.0,
+            "friction_contribution_norm": 57.547451035084904
+          }
+        },
+        {
+          "scenario": "d4_adversarial",
+          "frame": 100,
+          "frozen_index": 99,
+          "ncon": 2,
+          "nefc": 8,
+          "finite": true,
+          "contact_normal_rows": 2,
+          "contact_friction_rows": 6,
+          "limit_rows": 0,
+          "selected_rows": 2,
+          "regularization_max_abs": 0.09536361875298381,
+          "cpu_mj_forward_s": 7.08999577909708e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 38.35051895340678,
+              "rmse": 12.109498836935272,
+              "max_scaled_error": 3502253.175666055,
+              "failed_elements": 18,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 793.0364688184904,
+              "rmse": 216.2129215827499,
+              "max_scaled_error": 320.62467761672,
+              "failed_elements": 21,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 793.116484968319,
+              "rmse": 207.2437018360828,
+              "max_scaled_error": 320.55332744033285,
+              "failed_elements": 19,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 58.37088394165039,
+              "rmse": 14.808454160403956,
+              "max_scaled_error": 5837088.394165038,
+              "failed_elements": 11,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 58.37088394165039,
+              "rmse": 41.274447858993945,
+              "max_scaled_error": 5837088.394165038,
+              "failed_elements": 1,
+              "elements": 2,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 168.30309082188083,
+              "rmse": 119.27679543033189,
+              "max_scaled_error": 99.99940923718309,
+              "failed_elements": 2,
+              "elements": 2,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 29.492231369018555,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 1586.2329002847337,
+              "rmse": 414.4873858732009,
+              "max_scaled_error": 4172.328809277937,
+              "failed_elements": 19,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 0.00033400088432244956,
+            "mujoco_complementarity_max_abs": 0.0,
+            "npu_contact_complementarity_max_abs": 0.00033400088432244956,
+            "npu_limit_residual_max_abs": 0.0,
+            "friction_contribution_norm": 27.49215650058037
+          }
+        },
+        {
+          "scenario": "d4_adversarial",
+          "frame": 500,
+          "frozen_index": 499,
+          "ncon": 2,
+          "nefc": 9,
+          "finite": true,
+          "contact_normal_rows": 2,
+          "contact_friction_rows": 6,
+          "limit_rows": 1,
+          "selected_rows": 3,
+          "regularization_max_abs": 3.84061571721419,
+          "cpu_mj_forward_s": 6.70100562274456e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 24.954918919690584,
+              "rmse": 6.450383103083291,
+              "max_scaled_error": 340494.99765677634,
+              "failed_elements": 18,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 471.0234973685947,
+              "rmse": 131.7243688632582,
+              "max_scaled_error": 167.48378534240737,
+              "failed_elements": 18,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 280.7381540403902,
+              "rmse": 79.95636948185866,
+              "max_scaled_error": 1732.349981764805,
+              "failed_elements": 20,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 8.77356096534713,
+              "rmse": 2.7930045305698843,
+              "max_scaled_error": 340494.99765677634,
+              "failed_elements": 17,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 18.162120306777794,
+              "rmse": 11.804062302803999,
+              "max_scaled_error": 938855.9341430663,
+              "failed_elements": 2,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 101.29598670683555,
+              "rmse": 60.71651296848264,
+              "max_scaled_error": 5970.209391912064,
+              "failed_elements": 3,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 135.13580322265625,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 297.3306253409546,
+              "rmse": 73.89358251555488,
+              "max_scaled_error": 44.76167442744662,
+              "failed_elements": 13,
+              "elements": 28,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 3.5814511647913605e-05,
+            "mujoco_complementarity_max_abs": 30.79733824816688,
+            "npu_contact_complementarity_max_abs": 3.5814511647913605e-05,
+            "npu_limit_residual_max_abs": 135.13580322265625,
+            "friction_contribution_norm": 22.137183585118407
+          }
+        }
+      ],
+      "failure_summary": {
+        "nonfinite_frames": [],
+        "full_qfrc_max_abs_range": [
+          10.98132822607476,
+          38.35051895340678
+        ],
+        "full_qacc_max_abs_range": [
+          146.2026684865889,
+          793.0364688184904
+        ]
+      },
+      "solver": {
+        "function": "projected_gradient_contact_npu",
+        "iterations": 512,
+        "dtype": "float32",
+        "rows": "MuJoCo-selected normal contact rows then active joint-limit rows",
+        "limit_row_sign": "flipped so nonnegative multipliers share the normal-contact convention",
+        "regularization_in_solver": false,
+        "friction_rows_in_solver": false,
+        "npu_wall_s_including_sync": 0.372751260176301,
+        "npu_peak_memory_mib": 16.046875
+      },
+      "diagnostic_only": {
+        "warp_cpu_vs_native": {
+          "qpos": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 0.9051321623104815,
+            "rmse": 0.2024297944770748,
+            "max_scaled_error": 5381.304238216053,
+            "failed_elements": 83,
+            "elements": 87,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qvel": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 27.06934744916381,
+            "rmse": 4.3994935034478235,
+            "max_scaled_error": 1653.1102437740224,
+            "failed_elements": 84,
+            "elements": 84,
+            "atol": 1e-05,
+            "rtol": 0.01
+          }
+        },
+        "warp_cuda_vs_native": {
+          "qpos": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 0.9054401693123584,
+            "rmse": 0.2024491513695827,
+            "max_scaled_error": 5381.471348844793,
+            "failed_elements": 83,
+            "elements": 87,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qvel": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 26.935141154150383,
+            "rmse": 4.383054829711819,
+            "max_scaled_error": 1648.9581819736707,
+            "failed_elements": 84,
+            "elements": 84,
+            "atol": 1e-05,
+            "rtol": 0.01
+          }
+        }
+      },
+      "cpu_time_disclosure": {
+        "mj_forward_calls": 6,
+        "total_s": 0.000500640133395791,
+        "scope": "CPU collision/constraint row extraction and reference solves only; no CPU/NPU rollout."
+      },
+      "teacher_forcing": "Frozen native D3/D4 qpos/qvel at stored rows 19/99/499; Q1 uses zero ctrl because recorded qacc and saved post-step qvel are not simultaneous; T1 uses the frozen scenario torque. One CPU mj_forward supplies each same-state oracle."
+    },
+    "t1": {
+      "status": "BLOCKED",
+      "frames": [
+        {
+          "scenario": "d3_pd_hold",
+          "frame": 20,
+          "frozen_index": 19,
+          "ncon": 1,
+          "nefc": 6,
+          "finite": true,
+          "contact_normal_rows": 1,
+          "contact_friction_rows": 3,
+          "limit_rows": 2,
+          "selected_rows": 3,
+          "regularization_max_abs": 7.077020397172666,
+          "cpu_mj_forward_s": 0.00020768004469573498,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 57.35228934386721,
+              "rmse": 15.055348567763515,
+              "max_scaled_error": 189.83734970548505,
+              "failed_elements": 8,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 35.32126495196822,
+              "rmse": 13.07288761832207,
+              "max_scaled_error": 1257.2799561781662,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 25.339097507196136,
+              "rmse": 10.51233858242506,
+              "max_scaled_error": 200.84155292759158,
+              "failed_elements": 18,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 5.2605228645817,
+              "rmse": 2.063819112255789,
+              "max_scaled_error": 189.83734970548505,
+              "failed_elements": 7,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 5.2605228645817,
+              "rmse": 4.484764705394448,
+              "max_scaled_error": 189.83734970548505,
+              "failed_elements": 3,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 11.334930013737912,
+              "rmse": 8.072281882263017,
+              "max_scaled_error": 7026.354833877411,
+              "failed_elements": 3,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 5.782726287841797,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 291.4377867706989,
+              "rmse": 102.4662045988545,
+              "max_scaled_error": 211.94822507122706,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 5.640820745611563e-06,
+            "mujoco_complementarity_max_abs": 18.15463538106141,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 3.814697265625e-06,
+            "friction_contribution_norm": 64.53256448040119
+          }
+        },
+        {
+          "scenario": "d3_pd_hold",
+          "frame": 100,
+          "frozen_index": 99,
+          "ncon": 6,
+          "nefc": 27,
+          "finite": true,
+          "contact_normal_rows": 6,
+          "contact_friction_rows": 18,
+          "limit_rows": 3,
+          "selected_rows": 9,
+          "regularization_max_abs": 7.077020397172666,
+          "cpu_mj_forward_s": 0.00010664993897080421,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 153.20668148057064,
+              "rmse": 34.45406468320053,
+              "max_scaled_error": 231.98742924718488,
+              "failed_elements": 17,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 49.79872045678218,
+              "rmse": 21.694393459746205,
+              "max_scaled_error": 6853.556236532227,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 474.7434772785882,
+              "rmse": 119.41704024946401,
+              "max_scaled_error": 744.9946086519182,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 46.16899490401305,
+              "rmse": 14.72301805378097,
+              "max_scaled_error": 233.50375449763186,
+              "failed_elements": 16,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 13.24301243979148,
+              "rmse": 7.84352169047899,
+              "max_scaled_error": 163.7939175322352,
+              "failed_elements": 9,
+              "elements": 9,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 43.860526406748875,
+              "rmse": 26.10382193710885,
+              "max_scaled_error": 11369.151689074557,
+              "failed_elements": 9,
+              "elements": 9,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 27.161998748779297,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 314.8899505608094,
+              "rmse": 109.64022492254394,
+              "max_scaled_error": 263.3199908329722,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 4.706344498117687e-06,
+            "mujoco_complementarity_max_abs": 271.82990421303145,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 3.814697265625e-06,
+            "friction_contribution_norm": 113.47022988642132
+          }
+        },
+        {
+          "scenario": "d3_pd_hold",
+          "frame": 500,
+          "frozen_index": 499,
+          "ncon": 7,
+          "nefc": 30,
+          "finite": true,
+          "contact_normal_rows": 7,
+          "contact_friction_rows": 21,
+          "limit_rows": 2,
+          "selected_rows": 9,
+          "regularization_max_abs": 2.07954483006669,
+          "cpu_mj_forward_s": 9.288988076150417e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 157.60930800725984,
+              "rmse": 35.304741837844894,
+              "max_scaled_error": 99.99936552373214,
+              "failed_elements": 16,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 87.67632503484427,
+              "rmse": 30.79053262205808,
+              "max_scaled_error": 22184.97432881865,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 69.93159130870141,
+              "rmse": 19.98453390811872,
+              "max_scaled_error": 445.6891387296058,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 39.03893637783058,
+              "rmse": 12.409115073345157,
+              "max_scaled_error": 326.7401187961596,
+              "failed_elements": 15,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 11.382971009984518,
+              "rmse": 6.0930170620374,
+              "max_scaled_error": 237.51121375567124,
+              "failed_elements": 9,
+              "elements": 9,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 40.357896047216876,
+              "rmse": 17.908198781261003,
+              "max_scaled_error": 5424.81336459197,
+              "failed_elements": 9,
+              "elements": 9,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 38.595088958740234,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 225.2650354855671,
+              "rmse": 85.26604801861228,
+              "max_scaled_error": 231.69686239796727,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 4.8363876885559876e-06,
+            "mujoco_complementarity_max_abs": 5.620847408890534,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 10.348947525024414,
+            "friction_contribution_norm": 124.58658192812563
+          }
+        },
+        {
+          "scenario": "d4_wheel_spin",
+          "frame": 20,
+          "frozen_index": 19,
+          "ncon": 1,
+          "nefc": 6,
+          "finite": true,
+          "contact_normal_rows": 1,
+          "contact_friction_rows": 3,
+          "limit_rows": 2,
+          "selected_rows": 3,
+          "regularization_max_abs": 6.785517161186313,
+          "cpu_mj_forward_s": 0.00011877017095685005,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 55.100280273275416,
+              "rmse": 15.953529107894942,
+              "max_scaled_error": 6151.234952334788,
+              "failed_elements": 7,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 117.30579951858005,
+              "rmse": 43.66293145423549,
+              "max_scaled_error": 30654.656883511456,
+              "failed_elements": 18,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 92.36920041620888,
+              "rmse": 37.26149664392666,
+              "max_scaled_error": 14264.220397769455,
+              "failed_elements": 18,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 54.20552062988281,
+              "rmse": 17.564906990079724,
+              "max_scaled_error": 5420552.062988281,
+              "failed_elements": 6,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 54.20552062988281,
+              "rmse": 31.44436017139199,
+              "max_scaled_error": 5420552.062988281,
+              "failed_elements": 2,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 33.387528897187025,
+              "rmse": 20.903335500985804,
+              "max_scaled_error": 99.99700495938866,
+              "failed_elements": 3,
+              "elements": 3,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 45.33502960205078,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 297.68623732381553,
+              "rmse": 84.36537237555477,
+              "max_scaled_error": 559.9836536275384,
+              "failed_elements": 18,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 2.5971317882067524e-05,
+            "mujoco_complementarity_max_abs": 7.346504542782843,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 45.33502960205078,
+            "friction_contribution_norm": 58.494717720598125
+          }
+        },
+        {
+          "scenario": "d4_wheel_spin",
+          "frame": 100,
+          "frozen_index": 99,
+          "ncon": 2,
+          "nefc": 13,
+          "finite": true,
+          "contact_normal_rows": 2,
+          "contact_friction_rows": 6,
+          "limit_rows": 5,
+          "selected_rows": 7,
+          "regularization_max_abs": 6.742916795271376,
+          "cpu_mj_forward_s": 7.611000910401344e-05,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 93.63290078631488,
+              "rmse": 23.011551993495413,
+              "max_scaled_error": 213.13886560477394,
+              "failed_elements": 13,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 59.22011329768158,
+              "rmse": 24.381889990917184,
+              "max_scaled_error": 139476.1668158001,
+              "failed_elements": 18,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 75.21006343244457,
+              "rmse": 25.63487773582533,
+              "max_scaled_error": 5399.4442872778445,
+              "failed_elements": 19,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 12.644945890790957,
+              "rmse": 4.877290982157722,
+              "max_scaled_error": 213.13886560477394,
+              "failed_elements": 12,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 12.644945890790957,
+              "rmse": 7.28325375916017,
+              "max_scaled_error": 213.13886560477394,
+              "failed_elements": 6,
+              "elements": 7,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 33.60253200852802,
+              "rmse": 19.414950184222377,
+              "max_scaled_error": 9713.136896626002,
+              "failed_elements": 7,
+              "elements": 7,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": 236.84515380859375,
+            "npu_force_min": 0.0,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": true,
+              "max_abs": 653.3223812755865,
+              "rmse": 250.6351951578922,
+              "max_scaled_error": 2514.1833248006333,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": 6.454782851506025e-05,
+            "mujoco_complementarity_max_abs": 167.45437631338297,
+            "npu_contact_complementarity_max_abs": 0.0,
+            "npu_limit_residual_max_abs": 236.84515380859375,
+            "friction_contribution_norm": 96.29701945813602
+          }
+        },
+        {
+          "scenario": "d4_wheel_spin",
+          "frame": 500,
+          "frozen_index": 499,
+          "ncon": 8,
+          "nefc": 37,
+          "finite": false,
+          "contact_normal_rows": 8,
+          "contact_friction_rows": 24,
+          "limit_rows": 5,
+          "selected_rows": 13,
+          "regularization_max_abs": 7.077020397172666,
+          "cpu_mj_forward_s": 0.0001438299659639597,
+          "metrics": {
+            "qfrc_constraint_vs_full_mujoco": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_full_mujoco": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "qacc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_qfrc_vs_normal_only_mujoco_rows": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "normal_force_vs_mujoco_efc_force": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 13,
+              "elements": 13,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "residual_vs_mujoco_efc_residual": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 13,
+              "elements": 13,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_solver_residual_max_abs": null,
+            "npu_force_min": null,
+            "npu_direct_qacc_consistency": {
+              "pass": false,
+              "finite": false,
+              "max_abs": null,
+              "rmse": null,
+              "max_scaled_error": null,
+              "failed_elements": 20,
+              "elements": 20,
+              "atol": 1e-05,
+              "rtol": 0.01
+            },
+            "npu_complementarity_max_abs": null,
+            "mujoco_complementarity_max_abs": 82971.11570885929,
+            "npu_contact_complementarity_max_abs": null,
+            "npu_limit_residual_max_abs": null,
+            "friction_contribution_norm": 346.28952891332466
+          }
+        }
+      ],
+      "failure_summary": {
+        "nonfinite_frames": [
+          "d4_wheel_spin/frame_500"
+        ],
+        "full_qfrc_max_abs_range": [
+          55.100280273275416,
+          157.60930800725984
+        ],
+        "full_qacc_max_abs_range": [
+          35.32126495196822,
+          117.30579951858005
+        ]
+      },
+      "solver": {
+        "function": "projected_gradient_contact_npu",
+        "iterations": 512,
+        "dtype": "float32",
+        "rows": "MuJoCo-selected normal contact rows then active joint-limit rows",
+        "limit_row_sign": "flipped so nonnegative multipliers share the normal-contact convention",
+        "regularization_in_solver": false,
+        "friction_rows_in_solver": false,
+        "npu_wall_s_including_sync": 0.10098097007721663,
+        "npu_peak_memory_mib": 16.046875
+      },
+      "diagnostic_only": {
+        "warp_cpu_vs_native": {
+          "qpos": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 5.383814146100405,
+            "rmse": 1.031958906461421,
+            "max_scaled_error": 759.8004341404691,
+            "failed_elements": 38,
+            "elements": 63,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qvel": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 3.7300581538809814,
+            "rmse": 0.7459806357639167,
+            "max_scaled_error": 12937.7153890888,
+            "failed_elements": 55,
+            "elements": 60,
+            "atol": 1e-05,
+            "rtol": 0.01
+          }
+        },
+        "warp_cuda_vs_native": {
+          "qpos": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 3.404458334027651,
+            "rmse": 0.8660708689246353,
+            "max_scaled_error": 480.46029264976534,
+            "failed_elements": 42,
+            "elements": 63,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qvel": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 2.9285393768454284,
+            "rmse": 0.6046947882244216,
+            "max_scaled_error": 6978.341946406006,
+            "failed_elements": 55,
+            "elements": 60,
+            "atol": 1e-05,
+            "rtol": 0.01
+          }
+        }
+      },
+      "cpu_time_disclosure": {
+        "mj_forward_calls": 6,
+        "total_s": 0.0007459300104528666,
+        "scope": "CPU collision/constraint row extraction and reference solves only; no CPU/NPU rollout."
+      },
+      "teacher_forcing": "Frozen native D3/D4 qpos/qvel at stored rows 19/99/499; Q1 uses zero ctrl because recorded qacc and saved post-step qvel are not simultaneous; T1 uses the frozen scenario torque. One CPU mj_forward supplies each same-state oracle."
+    }
+  },
+  "blocked_reason": "At least one full qfrc_constraint/qacc or selected-row parity/complementarity gate failed; see per-frame metrics.",
+  "q1": {
+    "status": "BLOCKED",
+    "frames": [
+      {
+        "scenario": "d3_policy",
+        "frame": 20,
+        "frozen_index": 19,
+        "ncon": 3,
+        "nefc": 12,
+        "finite": true,
+        "contact_normal_rows": 3,
+        "contact_friction_rows": 9,
+        "limit_rows": 0,
+        "selected_rows": 3,
+        "regularization_max_abs": 0.05960965602955778,
+        "cpu_mj_forward_s": 0.00013180985115468502,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 11.626150582288385,
+            "rmse": 3.5394264993782154,
+            "max_scaled_error": 392924.5737836311,
+            "failed_elements": 18,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 303.45943503401486,
+            "rmse": 77.52996299951894,
+            "max_scaled_error": 232.54086816663,
+            "failed_elements": 13,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 278.8119522897732,
+            "rmse": 72.84614585319527,
+            "max_scaled_error": 232.10497658432584,
+            "failed_elements": 15,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 8.778305125345078,
+            "rmse": 2.957020800209473,
+            "max_scaled_error": 392924.5737836311,
+            "failed_elements": 17,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 18.17353637229332,
+            "rmse": 11.811686225354686,
+            "max_scaled_error": 939523.1246948241,
+            "failed_elements": 2,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 67.70227577152407,
+            "rmse": 45.499474763217655,
+            "max_scaled_error": 6243.764286647116,
+            "failed_elements": 3,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 66.61895751953125,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 287.54266323573654,
+            "rmse": 67.75027601775932,
+            "max_scaled_error": 350.9682467260736,
+            "failed_elements": 12,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 0.00027775971102528274,
+          "mujoco_complementarity_max_abs": 19.687723655360763,
+          "npu_contact_complementarity_max_abs": 0.00027775971102528274,
+          "npu_limit_residual_max_abs": 0.0,
+          "friction_contribution_norm": 3.947710029494285
+        }
+      },
+      {
+        "scenario": "d3_policy",
+        "frame": 100,
+        "frozen_index": 99,
+        "ncon": 1,
+        "nefc": 4,
+        "finite": true,
+        "contact_normal_rows": 1,
+        "contact_friction_rows": 3,
+        "limit_rows": 0,
+        "selected_rows": 1,
+        "regularization_max_abs": 0.05225749601360936,
+        "cpu_mj_forward_s": 7.430999539792538e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 10.98132822607476,
+            "rmse": 2.920655248203871,
+            "max_scaled_error": 51766.27841656511,
+            "failed_elements": 12,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 146.2026684865889,
+            "rmse": 39.06523062694739,
+            "max_scaled_error": 124.10465875499183,
+            "failed_elements": 9,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 14.037825390904317,
+            "rmse": 3.0953171180882038,
+            "max_scaled_error": 7.237147083876454,
+            "failed_elements": 2,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 0.8627712726593018,
+            "rmse": 0.21825673895315761,
+            "max_scaled_error": 86277.12726593018,
+            "failed_elements": 11,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 0.8627712726593018,
+            "rmse": 0.8627712726593018,
+            "max_scaled_error": 86277.12726593018,
+            "failed_elements": 1,
+            "elements": 1,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 30.09665641058051,
+            "rmse": 30.09665641058051,
+            "max_scaled_error": 99.99667748217216,
+            "failed_elements": 1,
+            "elements": 1,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 0.0,
+          "npu_force_min": 0.8627712726593018,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 28.07552655241821,
+            "rmse": 6.190772944683545,
+            "max_scaled_error": 15.603465906186361,
+            "failed_elements": 3,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 0.0,
+          "mujoco_complementarity_max_abs": 0.0,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 0.0,
+          "friction_contribution_norm": 16.342362085001263
+        }
+      },
+      {
+        "scenario": "d3_policy",
+        "frame": 500,
+        "frozen_index": 499,
+        "ncon": 2,
+        "nefc": 8,
+        "finite": true,
+        "contact_normal_rows": 2,
+        "contact_friction_rows": 6,
+        "limit_rows": 0,
+        "selected_rows": 2,
+        "regularization_max_abs": 0.09670569730365955,
+        "cpu_mj_forward_s": 7.663015276193619e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 25.58141787640839,
+            "rmse": 6.04893942480818,
+            "max_scaled_error": 99.99609106533701,
+            "failed_elements": 18,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 363.61029900791266,
+            "rmse": 92.23053198199788,
+            "max_scaled_error": 104.1007293811651,
+            "failed_elements": 21,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 194.46994226625884,
+            "rmse": 51.46982271230465,
+            "max_scaled_error": 93.7306089311721,
+            "failed_elements": 19,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 14.289532794717624,
+            "rmse": 3.4856616575825883,
+            "max_scaled_error": 99.9930023602733,
+            "failed_elements": 17,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 12.623997753484472,
+            "rmse": 9.003869341942844,
+            "max_scaled_error": 99.99207920651133,
+            "failed_elements": 2,
+            "elements": 2,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 68.03352635534037,
+            "rmse": 48.24606732307859,
+            "max_scaled_error": 5643.9104424622,
+            "failed_elements": 2,
+            "elements": 2,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 66.82909393310547,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": true,
+            "finite": true,
+            "max_abs": 0.0008064518024184508,
+            "rmse": 0.00025179653729017084,
+            "max_scaled_error": 0.000557187428938792,
+            "failed_elements": 0,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 0.0,
+          "mujoco_complementarity_max_abs": 15.204752192517196,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 0.0,
+          "friction_contribution_norm": 15.584871964750025
+        }
+      },
+      {
+        "scenario": "d4_adversarial",
+        "frame": 20,
+        "frozen_index": 19,
+        "ncon": 3,
+        "nefc": 12,
+        "finite": true,
+        "contact_normal_rows": 3,
+        "contact_friction_rows": 9,
+        "limit_rows": 0,
+        "selected_rows": 3,
+        "regularization_max_abs": 0.09518071664181803,
+        "cpu_mj_forward_s": 7.998012006282806e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 36.875393736726885,
+            "rmse": 8.727984997334048,
+            "max_scaled_error": 700289.4679820314,
+            "failed_elements": 18,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 397.7985263935954,
+            "rmse": 133.1974589148222,
+            "max_scaled_error": 1584.9378282958246,
+            "failed_elements": 20,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 170.3937236849531,
+            "rmse": 41.38300434633528,
+            "max_scaled_error": 42.60101102493511,
+            "failed_elements": 16,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 11.671490669250488,
+            "rmse": 2.9800040674831516,
+            "max_scaled_error": 1167149.0669250488,
+            "failed_elements": 11,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 11.671490669250488,
+            "rmse": 6.738538279735975,
+            "max_scaled_error": 1167149.0669250488,
+            "failed_elements": 1,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 71.14150539365441,
+            "rmse": 41.85763866525248,
+            "max_scaled_error": 99.99859973253594,
+            "failed_elements": 3,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 36.506813049316406,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 340.78735574662073,
+            "rmse": 82.76599284247816,
+            "max_scaled_error": 148.43983521467908,
+            "failed_elements": 16,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 4.452320354175754e-05,
+          "mujoco_complementarity_max_abs": 0.0,
+          "npu_contact_complementarity_max_abs": 4.452320354175754e-05,
+          "npu_limit_residual_max_abs": 0.0,
+          "friction_contribution_norm": 57.547451035084904
+        }
+      },
+      {
+        "scenario": "d4_adversarial",
+        "frame": 100,
+        "frozen_index": 99,
+        "ncon": 2,
+        "nefc": 8,
+        "finite": true,
+        "contact_normal_rows": 2,
+        "contact_friction_rows": 6,
+        "limit_rows": 0,
+        "selected_rows": 2,
+        "regularization_max_abs": 0.09536361875298381,
+        "cpu_mj_forward_s": 7.08999577909708e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 38.35051895340678,
+            "rmse": 12.109498836935272,
+            "max_scaled_error": 3502253.175666055,
+            "failed_elements": 18,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 793.0364688184904,
+            "rmse": 216.2129215827499,
+            "max_scaled_error": 320.62467761672,
+            "failed_elements": 21,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 793.116484968319,
+            "rmse": 207.2437018360828,
+            "max_scaled_error": 320.55332744033285,
+            "failed_elements": 19,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 58.37088394165039,
+            "rmse": 14.808454160403956,
+            "max_scaled_error": 5837088.394165038,
+            "failed_elements": 11,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 58.37088394165039,
+            "rmse": 41.274447858993945,
+            "max_scaled_error": 5837088.394165038,
+            "failed_elements": 1,
+            "elements": 2,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 168.30309082188083,
+            "rmse": 119.27679543033189,
+            "max_scaled_error": 99.99940923718309,
+            "failed_elements": 2,
+            "elements": 2,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 29.492231369018555,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 1586.2329002847337,
+            "rmse": 414.4873858732009,
+            "max_scaled_error": 4172.328809277937,
+            "failed_elements": 19,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 0.00033400088432244956,
+          "mujoco_complementarity_max_abs": 0.0,
+          "npu_contact_complementarity_max_abs": 0.00033400088432244956,
+          "npu_limit_residual_max_abs": 0.0,
+          "friction_contribution_norm": 27.49215650058037
+        }
+      },
+      {
+        "scenario": "d4_adversarial",
+        "frame": 500,
+        "frozen_index": 499,
+        "ncon": 2,
+        "nefc": 9,
+        "finite": true,
+        "contact_normal_rows": 2,
+        "contact_friction_rows": 6,
+        "limit_rows": 1,
+        "selected_rows": 3,
+        "regularization_max_abs": 3.84061571721419,
+        "cpu_mj_forward_s": 6.70100562274456e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 24.954918919690584,
+            "rmse": 6.450383103083291,
+            "max_scaled_error": 340494.99765677634,
+            "failed_elements": 18,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 471.0234973685947,
+            "rmse": 131.7243688632582,
+            "max_scaled_error": 167.48378534240737,
+            "failed_elements": 18,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 280.7381540403902,
+            "rmse": 79.95636948185866,
+            "max_scaled_error": 1732.349981764805,
+            "failed_elements": 20,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 8.77356096534713,
+            "rmse": 2.7930045305698843,
+            "max_scaled_error": 340494.99765677634,
+            "failed_elements": 17,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 18.162120306777794,
+            "rmse": 11.804062302803999,
+            "max_scaled_error": 938855.9341430663,
+            "failed_elements": 2,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 101.29598670683555,
+            "rmse": 60.71651296848264,
+            "max_scaled_error": 5970.209391912064,
+            "failed_elements": 3,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 135.13580322265625,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 297.3306253409546,
+            "rmse": 73.89358251555488,
+            "max_scaled_error": 44.76167442744662,
+            "failed_elements": 13,
+            "elements": 28,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 3.5814511647913605e-05,
+          "mujoco_complementarity_max_abs": 30.79733824816688,
+          "npu_contact_complementarity_max_abs": 3.5814511647913605e-05,
+          "npu_limit_residual_max_abs": 135.13580322265625,
+          "friction_contribution_norm": 22.137183585118407
+        }
+      }
+    ],
+    "failure_summary": {
+      "nonfinite_frames": [],
+      "full_qfrc_max_abs_range": [
+        10.98132822607476,
+        38.35051895340678
+      ],
+      "full_qacc_max_abs_range": [
+        146.2026684865889,
+        793.0364688184904
+      ]
+    },
+    "solver": {
+      "function": "projected_gradient_contact_npu",
+      "iterations": 512,
+      "dtype": "float32",
+      "rows": "MuJoCo-selected normal contact rows then active joint-limit rows",
+      "limit_row_sign": "flipped so nonnegative multipliers share the normal-contact convention",
+      "regularization_in_solver": false,
+      "friction_rows_in_solver": false,
+      "npu_wall_s_including_sync": 0.372751260176301,
+      "npu_peak_memory_mib": 16.046875
+    },
+    "diagnostic_only": {
+      "warp_cpu_vs_native": {
+        "qpos": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 0.9051321623104815,
+          "rmse": 0.2024297944770748,
+          "max_scaled_error": 5381.304238216053,
+          "failed_elements": 83,
+          "elements": 87,
+          "atol": 1e-05,
+          "rtol": 0.01
+        },
+        "qvel": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 27.06934744916381,
+          "rmse": 4.3994935034478235,
+          "max_scaled_error": 1653.1102437740224,
+          "failed_elements": 84,
+          "elements": 84,
+          "atol": 1e-05,
+          "rtol": 0.01
+        }
+      },
+      "warp_cuda_vs_native": {
+        "qpos": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 0.9054401693123584,
+          "rmse": 0.2024491513695827,
+          "max_scaled_error": 5381.471348844793,
+          "failed_elements": 83,
+          "elements": 87,
+          "atol": 1e-05,
+          "rtol": 0.01
+        },
+        "qvel": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 26.935141154150383,
+          "rmse": 4.383054829711819,
+          "max_scaled_error": 1648.9581819736707,
+          "failed_elements": 84,
+          "elements": 84,
+          "atol": 1e-05,
+          "rtol": 0.01
+        }
+      }
+    },
+    "cpu_time_disclosure": {
+      "mj_forward_calls": 6,
+      "total_s": 0.000500640133395791,
+      "scope": "CPU collision/constraint row extraction and reference solves only; no CPU/NPU rollout."
+    },
+    "teacher_forcing": "Frozen native D3/D4 qpos/qvel at stored rows 19/99/499; Q1 uses zero ctrl because recorded qacc and saved post-step qvel are not simultaneous; T1 uses the frozen scenario torque. One CPU mj_forward supplies each same-state oracle."
+  },
+  "t1": {
+    "status": "BLOCKED",
+    "frames": [
+      {
+        "scenario": "d3_pd_hold",
+        "frame": 20,
+        "frozen_index": 19,
+        "ncon": 1,
+        "nefc": 6,
+        "finite": true,
+        "contact_normal_rows": 1,
+        "contact_friction_rows": 3,
+        "limit_rows": 2,
+        "selected_rows": 3,
+        "regularization_max_abs": 7.077020397172666,
+        "cpu_mj_forward_s": 0.00020768004469573498,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 57.35228934386721,
+            "rmse": 15.055348567763515,
+            "max_scaled_error": 189.83734970548505,
+            "failed_elements": 8,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 35.32126495196822,
+            "rmse": 13.07288761832207,
+            "max_scaled_error": 1257.2799561781662,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 25.339097507196136,
+            "rmse": 10.51233858242506,
+            "max_scaled_error": 200.84155292759158,
+            "failed_elements": 18,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 5.2605228645817,
+            "rmse": 2.063819112255789,
+            "max_scaled_error": 189.83734970548505,
+            "failed_elements": 7,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 5.2605228645817,
+            "rmse": 4.484764705394448,
+            "max_scaled_error": 189.83734970548505,
+            "failed_elements": 3,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 11.334930013737912,
+            "rmse": 8.072281882263017,
+            "max_scaled_error": 7026.354833877411,
+            "failed_elements": 3,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 5.782726287841797,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 291.4377867706989,
+            "rmse": 102.4662045988545,
+            "max_scaled_error": 211.94822507122706,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 5.640820745611563e-06,
+          "mujoco_complementarity_max_abs": 18.15463538106141,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 3.814697265625e-06,
+          "friction_contribution_norm": 64.53256448040119
+        }
+      },
+      {
+        "scenario": "d3_pd_hold",
+        "frame": 100,
+        "frozen_index": 99,
+        "ncon": 6,
+        "nefc": 27,
+        "finite": true,
+        "contact_normal_rows": 6,
+        "contact_friction_rows": 18,
+        "limit_rows": 3,
+        "selected_rows": 9,
+        "regularization_max_abs": 7.077020397172666,
+        "cpu_mj_forward_s": 0.00010664993897080421,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 153.20668148057064,
+            "rmse": 34.45406468320053,
+            "max_scaled_error": 231.98742924718488,
+            "failed_elements": 17,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 49.79872045678218,
+            "rmse": 21.694393459746205,
+            "max_scaled_error": 6853.556236532227,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 474.7434772785882,
+            "rmse": 119.41704024946401,
+            "max_scaled_error": 744.9946086519182,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 46.16899490401305,
+            "rmse": 14.72301805378097,
+            "max_scaled_error": 233.50375449763186,
+            "failed_elements": 16,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 13.24301243979148,
+            "rmse": 7.84352169047899,
+            "max_scaled_error": 163.7939175322352,
+            "failed_elements": 9,
+            "elements": 9,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 43.860526406748875,
+            "rmse": 26.10382193710885,
+            "max_scaled_error": 11369.151689074557,
+            "failed_elements": 9,
+            "elements": 9,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 27.161998748779297,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 314.8899505608094,
+            "rmse": 109.64022492254394,
+            "max_scaled_error": 263.3199908329722,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 4.706344498117687e-06,
+          "mujoco_complementarity_max_abs": 271.82990421303145,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 3.814697265625e-06,
+          "friction_contribution_norm": 113.47022988642132
+        }
+      },
+      {
+        "scenario": "d3_pd_hold",
+        "frame": 500,
+        "frozen_index": 499,
+        "ncon": 7,
+        "nefc": 30,
+        "finite": true,
+        "contact_normal_rows": 7,
+        "contact_friction_rows": 21,
+        "limit_rows": 2,
+        "selected_rows": 9,
+        "regularization_max_abs": 2.07954483006669,
+        "cpu_mj_forward_s": 9.288988076150417e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 157.60930800725984,
+            "rmse": 35.304741837844894,
+            "max_scaled_error": 99.99936552373214,
+            "failed_elements": 16,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 87.67632503484427,
+            "rmse": 30.79053262205808,
+            "max_scaled_error": 22184.97432881865,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 69.93159130870141,
+            "rmse": 19.98453390811872,
+            "max_scaled_error": 445.6891387296058,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 39.03893637783058,
+            "rmse": 12.409115073345157,
+            "max_scaled_error": 326.7401187961596,
+            "failed_elements": 15,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 11.382971009984518,
+            "rmse": 6.0930170620374,
+            "max_scaled_error": 237.51121375567124,
+            "failed_elements": 9,
+            "elements": 9,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 40.357896047216876,
+            "rmse": 17.908198781261003,
+            "max_scaled_error": 5424.81336459197,
+            "failed_elements": 9,
+            "elements": 9,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 38.595088958740234,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 225.2650354855671,
+            "rmse": 85.26604801861228,
+            "max_scaled_error": 231.69686239796727,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 4.8363876885559876e-06,
+          "mujoco_complementarity_max_abs": 5.620847408890534,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 10.348947525024414,
+          "friction_contribution_norm": 124.58658192812563
+        }
+      },
+      {
+        "scenario": "d4_wheel_spin",
+        "frame": 20,
+        "frozen_index": 19,
+        "ncon": 1,
+        "nefc": 6,
+        "finite": true,
+        "contact_normal_rows": 1,
+        "contact_friction_rows": 3,
+        "limit_rows": 2,
+        "selected_rows": 3,
+        "regularization_max_abs": 6.785517161186313,
+        "cpu_mj_forward_s": 0.00011877017095685005,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 55.100280273275416,
+            "rmse": 15.953529107894942,
+            "max_scaled_error": 6151.234952334788,
+            "failed_elements": 7,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 117.30579951858005,
+            "rmse": 43.66293145423549,
+            "max_scaled_error": 30654.656883511456,
+            "failed_elements": 18,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 92.36920041620888,
+            "rmse": 37.26149664392666,
+            "max_scaled_error": 14264.220397769455,
+            "failed_elements": 18,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 54.20552062988281,
+            "rmse": 17.564906990079724,
+            "max_scaled_error": 5420552.062988281,
+            "failed_elements": 6,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 54.20552062988281,
+            "rmse": 31.44436017139199,
+            "max_scaled_error": 5420552.062988281,
+            "failed_elements": 2,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 33.387528897187025,
+            "rmse": 20.903335500985804,
+            "max_scaled_error": 99.99700495938866,
+            "failed_elements": 3,
+            "elements": 3,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 45.33502960205078,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 297.68623732381553,
+            "rmse": 84.36537237555477,
+            "max_scaled_error": 559.9836536275384,
+            "failed_elements": 18,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 2.5971317882067524e-05,
+          "mujoco_complementarity_max_abs": 7.346504542782843,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 45.33502960205078,
+          "friction_contribution_norm": 58.494717720598125
+        }
+      },
+      {
+        "scenario": "d4_wheel_spin",
+        "frame": 100,
+        "frozen_index": 99,
+        "ncon": 2,
+        "nefc": 13,
+        "finite": true,
+        "contact_normal_rows": 2,
+        "contact_friction_rows": 6,
+        "limit_rows": 5,
+        "selected_rows": 7,
+        "regularization_max_abs": 6.742916795271376,
+        "cpu_mj_forward_s": 7.611000910401344e-05,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 93.63290078631488,
+            "rmse": 23.011551993495413,
+            "max_scaled_error": 213.13886560477394,
+            "failed_elements": 13,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 59.22011329768158,
+            "rmse": 24.381889990917184,
+            "max_scaled_error": 139476.1668158001,
+            "failed_elements": 18,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 75.21006343244457,
+            "rmse": 25.63487773582533,
+            "max_scaled_error": 5399.4442872778445,
+            "failed_elements": 19,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 12.644945890790957,
+            "rmse": 4.877290982157722,
+            "max_scaled_error": 213.13886560477394,
+            "failed_elements": 12,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 12.644945890790957,
+            "rmse": 7.28325375916017,
+            "max_scaled_error": 213.13886560477394,
+            "failed_elements": 6,
+            "elements": 7,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 33.60253200852802,
+            "rmse": 19.414950184222377,
+            "max_scaled_error": 9713.136896626002,
+            "failed_elements": 7,
+            "elements": 7,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": 236.84515380859375,
+          "npu_force_min": 0.0,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": true,
+            "max_abs": 653.3223812755865,
+            "rmse": 250.6351951578922,
+            "max_scaled_error": 2514.1833248006333,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": 6.454782851506025e-05,
+          "mujoco_complementarity_max_abs": 167.45437631338297,
+          "npu_contact_complementarity_max_abs": 0.0,
+          "npu_limit_residual_max_abs": 236.84515380859375,
+          "friction_contribution_norm": 96.29701945813602
+        }
+      },
+      {
+        "scenario": "d4_wheel_spin",
+        "frame": 500,
+        "frozen_index": 499,
+        "ncon": 8,
+        "nefc": 37,
+        "finite": false,
+        "contact_normal_rows": 8,
+        "contact_friction_rows": 24,
+        "limit_rows": 5,
+        "selected_rows": 13,
+        "regularization_max_abs": 7.077020397172666,
+        "cpu_mj_forward_s": 0.0001438299659639597,
+        "metrics": {
+          "qfrc_constraint_vs_full_mujoco": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_full_mujoco": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "qacc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_qfrc_vs_normal_only_mujoco_rows": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "normal_force_vs_mujoco_efc_force": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 13,
+            "elements": 13,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "residual_vs_mujoco_efc_residual": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 13,
+            "elements": 13,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_solver_residual_max_abs": null,
+          "npu_force_min": null,
+          "npu_direct_qacc_consistency": {
+            "pass": false,
+            "finite": false,
+            "max_abs": null,
+            "rmse": null,
+            "max_scaled_error": null,
+            "failed_elements": 20,
+            "elements": 20,
+            "atol": 1e-05,
+            "rtol": 0.01
+          },
+          "npu_complementarity_max_abs": null,
+          "mujoco_complementarity_max_abs": 82971.11570885929,
+          "npu_contact_complementarity_max_abs": null,
+          "npu_limit_residual_max_abs": null,
+          "friction_contribution_norm": 346.28952891332466
+        }
+      }
+    ],
+    "failure_summary": {
+      "nonfinite_frames": [
+        "d4_wheel_spin/frame_500"
+      ],
+      "full_qfrc_max_abs_range": [
+        55.100280273275416,
+        157.60930800725984
+      ],
+      "full_qacc_max_abs_range": [
+        35.32126495196822,
+        117.30579951858005
+      ]
+    },
+    "solver": {
+      "function": "projected_gradient_contact_npu",
+      "iterations": 512,
+      "dtype": "float32",
+      "rows": "MuJoCo-selected normal contact rows then active joint-limit rows",
+      "limit_row_sign": "flipped so nonnegative multipliers share the normal-contact convention",
+      "regularization_in_solver": false,
+      "friction_rows_in_solver": false,
+      "npu_wall_s_including_sync": 0.10098097007721663,
+      "npu_peak_memory_mib": 16.046875
+    },
+    "diagnostic_only": {
+      "warp_cpu_vs_native": {
+        "qpos": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 5.383814146100405,
+          "rmse": 1.031958906461421,
+          "max_scaled_error": 759.8004341404691,
+          "failed_elements": 38,
+          "elements": 63,
+          "atol": 1e-05,
+          "rtol": 0.01
+        },
+        "qvel": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 3.7300581538809814,
+          "rmse": 0.7459806357639167,
+          "max_scaled_error": 12937.7153890888,
+          "failed_elements": 55,
+          "elements": 60,
+          "atol": 1e-05,
+          "rtol": 0.01
+        }
+      },
+      "warp_cuda_vs_native": {
+        "qpos": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 3.404458334027651,
+          "rmse": 0.8660708689246353,
+          "max_scaled_error": 480.46029264976534,
+          "failed_elements": 42,
+          "elements": 63,
+          "atol": 1e-05,
+          "rtol": 0.01
+        },
+        "qvel": {
+          "pass": false,
+          "finite": true,
+          "max_abs": 2.9285393768454284,
+          "rmse": 0.6046947882244216,
+          "max_scaled_error": 6978.341946406006,
+          "failed_elements": 55,
+          "elements": 60,
+          "atol": 1e-05,
+          "rtol": 0.01
+        }
+      }
+    },
+    "cpu_time_disclosure": {
+      "mj_forward_calls": 6,
+      "total_s": 0.0007459300104528666,
+      "scope": "CPU collision/constraint row extraction and reference solves only; no CPU/NPU rollout."
+    },
+    "teacher_forcing": "Frozen native D3/D4 qpos/qvel at stored rows 19/99/499; Q1 uses zero ctrl because recorded qacc and saved post-step qvel are not simultaneous; T1 uses the frozen scenario torque. One CPU mj_forward supplies each same-state oracle."
+  }
+}

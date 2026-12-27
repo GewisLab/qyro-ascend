@@ -1,0 +1,42 @@
+{
+  "schema": "qloop-contract-adversarial-v1",
+  "run_id": "QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput",
+  "verdict": "PASS",
+  "counterexamples": [
+    {
+      "id": "C1",
+      "attack": "Report policy kernel time as end-to-end speedup",
+      "mitigation": "SC-01 requires separate Python, simulation, transfer, sync, launch and kernel stages plus full profiler trace; RTX 5090 ratios remain descriptive."
+    },
+    {
+      "id": "C2",
+      "attack": "Hide CPU fallback or uncounted synchronization",
+      "mitigation": "Explicit npu:0 requests fail closed; sync/transfer counters are instrumented at call sites and reviewed against trace evidence."
+    },
+    {
+      "id": "C3",
+      "attack": "Use ATC default FP16 or relax atol/rtol",
+      "mitigation": "All OM conversions use must_keep_origin_dtype and all parity gates retain atol=1e-5/rtol=0.01."
+    },
+    {
+      "id": "C4",
+      "attack": "Generalize a single batch result to all required batches",
+      "mitigation": "SC-03 mandates 64/256/1024/2304/4096 operator measurements and per-batch finite/error evidence."
+    },
+    {
+      "id": "C5",
+      "attack": "Attribute Warp/native engine divergence to NPU error or claim full contact without convergence",
+      "mitigation": "SC-04 keeps three backends separate and requires explicit Non-Claims for unresolved contact/constraint physics."
+    },
+    {
+      "id": "C6",
+      "attack": "Replace PPO optimization with forward-only smoke or hide NaN/memory growth",
+      "mitigation": "SC-05 requires 20-30 real iterations, finite losses/gradients/state, Welford, memory samples and checkpoint/ONNX/OM provenance."
+    },
+    {
+      "id": "C7",
+      "attack": "Modify protected upstream, T1 obs_dim, main, Q-Loop version or connect GitHub",
+      "mitigation": "Contract allowed_globs exclude protected files; G2/G6 and final diff checks enforce zero changes and AtomGit-only delivery."
+    }
+  ]
+}

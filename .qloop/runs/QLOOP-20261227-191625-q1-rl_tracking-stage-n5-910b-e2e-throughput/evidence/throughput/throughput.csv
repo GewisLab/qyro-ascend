@@ -1,0 +1,8 @@
+robot,graph_mode,num_envs,measured_steps,env_steps_per_sec,mean_e2e_ms_per_control_step,mean_cpu_sim_ms,mean_api_launch_ms,mean_device_elapsed_ms,pure_kernel_ms,mean_h2d_transfer_ms,mean_d2h_action_ms,syncs_per_step,implicit_d2h_syncs_per_step,transfers_per_step,report,physics_backend
+Q1,before_n3_legacy,2304,20,93.3640343308589,24677.59685528581,,,,0.11838299999998708,,,,,0,/root/qyro-ascend/.qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/perf_report.json,serial native mj_step
+T1,before_n4_serial,2304,20,1644.126522185454,,,,,,,0.2538679982535541,,,0,/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json,serial native mj_step
+Q1,eager,2304,3,107.02427478762776,21527.82632325155,21522.885863281164,2.224660012871027,1.9721933404604595,0.08498500000000059,2.2015966630230346,0.25451004815598327,2.0,1.0,2.0,/tmp/n5_validation_final/q1_eager/perf_report.json,official MjlabVecEnv CPU sim/manager
+T1,eager,2304,3,10110.538969741712,227.8810266094903,221.12446666384736,0.9419866061458985,0.8382866581281027,,0.51084339308242,0.17427668596307436,2.0,1.0,2.0,/tmp/n5_validation_final/t1_eager.json,step_control_batch_cpp
+Q1,torchair,2304,3,93.92527679871588,24530.13798338361,24527.033490051206,1.696163322776556,1.5825733343760173,0.10978299999998126,0.7592933252453804,0.26923674158751965,2.0,1.0,2.0,/tmp/n5_validation_final/q1_torchair/perf_report.json,official MjlabVecEnv CPU sim/manager
+T1,torchair,2304,3,8698.878357875703,264.86173334221047,253.72548672991493,1.0885500814765692,1.0093533396720886,,0.5012099475910267,0.2039900670448939,2.0,1.0,2.0,/tmp/n5_validation_final/t1_torchair.json,step_control_batch_cpp
+ACL_OM,unsupported,,,,,,,,,,,,,,,not_implemented

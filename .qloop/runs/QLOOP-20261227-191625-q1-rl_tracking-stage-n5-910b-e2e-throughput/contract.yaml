@@ -1,0 +1,194 @@
+schema_version: qloop-ascend-spec-v1
+run_id: QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput
+title: 'Stage N5: 910B e2e throughput, NPU physics/contact kernels & short PPO loop'
+target_repo: qyro_rl_mjlab
+embodiment: q1
+workload: rl_tracking
+upstream_sha: c03c9c76358d2a75c425200f4cef80fd4f02e8a6
+invasiveness_tier: 2
+stage_meta:
+  stage_id: N5
+  parent_run_id: QLOOP-20261227-055244-t1-rl_tracking-offline-n4
+  next_stage_hint: N6
+  expected_terminal_state: DELIVERED_FULL
+golden_oracle:
+  cache_key: q1:c03c9c76358d2a75c425200f4cef80fd4f02e8a6+t1:fcf05c563dc6fad857f4c6f15acc1864de0214fc
+  pack_dir: golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6
+  t1_pack_dir: golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc
+  forbid_full_gpu_training: true
+  strict_multi_dim: true
+  required_dimensions:
+  - D1_op_isolated
+  - D2_short_update
+  - D3_physics_multi_regime
+  - D4_cross_motion_ood
+  - D5_export_and_sim2sim
+  - D6_invariants_and_faults
+  min_cross_motion_count: 3
+allowed_globs:
+- ascend/kernels/**
+- ascend/physics/**
+- ascend/src/**
+- ascend/tests/**
+- benchmark/**
+- reports/**
+- docs/**
+- .qloop/**
+readonly_paths:
+- upstream_ref/**
+- third_party/**
+- assets/official/**
+tier1_paths:
+- upstream/**
+device_plan:
+  policy_device: npu:0
+  sim_device: cpu
+  post_devices:
+  - npu:0
+  forbid_silent_fallback: true
+precision_contract:
+  atol: 1.0e-05
+  rtol: 0.01
+  non_reset_steps:
+  - 20
+  - 100
+  - 500
+  separate_backends:
+  - warp_cuda
+  - warp_cpu
+  - native_mujoco
+hardware_requirements:
+  requires_gpu_oracle: false
+  gpu_oracle_override_reason: N5 reuses frozen Q1/T1 GoldenPacks and runs only on certified Ascend 910B; GPU use is forbidden.
+  requires_npu: true
+  certified_socs:
+  - 910B
+  forbidden_socs:
+  - 310P
+scenarios:
+- id: SC-01
+  description: Q1/T1 2304-env before/after stage decomposition and host-sync attribution with full L4 evidence
+  required: true
+- id: SC-02
+  description: Eager NPU, TorchAir or ACL OM policy paths compared on launch, transfer, e2e and unchanged precision
+  required: true
+- id: SC-03
+  description: FK/RNEA/CRBA/GAE/ObsNormalizer measured on NPU at batches 64/256/1024/2304/4096
+  required: true
+- id: SC-04
+  description: Floor contact, joint limits and constraint forces quantified at 20/100/500 steps with backend isolation
+  required: true
+- id: SC-05
+  description: Q1 20-30 iteration real PPO loop produces finite checkpoint, ONNX and ACL OM evidence
+  required: true
+- id: SC-06
+  description: Full N3/N4 regression retains atol=1e-5/rtol=0.01 and all protected contracts
+  required: true
+- id: SC-07
+  description: Red-team rejects fabricated sync counts, silent CPU fallback, FP16 precision erosion and single-batch overfitting
+  required: true
+failure_modes:
+- 'FM-01: Silent fallback to CPU when explicit accelerator fails'
+- 'FM-02: Conflating Warp CPU vs native MuJoCo differences with NPU error'
+- 'FM-03: Hidden host-device synchronization or fabricated sync counters'
+- 'FM-04: Precision erosion through default ATC FP16 or relaxed tolerances'
+- 'FM-05: Single-batch operator result generalized to untested batch sizes'
+- 'FM-06: PPO smoke test replaces real optimization or hides non-finite state'
+non_claims:
+- No GPU use, GitHub connection, protected upstream edit or T1 obs_dim unlock is permitted.
+- Kernel-only speedups are not end-to-end training speedups.
+- No full NPU contact/constraint physics is claimed unless the 20/100/500 evidence passes.
+- TorchAir or OM paths are optional; unavailable backends remain explicit non-claims rather than silent fallbacks.
+- RTX 5090 comparisons are descriptive because NPU runs use CPU native physics unless explicitly stated.
+traceability:
+  SC-01:
+  - benchmark:n5_throughput
+  SC-02:
+  - benchmark:n5_policy_paths
+  SC-03:
+  - benchmark:n5_operators
+  SC-04:
+  - benchmark:n5_contact
+  SC-05:
+  - benchmark:n5_ppo
+  SC-06:
+  - pytest:n3_n4_regression
+  SC-07:
+  - adversarial:redteam_verdict
+cpu_test_commands:
+- env PYTHONPATH=/root/qyro-ascend/ascend/src /workspace/q1/venv/bin/python -m pytest benchmark/tests ascend/tests embodiments/tests --ignore=benchmark/tests/test_fp64_oracle_replay.py -q
+parity_commands:
+- /workspace/q1/venv/bin/python benchmark/validate_n5_throughput.py --review .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/summary.json --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput_review
+- /workspace/q1/venv/bin/python benchmark/benchmark_n5_operators.py --review .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators/summary.json --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators_review
+- /workspace/q1/venv/bin/python benchmark/validate_n5_contact.py --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact
+- /workspace/q1/venv/bin/python benchmark/run_n5_ppo.py --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/ppo
+artifact_schemas:
+  throughput:
+    path: .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/summary.json
+    required_fields:
+    - status
+    - q1
+    - t1
+    - generated_at_utc
+    - device
+    required_values:
+      device: npu:0
+    acceptable_statuses:
+    - PASS
+    - BLOCKED
+    pass_condition: status == PASS
+  operators:
+    path: .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators/summary.json
+    required_fields:
+    - status
+    - batches
+    - metrics
+    - generated_at_utc
+    - device
+    required_values:
+      device: npu:0
+    acceptable_statuses:
+    - PASS
+    - BLOCKED
+    pass_condition: status == PASS
+  contact:
+    path: .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/summary.json
+    required_fields:
+    - status
+    - q1
+    - t1
+    - non_claims
+    - generated_at_utc
+    - device
+    required_values:
+      device: npu:0
+    acceptable_statuses:
+    - PASS
+    - BLOCKED
+    pass_condition: status == PASS
+  ppo:
+    path: .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/ppo/summary.json
+    required_fields:
+    - status
+    - iterations
+    - finite
+    - checkpoint
+    - onnx
+    - om
+    - generated_at_utc
+    - device
+    required_values:
+      device: npu:0
+    acceptable_statuses:
+    - PASS
+    - BLOCKED
+    pass_condition: status == PASS
+artifact_policy:
+  git_lfs_threshold_mb: 2
+  require_lfs_for_large_binaries: true
+  manifest_path: .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/artifact_manifest.json
+upstream_pr:
+  enabled: false
+  issue_ref: null
+  draft_path: .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/pr_draft.md
+  require_non_claims_section: true

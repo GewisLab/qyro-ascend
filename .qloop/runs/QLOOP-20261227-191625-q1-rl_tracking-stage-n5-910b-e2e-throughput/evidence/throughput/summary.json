@@ -1,0 +1,1120 @@
+{
+  "schema": "q1-n5-throughput-validation-v1",
+  "generated_at_utc": "2026-12-27T11:42:03.285963+00:00",
+  "status": "PASS",
+  "pass": true,
+  "device": "npu:0",
+  "num_envs": 2304,
+  "warmup_steps": 1,
+  "measured_steps": 3,
+  "cpp_threads": 8,
+  "before_evidence": {
+    "Q1": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/perf_report.json",
+    "T1": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json",
+    "research_reference": {
+      "Q1_env_steps_per_sec": 96.80672268907563,
+      "Q1_ms_per_control_step": 23800.0,
+      "source": "N5 research finding supplied with task; official MjlabVecEnv CPU sim/manager, not independently remeasured as a before row"
+    }
+  },
+  "policy_parity": {
+    "schema": "n5-policy-parity-v1",
+    "device": "npu:0",
+    "num_envs": 2304,
+    "models": {
+      "Q1": {
+        "status": "PASS",
+        "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+        "metrics": {
+          "eager_b1_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 2.089887857437134e-06,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b1_vs_eager": {
+            "pass": true,
+            "max_abs": 8.344650268554688e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b2_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 1.6726553440093994e-06,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b2_vs_eager": {
+            "pass": true,
+            "max_abs": 8.344650268554688e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b63_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 1.33514404296875e-05,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b63_vs_eager": {
+            "pass": true,
+            "max_abs": 2.86102294921875e-06,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b64_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 1.33514404296875e-05,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b64_vs_eager": {
+            "pass": true,
+            "max_abs": 3.814697265625e-06,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b129_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 1.1444091796875e-05,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b129_vs_eager": {
+            "pass": true,
+            "max_abs": 4.76837158203125e-06,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b2304_finite": {
+            "pass": true,
+            "shape": [
+              2304,
+              22
+            ]
+          },
+          "torchair_b2304_vs_eager": {
+            "pass": true,
+            "max_abs": 3.814697265625e-06,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          }
+        }
+      },
+      "T1": {
+        "status": "PASS",
+        "pack": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+        "metrics": {
+          "eager_b1_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 4.6566128730773926e-08,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b1_vs_eager": {
+            "pass": true,
+            "max_abs": 5.21540641784668e-08,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b2_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 5.21540641784668e-08,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b2_vs_eager": {
+            "pass": true,
+            "max_abs": 5.21540641784668e-08,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b63_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 2.682209014892578e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b63_vs_eager": {
+            "pass": true,
+            "max_abs": 1.1920928955078125e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b64_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 2.5331974029541016e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b64_vs_eager": {
+            "pass": true,
+            "max_abs": 1.043081283569336e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b129_vs_frozen_cpu": {
+            "pass": true,
+            "max_abs": 2.5331974029541016e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "torchair_b129_vs_eager": {
+            "pass": true,
+            "max_abs": 1.043081283569336e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          },
+          "eager_b2304_finite": {
+            "pass": true,
+            "shape": [
+              2304,
+              14
+            ]
+          },
+          "torchair_b2304_vs_eager": {
+            "pass": true,
+            "max_abs": 1.043081283569336e-07,
+            "atol": 1e-05,
+            "rtol": 0.01,
+            "finite": true
+          }
+        }
+      }
+    },
+    "pass": true,
+    "torchair_available": true
+  },
+  "runs": {
+    "eager": {
+      "Q1": {
+        "command": [
+          "/workspace/q1/venv/bin/python",
+          "/root/qyro-ascend/benchmark/profile_npu_l4.py",
+          "--output",
+          "/tmp/n5_validation_final/q1_eager",
+          "--pack",
+          "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+          "--official",
+          "/workspace/q1/repos/primebot_rl_mjlab",
+          "--device",
+          "npu:0",
+          "--steps",
+          "3",
+          "--warmup",
+          "1",
+          "--graph-mode",
+          "eager"
+        ],
+        "returncode": 0,
+        "log": "/tmp/n5_validation_final/q1_eager.log",
+        "status": "PASS",
+        "report": {
+          "schema": "q1-l4-perf-v2",
+          "generated_at_utc": "2026-12-27T11:36:43.309579+00:00",
+          "device": "npu:0",
+          "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+          "status": "PASS",
+          "soc": "910B",
+          "soc_detail": "Ascend910_9382",
+          "certification_status": "certified",
+          "num_envs": 2304,
+          "steps": 3,
+          "warmup_steps": 1,
+          "graph_mode": "eager",
+          "native": {
+            "e2e_ms_per_control_step": 2345.3937799980245,
+            "env_steps_per_sec": 982.3510319030269,
+            "wall_s": 7.036181339994073,
+            "host_sync_count": 0,
+            "backend": "q1_ascend Q1TrackingEnv CPU sim/manager"
+          },
+          "hybrid": {
+            "mean_python_ms": 0.08990662172436714,
+            "mean_h2d_transfer_ms": 2.2015966630230346,
+            "mean_d2h_transfer_ms": 0.25451004815598327,
+            "mean_api_launch_ms": 2.224660012871027,
+            "mean_device_elapsed_ms": 1.9721933404604595,
+            "mean_sync_wait_ms": 0.0,
+            "mean_cpu_sim_ms": 21522.885863281164,
+            "mean_policy_sync_wall_ms": 0.1408732496201992,
+            "e2e_wall_s": 64.58347896975465,
+            "mean_e2e_ms_per_control_step": 21527.82632325155,
+            "p99_e2e_ms_per_control_step": 23842.911363532767,
+            "max_e2e_ms_per_control_step": 23905.58548993431,
+            "timing_note": "E2E is measured wall clock. Device elapsed is a subset of sync wait and is not added to the disjoint stage sum. Python is the residual and includes manager/scheduling overhead.",
+            "physics_device": "cpu",
+            "physics_backend": "official MjlabVecEnv CPU sim/manager",
+            "env_steps_per_sec": 107.02427478762776,
+            "physics_steps_per_sec": 1070.2427478762777,
+            "host_boundary_counts_measured": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "host_boundary_counts_per_control_step": {
+              "npu_synchronizes": 2.0,
+              "implicit_d2h_syncs": 1.0,
+              "h2d_observation_transfers": 1.0,
+              "d2h_action_transfers": 1.0
+            },
+            "host_boundary_counts_total": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "boundary_metrics": {
+              "host_transfers": 0,
+              "host_bytes": 0,
+              "syncs": 0
+            },
+            "finite_action_check": true
+          },
+          "s08_reference": {
+            "gpu": "RTX 5090",
+            "num_envs": 4096,
+            "env_steps_per_sec": 91747.38035407194,
+            "physics_steps_per_sec": 917473.8035407194,
+            "source": "frozen_goldenpack"
+          },
+          "non_claims": [
+            "No official p99/p999/jitter SLA is defined; values are reported without inventing a threshold.",
+            "Q1 official MjlabVecEnv simulation and manager run on CPU; policy runs on NPU. This is not NPU physics.",
+            "The default 3-step measured loop is intentionally reduced at 2304 envs; warmup, reset and profiler time are excluded."
+          ],
+          "profiler": {
+            "trace": "/tmp/n5_validation_final/q1_eager/profiling_trace.json",
+            "policy_calls": 1,
+            "pure_kernel_ms": 0.08498500000000059,
+            "host_boundary_counts": {
+              "npu_synchronizes": 3,
+              "implicit_d2h_syncs": 0,
+              "h2d_observation_transfers": 0,
+              "d2h_action_transfers": 0,
+              "policy_calls": 1
+            },
+            "note": "Standalone profiler scope; its launch + kernel time is not E2E and is excluded from measured sync/transfer totals."
+          },
+          "pure_kernel_ms": 0.08498500000000059,
+          "api_launch_ms": 2.224660012871027,
+          "transfer_ms": 2.456106711179018,
+          "e2e_metric": {
+            "mean_python_ms": 0.08990662172436714,
+            "mean_h2d_transfer_ms": 2.2015966630230346,
+            "mean_d2h_transfer_ms": 0.25451004815598327,
+            "mean_api_launch_ms": 2.224660012871027,
+            "mean_device_elapsed_ms": 1.9721933404604595,
+            "mean_sync_wait_ms": 0.0,
+            "mean_cpu_sim_ms": 21522.885863281164,
+            "mean_policy_sync_wall_ms": 0.1408732496201992,
+            "e2e_wall_s": 64.58347896975465,
+            "mean_e2e_ms_per_control_step": 21527.82632325155,
+            "p99_e2e_ms_per_control_step": 23842.911363532767,
+            "max_e2e_ms_per_control_step": 23905.58548993431,
+            "timing_note": "E2E is measured wall clock. Device elapsed is a subset of sync wait and is not added to the disjoint stage sum. Python is the residual and includes manager/scheduling overhead.",
+            "physics_device": "cpu",
+            "physics_backend": "official MjlabVecEnv CPU sim/manager",
+            "env_steps_per_sec": 107.02427478762776,
+            "physics_steps_per_sec": 1070.2427478762777,
+            "host_boundary_counts_measured": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "host_boundary_counts_per_control_step": {
+              "npu_synchronizes": 2.0,
+              "implicit_d2h_syncs": 1.0,
+              "h2d_observation_transfers": 1.0,
+              "d2h_action_transfers": 1.0
+            },
+            "host_boundary_counts_total": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "boundary_metrics": {
+              "host_transfers": 0,
+              "host_bytes": 0,
+              "syncs": 0
+            },
+            "finite_action_check": true
+          },
+          "peak_memory_mb": 34.24365234375,
+          "host_sync_count": 6,
+          "measured_control_steps": 3,
+          "s08_comparison": {
+            "native_env_steps_per_sec": 982.3510319030269,
+            "hybrid_env_steps_per_sec": 107.02427478762776,
+            "native_vs_rtx5090_ratio": 0.010707128945937562,
+            "hybrid_vs_rtx5090_ratio": 0.0011665104156064093,
+            "note": "NPU measurements use 2304 envs and CPU simulation; RTX 5090 reference uses 4096 envs. Ratios are descriptive, not a speedup claim."
+          },
+          "pass": true
+        }
+      },
+      "T1": {
+        "command": [
+          "/workspace/q1/venv/bin/python",
+          "/root/qyro-ascend/benchmark/profile_t1_npu.py",
+          "--output",
+          "/tmp/n5_validation_final/t1_eager.json",
+          "--pack",
+          "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+          "--device",
+          "npu:0",
+          "--steps",
+          "3",
+          "--warmup",
+          "1",
+          "--threads",
+          "8",
+          "--graph-mode",
+          "eager"
+        ],
+        "returncode": 0,
+        "log": "/tmp/n5_validation_final/t1_eager.log",
+        "status": "PASS",
+        "report": {
+          "schema": "t1-npu-s08-v1",
+          "measurement_schema": "t1-npu-s08-v2",
+          "generated_at_utc": "2026-12-27T11:39:01.315404+00:00",
+          "status": "PASS",
+          "pass": true,
+          "pack": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+          "mc_repo": "/root/mc_framework_q1",
+          "t1_urdf": "/root/qyro-t1-urdf",
+          "xml": "/root/qyro-t1-urdf/xml/T1-V2.xml",
+          "xml_sha256": "9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267",
+          "upstream_sha": "fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+          "device": "npu:0",
+          "policy_device": "npu:0",
+          "graph_mode": "eager",
+          "native_backend": "mujoco_mj_step_per_env",
+          "measured_native_backend": "step_control_batch_cpp",
+          "cpp_threads": 8,
+          "num_envs": 2304,
+          "warmup_steps": 1,
+          "measured_steps": 3,
+          "decimation": 10,
+          "model_dimensions": {
+            "actual": {
+              "nq": 21,
+              "nv": 20,
+              "nu": 14,
+              "nbody": 18,
+              "sensor_count": 47,
+              "sensordata": 58
+            },
+            "expected": {
+              "nq": 21,
+              "nv": 20,
+              "nu": 14,
+              "nbody": 18,
+              "sensor_count": 47,
+              "sensordata": 58
+            },
+            "pass": true,
+            "topology_bodies": 17
+          },
+          "parity_gate": {
+            "status": "PASS",
+            "pass": true,
+            "num_envs": 4,
+            "control_steps": 3,
+            "actuators": 14,
+            "tolerance": "bit-exact",
+            "metrics": {
+              "qpos": {
+                "shape": [
+                  4,
+                  21
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "qvel": {
+                "shape": [
+                  4,
+                  20
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "qacc": {
+                "shape": [
+                  4,
+                  20
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "sensordata": {
+                "shape": [
+                  4,
+                  58
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "xpos": {
+                "shape": [
+                  4,
+                  17,
+                  3
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "xquat": {
+                "shape": [
+                  4,
+                  17,
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "ncon": {
+                "shape": [
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "nefc": {
+                "shape": [
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "solver_niter": {
+                "shape": [
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "ctrl": {
+                "shape": [
+                  4,
+                  14
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              }
+            }
+          },
+          "native": {
+            "backend": "step_control_batch_cpp",
+            "env_steps_per_sec": 10867.45223900137,
+            "physics_steps_per_sec": 108674.5223900137,
+            "mean_ms_per_control_step": 212.0092133215318,
+            "wall_s": 0.6360276399645954,
+            "control": "zero actions; no policy inference"
+          },
+          "hybrid": {
+            "mean_python_ms": 4.967269953340292,
+            "mean_h2d_transfer_ms": 0.51084339308242,
+            "mean_d2h_transfer_ms": 0.17427668596307436,
+            "mean_api_launch_ms": 0.9419866061458985,
+            "mean_device_elapsed_ms": 0.8382866581281027,
+            "mean_sync_wait_ms": 0.0,
+            "mean_cpu_sim_ms": 221.12446666384736,
+            "mean_policy_sync_wall_ms": 0.14373000400761762,
+            "e2e_wall_s": 0.683643079828471,
+            "mean_e2e_ms_per_control_step": 227.8810266094903,
+            "p99_e2e_ms_per_control_step": 253.44494082964957,
+            "max_e2e_ms_per_control_step": 254.0944698266685,
+            "disjoint_stage_sum_ms": 227.71884330237904,
+            "timing_note": "E2E is measured wall clock, not a sum. Device event elapsed is a subset of sync wait, not an additional stage. Python is the residual and includes host scheduling/gather.",
+            "host_boundary_counts_measured": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "host_boundary_counts_per_control_step": {
+              "npu_synchronizes": 2.0,
+              "implicit_d2h_syncs": 1.0,
+              "h2d_observation_transfers": 1.0,
+              "d2h_action_transfers": 1.0
+            },
+            "host_boundary_counts_total": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "env_steps_per_sec": 10110.538969741712,
+            "physics_steps_per_sec": 101105.38969741712,
+            "control_step_definition": "one 58-dim observation and 14-dim action per env; 10 native mj_step calls inside C++/OpenMP"
+          },
+          "rtx5090_reference": {
+            "env_steps_per_sec": 12877.883846504259,
+            "num_envs": 4096,
+            "source": "frozen T1 GoldenPack d6_invariants_and_s08_perf.json"
+          },
+          "comparison": {
+            "npu_policy_native_physics_vs_rtx5090_ratio": 0.785108725179739,
+            "note": "Descriptive ratio only: NPU run uses 2304 envs; RTX5090 uses 4096 and GPU simulation. No speedup claim."
+          },
+          "non_claims": [
+            "No full NPU contact, constraint solve, or simulation step is claimed.",
+            "Native MuJoCo mj_step runs inside C++/OpenMP on CPU within the measured wall time.",
+            "native_backend is a legacy report-contract label; measured_native_backend is authoritative.",
+            "The native zero-action baseline excludes policy inference and is not an equivalent GPU S08 implementation."
+          ]
+        }
+      }
+    },
+    "torchair": {
+      "Q1": {
+        "command": [
+          "/workspace/q1/venv/bin/python",
+          "/root/qyro-ascend/benchmark/profile_npu_l4.py",
+          "--output",
+          "/tmp/n5_validation_final/q1_torchair",
+          "--pack",
+          "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+          "--official",
+          "/workspace/q1/repos/primebot_rl_mjlab",
+          "--device",
+          "npu:0",
+          "--steps",
+          "3",
+          "--warmup",
+          "1",
+          "--graph-mode",
+          "torchair"
+        ],
+        "returncode": 0,
+        "log": "/tmp/n5_validation_final/q1_torchair.log",
+        "status": "PASS",
+        "report": {
+          "schema": "q1-l4-perf-v2",
+          "generated_at_utc": "2026-12-27T11:39:07.698324+00:00",
+          "device": "npu:0",
+          "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+          "status": "PASS",
+          "soc": "910B",
+          "soc_detail": "Ascend910_9382",
+          "certification_status": "certified",
+          "num_envs": 2304,
+          "steps": 3,
+          "warmup_steps": 1,
+          "graph_mode": "torchair",
+          "native": {
+            "e2e_ms_per_control_step": 2251.279706678664,
+            "env_steps_per_sec": 1023.4179223332115,
+            "wall_s": 6.753839120035991,
+            "host_sync_count": 0,
+            "backend": "q1_ascend Q1TrackingEnv CPU sim/manager"
+          },
+          "hybrid": {
+            "mean_python_ms": 0.03090997536977132,
+            "mean_h2d_transfer_ms": 0.7592933252453804,
+            "mean_d2h_transfer_ms": 0.26923674158751965,
+            "mean_api_launch_ms": 1.696163322776556,
+            "mean_device_elapsed_ms": 1.5825733343760173,
+            "mean_sync_wait_ms": 0.0,
+            "mean_cpu_sim_ms": 24527.033490051206,
+            "mean_policy_sync_wall_ms": 0.32567667464415234,
+            "e2e_wall_s": 73.59041395015083,
+            "mean_e2e_ms_per_control_step": 24530.13798338361,
+            "p99_e2e_ms_per_control_step": 25862.89893151261,
+            "max_e2e_ms_per_control_step": 25892.996209906414,
+            "timing_note": "E2E is measured wall clock. Device elapsed is a subset of sync wait and is not added to the disjoint stage sum. Python is the residual and includes manager/scheduling overhead.",
+            "physics_device": "cpu",
+            "physics_backend": "official MjlabVecEnv CPU sim/manager",
+            "env_steps_per_sec": 93.92527679871588,
+            "physics_steps_per_sec": 939.2527679871589,
+            "host_boundary_counts_measured": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "host_boundary_counts_per_control_step": {
+              "npu_synchronizes": 2.0,
+              "implicit_d2h_syncs": 1.0,
+              "h2d_observation_transfers": 1.0,
+              "d2h_action_transfers": 1.0
+            },
+            "host_boundary_counts_total": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "boundary_metrics": {
+              "host_transfers": 0,
+              "host_bytes": 0,
+              "syncs": 0
+            },
+            "finite_action_check": true
+          },
+          "s08_reference": {
+            "gpu": "RTX 5090",
+            "num_envs": 4096,
+            "env_steps_per_sec": 91747.38035407194,
+            "physics_steps_per_sec": 917473.8035407194,
+            "source": "frozen_goldenpack"
+          },
+          "non_claims": [
+            "No official p99/p999/jitter SLA is defined; values are reported without inventing a threshold.",
+            "Q1 official MjlabVecEnv simulation and manager run on CPU; policy runs on NPU. This is not NPU physics.",
+            "The default 3-step measured loop is intentionally reduced at 2304 envs; warmup, reset and profiler time are excluded."
+          ],
+          "profiler": {
+            "trace": "/tmp/n5_validation_final/q1_torchair/profiling_trace.json",
+            "policy_calls": 1,
+            "pure_kernel_ms": 0.10978299999998126,
+            "host_boundary_counts": {
+              "npu_synchronizes": 3,
+              "implicit_d2h_syncs": 0,
+              "h2d_observation_transfers": 0,
+              "d2h_action_transfers": 0,
+              "policy_calls": 1
+            },
+            "note": "Standalone profiler scope; its launch + kernel time is not E2E and is excluded from measured sync/transfer totals."
+          },
+          "pure_kernel_ms": 0.10978299999998126,
+          "api_launch_ms": 1.696163322776556,
+          "transfer_ms": 1.0285300668329,
+          "e2e_metric": {
+            "mean_python_ms": 0.03090997536977132,
+            "mean_h2d_transfer_ms": 0.7592933252453804,
+            "mean_d2h_transfer_ms": 0.26923674158751965,
+            "mean_api_launch_ms": 1.696163322776556,
+            "mean_device_elapsed_ms": 1.5825733343760173,
+            "mean_sync_wait_ms": 0.0,
+            "mean_cpu_sim_ms": 24527.033490051206,
+            "mean_policy_sync_wall_ms": 0.32567667464415234,
+            "e2e_wall_s": 73.59041395015083,
+            "mean_e2e_ms_per_control_step": 24530.13798338361,
+            "p99_e2e_ms_per_control_step": 25862.89893151261,
+            "max_e2e_ms_per_control_step": 25892.996209906414,
+            "timing_note": "E2E is measured wall clock. Device elapsed is a subset of sync wait and is not added to the disjoint stage sum. Python is the residual and includes manager/scheduling overhead.",
+            "physics_device": "cpu",
+            "physics_backend": "official MjlabVecEnv CPU sim/manager",
+            "env_steps_per_sec": 93.92527679871588,
+            "physics_steps_per_sec": 939.2527679871589,
+            "host_boundary_counts_measured": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "host_boundary_counts_per_control_step": {
+              "npu_synchronizes": 2.0,
+              "implicit_d2h_syncs": 1.0,
+              "h2d_observation_transfers": 1.0,
+              "d2h_action_transfers": 1.0
+            },
+            "host_boundary_counts_total": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "boundary_metrics": {
+              "host_transfers": 0,
+              "host_bytes": 0,
+              "syncs": 0
+            },
+            "finite_action_check": true
+          },
+          "peak_memory_mb": 43.24755859375,
+          "host_sync_count": 6,
+          "measured_control_steps": 3,
+          "s08_comparison": {
+            "native_env_steps_per_sec": 1023.4179223332115,
+            "hybrid_env_steps_per_sec": 93.92527679871588,
+            "native_vs_rtx5090_ratio": 0.011154737262073664,
+            "hybrid_vs_rtx5090_ratio": 0.001023737968716262,
+            "note": "NPU measurements use 2304 envs and CPU simulation; RTX 5090 reference uses 4096 envs. Ratios are descriptive, not a speedup claim."
+          },
+          "pass": true
+        }
+      },
+      "T1": {
+        "command": [
+          "/workspace/q1/venv/bin/python",
+          "/root/qyro-ascend/benchmark/profile_t1_npu.py",
+          "--output",
+          "/tmp/n5_validation_final/t1_torchair.json",
+          "--pack",
+          "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+          "--device",
+          "npu:0",
+          "--steps",
+          "3",
+          "--warmup",
+          "1",
+          "--threads",
+          "8",
+          "--graph-mode",
+          "torchair"
+        ],
+        "returncode": 0,
+        "log": "/tmp/n5_validation_final/t1_torchair.log",
+        "status": "PASS",
+        "report": {
+          "schema": "t1-npu-s08-v1",
+          "measurement_schema": "t1-npu-s08-v2",
+          "generated_at_utc": "2026-12-27T11:41:56.518542+00:00",
+          "status": "PASS",
+          "pass": true,
+          "pack": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+          "mc_repo": "/root/mc_framework_q1",
+          "t1_urdf": "/root/qyro-t1-urdf",
+          "xml": "/root/qyro-t1-urdf/xml/T1-V2.xml",
+          "xml_sha256": "9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267",
+          "upstream_sha": "fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+          "device": "npu:0",
+          "policy_device": "npu:0",
+          "graph_mode": "torchair",
+          "native_backend": "mujoco_mj_step_per_env",
+          "measured_native_backend": "step_control_batch_cpp",
+          "cpp_threads": 8,
+          "num_envs": 2304,
+          "warmup_steps": 1,
+          "measured_steps": 3,
+          "decimation": 10,
+          "model_dimensions": {
+            "actual": {
+              "nq": 21,
+              "nv": 20,
+              "nu": 14,
+              "nbody": 18,
+              "sensor_count": 47,
+              "sensordata": 58
+            },
+            "expected": {
+              "nq": 21,
+              "nv": 20,
+              "nu": 14,
+              "nbody": 18,
+              "sensor_count": 47,
+              "sensordata": 58
+            },
+            "pass": true,
+            "topology_bodies": 17
+          },
+          "parity_gate": {
+            "status": "PASS",
+            "pass": true,
+            "num_envs": 4,
+            "control_steps": 3,
+            "actuators": 14,
+            "tolerance": "bit-exact",
+            "metrics": {
+              "qpos": {
+                "shape": [
+                  4,
+                  21
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "qvel": {
+                "shape": [
+                  4,
+                  20
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "qacc": {
+                "shape": [
+                  4,
+                  20
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "sensordata": {
+                "shape": [
+                  4,
+                  58
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "xpos": {
+                "shape": [
+                  4,
+                  17,
+                  3
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "xquat": {
+                "shape": [
+                  4,
+                  17,
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "ncon": {
+                "shape": [
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "nefc": {
+                "shape": [
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "solver_niter": {
+                "shape": [
+                  4
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              },
+              "ctrl": {
+                "shape": [
+                  4,
+                  14
+                ],
+                "max_abs": 0.0,
+                "bit_exact": true
+              }
+            }
+          },
+          "native": {
+            "backend": "step_control_batch_cpp",
+            "env_steps_per_sec": 12057.46617894856,
+            "physics_steps_per_sec": 120574.6617894856,
+            "mean_ms_per_control_step": 191.08492330027124,
+            "wall_s": 0.5732547699008137,
+            "control": "zero actions; no policy inference"
+          },
+          "hybrid": {
+            "mean_python_ms": 9.108083245034019,
+            "mean_h2d_transfer_ms": 0.5012099475910267,
+            "mean_d2h_transfer_ms": 0.2039900670448939,
+            "mean_api_launch_ms": 1.0885500814765692,
+            "mean_device_elapsed_ms": 1.0093533396720886,
+            "mean_sync_wait_ms": 0.0,
+            "mean_cpu_sim_ms": 253.72548672991493,
+            "mean_policy_sync_wall_ms": 0.21592993289232254,
+            "e2e_wall_s": 0.7945852000266314,
+            "mean_e2e_ms_per_control_step": 264.86173334221047,
+            "p99_e2e_ms_per_control_step": 324.8262273380533,
+            "max_e2e_ms_per_control_step": 326.62255014292896,
+            "disjoint_stage_sum_ms": 264.62732007106143,
+            "timing_note": "E2E is measured wall clock, not a sum. Device event elapsed is a subset of sync wait, not an additional stage. Python is the residual and includes host scheduling/gather.",
+            "host_boundary_counts_measured": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "host_boundary_counts_per_control_step": {
+              "npu_synchronizes": 2.0,
+              "implicit_d2h_syncs": 1.0,
+              "h2d_observation_transfers": 1.0,
+              "d2h_action_transfers": 1.0
+            },
+            "host_boundary_counts_total": {
+              "npu_synchronizes": 6,
+              "implicit_d2h_syncs": 3,
+              "h2d_observation_transfers": 3,
+              "d2h_action_transfers": 3
+            },
+            "env_steps_per_sec": 8698.878357875703,
+            "physics_steps_per_sec": 86988.78357875702,
+            "control_step_definition": "one 58-dim observation and 14-dim action per env; 10 native mj_step calls inside C++/OpenMP"
+          },
+          "rtx5090_reference": {
+            "env_steps_per_sec": 12877.883846504259,
+            "num_envs": 4096,
+            "source": "frozen T1 GoldenPack d6_invariants_and_s08_perf.json"
+          },
+          "comparison": {
+            "npu_policy_native_physics_vs_rtx5090_ratio": 0.6754897358572651,
+            "note": "Descriptive ratio only: NPU run uses 2304 envs; RTX5090 uses 4096 and GPU simulation. No speedup claim."
+          },
+          "non_claims": [
+            "No full NPU contact, constraint solve, or simulation step is claimed.",
+            "Native MuJoCo mj_step runs inside C++/OpenMP on CPU within the measured wall time.",
+            "native_backend is a legacy report-contract label; measured_native_backend is authoritative.",
+            "The native zero-action baseline excludes policy inference and is not an equivalent GPU S08 implementation."
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "Q1": {
+      "before_env_steps_per_sec": 93.3640343308589,
+      "after_eager_env_steps_per_sec": 107.02427478762776,
+      "after_torchair_env_steps_per_sec": 93.92527679871588,
+      "torchair_vs_eager_ratio": 0.8776072249505572,
+      "before_comparability": "INVALID_METRIC",
+      "note": "Q1 before double-counted launch in E2E and mixed warmup/profiler sync counts. T1 before used serial Python mj_step. Ratios are descriptive, not like-for-like speedup claims."
+    },
+    "T1": {
+      "before_env_steps_per_sec": 1644.126522185454,
+      "after_eager_env_steps_per_sec": 10110.538969741712,
+      "after_torchair_env_steps_per_sec": 8698.878357875703,
+      "torchair_vs_eager_ratio": 0.8603773136040767,
+      "before_comparability": "DIFFERENT_BACKEND",
+      "note": "Q1 before double-counted launch in E2E and mixed warmup/profiler sync counts. T1 before used serial Python mj_step. Ratios are descriptive, not like-for-like speedup claims."
+    }
+  },
+  "rtx5090_references": {
+    "Q1": {
+      "gpu": "RTX 5090",
+      "num_envs": 4096,
+      "env_steps_per_sec": 91747.38035407194,
+      "physics_steps_per_sec": 917473.8035407194,
+      "source": "frozen_goldenpack"
+    },
+    "T1": {
+      "env_steps_per_sec": 12877.883846504259,
+      "num_envs": 4096,
+      "source": "frozen T1 GoldenPack d6_invariants_and_s08_perf.json"
+    },
+    "note": "4096-env GPU simulation references are descriptive; no speedup claim against 2304-env CPU simulation."
+  },
+  "acl_om": {
+    "status": "UNSUPPORTED_IN_PROCESS",
+    "implemented": false,
+    "reason": "No in-process ACL OM rollout runtime is implemented. N3/N4 offline OM policy evidence is not relabeled as throughput or simulation evidence.",
+    "env_steps_per_sec": null
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/n5_validation_final/policy_parity.json",
+      "bytes": 4876,
+      "sha256": "dfc39da885acf85a2318895775876e141c1ce57ef332512e2f473063b54d3c26"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_eager/perf_report.json",
+      "bytes": 5538,
+      "sha256": "09f888bd77c0e281bbb74ca92d632b21ffde0246c65b9faebe550785924d42d2"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_eager/profiling.csv",
+      "bytes": 761,
+      "sha256": "79e15a71a3e4e8b6687093977f90d9e215ffc711554879a82b94414145edde8b"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_eager/profiling_trace.json",
+      "bytes": 29150,
+      "sha256": "c5c7c4bd5e728fe121ecf28bfd42cf00ca77ae4042b0290317acf36c04cf03fe"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_eager.log",
+      "bytes": 14304,
+      "sha256": "43421e23a24837cdf6dcaefdf55611deb26a06e4140120a09a2b47c832a4ec95"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_torchair/perf_report.json",
+      "bytes": 5539,
+      "sha256": "9ed088fce9009e23187265d0ad9fb5129e704ecb4352a5674d91d269ca075f36"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_torchair/profiling.csv",
+      "bytes": 806,
+      "sha256": "48e4691ec58586eeba58de0eb79bb504104a14c4ac2c249d4cf5e8b2abde7620"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_torchair/profiling_trace.json",
+      "bytes": 10515,
+      "sha256": "1ce7ab47b455d3aa5c69bea7fcdeee5a24f3810ff89d28d69daf2e2aefb9d2be"
+    },
+    {
+      "path": "/tmp/n5_validation_final/q1_torchair.log",
+      "bytes": 14305,
+      "sha256": "c0fa4f6c31b9c3bd57f1377375fdacc20b1ca7699c0d0d84c7759d31a0d64894"
+    },
+    {
+      "path": "/tmp/n5_validation_final/t1_eager.csv",
+      "bytes": 652,
+      "sha256": "ddedee7eb71c2320f5aca4f82c5b2ab058ca63324504329802d34e0fdb8cecfd"
+    },
+    {
+      "path": "/tmp/n5_validation_final/t1_eager.json",
+      "bytes": 5285,
+      "sha256": "0bcd52ec77b74f41fa495ff222379ce3ed876b379469fa76171baff288d0810c"
+    },
+    {
+      "path": "/tmp/n5_validation_final/t1_eager.log",
+      "bytes": 5470,
+      "sha256": "4ea2c550c48bc051d75303850107aad0048e4300ab4bbef3508ebd7e2eec81f4"
+    },
+    {
+      "path": "/tmp/n5_validation_final/t1_torchair.csv",
+      "bytes": 693,
+      "sha256": "695255986d364c10bfc7a67cc0b4f2f2c591e2da68a4a2723770a6cc0042efb7"
+    },
+    {
+      "path": "/tmp/n5_validation_final/t1_torchair.json",
+      "bytes": 5291,
+      "sha256": "d15fff04f73feba88d8d8a9aa0654865517b235863dd45c1d6bb1d9dac88f509"
+    },
+    {
+      "path": "/tmp/n5_validation_final/t1_torchair.log",
+      "bytes": 5476,
+      "sha256": "08995284cd5ef8835f7f2774f05a9ba1f0f91f1e776c7bd96e4ef061eb11b25f"
+    }
+  ],
+  "non_claims": [
+    "No full NPU Q1/T1 physics or contact is claimed.",
+    "Before Q1 metric is invalid for E2E comparison; before T1 used a different serial backend.",
+    "No OM throughput number is fabricated."
+  ],
+  "q1": {
+    "before_env_steps_per_sec": 93.3640343308589,
+    "after_eager_env_steps_per_sec": 107.02427478762776,
+    "after_torchair_env_steps_per_sec": 93.92527679871588,
+    "torchair_vs_eager_ratio": 0.8776072249505572,
+    "before_comparability": "INVALID_METRIC",
+    "note": "Q1 before double-counted launch in E2E and mixed warmup/profiler sync counts. T1 before used serial Python mj_step. Ratios are descriptive, not like-for-like speedup claims."
+  },
+  "t1": {
+    "before_env_steps_per_sec": 1644.126522185454,
+    "after_eager_env_steps_per_sec": 10110.538969741712,
+    "after_torchair_env_steps_per_sec": 8698.878357875703,
+    "torchair_vs_eager_ratio": 0.8603773136040767,
+    "before_comparability": "DIFFERENT_BACKEND",
+    "note": "Q1 before double-counted launch in E2E and mixed warmup/profiler sync counts. T1 before used serial Python mj_step. Ratios are descriptive, not like-for-like speedup claims."
+  }
+}
