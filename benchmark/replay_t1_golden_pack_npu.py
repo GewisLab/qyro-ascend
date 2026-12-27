@@ -10,6 +10,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+import mujoco
 import numpy as np
 import onnxruntime as ort
 import torch
@@ -24,6 +25,10 @@ BATCHES = (1, 2, 63, 64, 129)
 OBS_DIM = 58
 ACT_DIM = 14
 UPSTREAM_SHA = "fcf05c563dc6fad857f4c6f15acc1864de0214fc"
+XML_SHA = "9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267"
+DEFAULT_T1_URDF = Path("/root/qyro-t1-urdf")
+DEFAULT_MC_REPO = Path("/root/mc_framework_q1")
+DEFAULT_XML = DEFAULT_T1_URDF / "xml/T1-V2.xml"
 DEFAULT_PACK = REPO / "golden_packs/t1" / UPSTREAM_SHA
 
 
@@ -41,6 +46,42 @@ def _verify_pack(pack: Path) -> None:
             raise ValueError(f"T1 artifact size mismatch: {path}")
         if hashlib.sha256(path.read_bytes()).hexdigest() != artifact["sha256"]:
             raise ValueError(f"T1 artifact SHA256 mismatch: {path}")
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _load_pinned_model(xml: Path) -> tuple[mujoco.MjModel, object, dict]:
+    """Load the pinned T1 model and reject XML substitutions before physics gates."""
+    if not xml.is_file():
+        raise ValueError(f"t1_xml_missing: {xml}")
+    if _sha256(xml) != XML_SHA:
+        raise ValueError(f"t1_xml_sha256_mismatch: {xml}")
+    model = mujoco.MjModel.from_xml_path(str(xml))
+    actual = {
+        "nq": int(model.nq),
+        "nv": int(model.nv),
+        "nu": int(model.nu),
+        "nbody": int(model.nbody),
+        "sensor_count": int(model.nsensor),
+        "sensordata": int(model.nsensordata),
+    }
+    expected = {"nq": 21, "nv": 20, "nu": 14, "nbody": 18, "sensor_count": 47, "sensordata": 58}
+    dimensions = {
+        "actual": actual,
+        "expected": expected,
+        "pass": actual == expected,
+        "topology_bodies": int(model.nbody - 1),
+    }
+    if not dimensions["pass"]:
+        raise ValueError(f"t1_model_dimensions_mismatch: {actual}")
+    from q1_ascend.physics.topology import Q1Topology
+
+    topology = Q1Topology.from_model(model, dtype=np.float64)
+    if topology.num_bodies != 17:
+        raise ValueError(f"unexpected T1 robot topology body count: {topology.num_bodies}")
+    return model, topology, dimensions
 
 
 def _metric(name: str, actual, expected, atol: float = 1e-5, rtol: float = 1e-2) -> dict:
@@ -94,7 +135,59 @@ def _load_policy(checkpoint: Path, device: str) -> torch.nn.Module:
     return policy.to(device).eval()
 
 
-def run_d1(pack: Path, policy: torch.nn.Module, device: str) -> dict:
+def _quat_align(actual: np.ndarray, expected: np.ndarray) -> np.ndarray:
+    flip = np.sum(actual * expected, axis=-1, keepdims=True) < 0
+    return np.where(flip, -actual, actual)
+
+
+def _physics_rows(
+    model: mujoco.MjModel,
+    topology,
+    device: str,
+    prefix: str,
+    qpos: np.ndarray,
+    qvel: np.ndarray,
+    qacc: np.ndarray,
+) -> dict:
+    """Compare NPU FP64 operators with native MuJoCo at identical states."""
+    from q1_ascend.physics.fp64_rnea import (
+        fk_fp64_npu,
+        mass_matrix_fp64_npu,
+        rnea_fp64_npu,
+    )
+    from q1_ascend.physics.reference import (
+        batched_fk_mujoco,
+        mass_matrix_mujoco,
+        rnea_mujoco,
+    )
+
+    qp = torch.from_numpy(qpos).to(device=device, dtype=torch.float64)
+    qv = torch.from_numpy(qvel).to(device=device, dtype=torch.float64)
+    qa = torch.from_numpy(qacc).to(device=device, dtype=torch.float64)
+    actual_fk = fk_fp64_npu(qp, topology).cpu().numpy()
+    expected_fk = batched_fk_mujoco(model, topology.body_ids, qpos)
+    rows = {
+        f"{prefix}/fk_pos": _metric(f"{prefix}/fk_pos", actual_fk[..., :3], expected_fk[..., :3]),
+        f"{prefix}/fk_quat": _metric(
+            f"{prefix}/fk_quat",
+            _quat_align(actual_fk[..., 3:], expected_fk[..., 3:]),
+            expected_fk[..., 3:],
+        ),
+        f"{prefix}/rnea": _metric(
+            f"{prefix}/rnea",
+            rnea_fp64_npu(qp, qv, qa[:, :, None], topology).cpu().numpy()[:, :, 0],
+            rnea_mujoco(model, qpos, qvel, qacc),
+        ),
+        f"{prefix}/mass": _metric(
+            f"{prefix}/mass",
+            mass_matrix_fp64_npu(qp, topology).cpu().numpy(),
+            mass_matrix_mujoco(model, qpos),
+        ),
+    }
+    return rows
+
+
+def run_d1(pack: Path, policy: torch.nn.Module, device: str, xml: Path = DEFAULT_XML) -> dict:
     from q1_ascend.kernels.ppo_ops import gae_advantages
 
     with np.load(pack / "d1_op_isolated.npz", allow_pickle=False) as archive:
@@ -128,19 +221,49 @@ def run_d1(pack: Path, policy: torch.nn.Module, device: str) -> dict:
         )
         rows["gae_adv_vs_cpu"] = _metric("gae_adv_vs_cpu", adv.cpu().numpy(), data["gae_adv_cpu"])
         rows["gae_ret_vs_cpu"] = _metric("gae_ret_vs_cpu", ret.cpu().numpy(), data["gae_ret_cpu"])
-    reset_xml = Path(os.environ.get("T1_XML", "/root/autodl-tmp/work/qyro-t1-urdf/xml/T1-V2.xml"))
+
+    # The frozen pack's reset files are not used: derive a fresh default reset from
+    # the pinned XML and generate the native MuJoCo FK/sensors at that same state.
     reset = {
         "status": "BLOCKED",
-        "reason": "t1_xml_missing",
-        "expected_path": str(reset_xml),
+        "reason": "t1_pinned_xml_invalid",
+        "expected_path": str(xml),
         "upstream_sha": UPSTREAM_SHA,
+        "xml_sha256": XML_SHA,
+        "reset_source": "model.qpos0 with qvel=0 and deterministic nonzero qacc",
+        "reset_npz_used": False,
     }
-    if reset_xml.exists():
-        reset = {
-            "status": "BLOCKED",
-            "reason": "t1_npu_physics_adapter_not_implemented",
-            "path": str(reset_xml),
+    physics = {}
+    if xml.is_file() and _sha256(xml) == XML_SHA:
+        model, topology, dimensions = _load_pinned_model(xml)
+        native = mujoco.MjData(model)
+        native.qpos[:] = model.qpos0
+        native.qvel[:] = 0.0
+        native.ctrl[:] = 0.0
+        mujoco.mj_forward(model, native)
+        qpos = np.asarray(model.qpos0, dtype=np.float64)[None].copy()
+        qvel = np.zeros((1, model.nv), dtype=np.float64)
+        qacc = np.random.default_rng(20261227).normal(scale=0.1, size=qvel.shape)
+        with torch.inference_mode():
+            physics = _physics_rows(model, topology, device, "reset", qpos, qvel, qacc)
+        sensors = native.sensordata.copy()
+        sensor_check = {
+            "shape": list(sensors.shape),
+            "finite": bool(np.isfinite(sensors).all()),
+            "pass": sensors.shape == (model.nsensordata,) and bool(np.isfinite(sensors).all()),
+            "comparison": "Native MuJoCo reference generated; no NPU sensor operator is claimed.",
         }
+        reset.update(
+            {
+                "status": "PASS" if _all(physics) and sensor_check["pass"] else "FAIL",
+                "reason": None,
+                "path": str(xml),
+                "xml_sha256": _sha256(xml),
+                "dimensions": dimensions,
+                "sensors": sensor_check,
+                "metrics": physics,
+            }
+        )
     return {
         "pass": _all(rows) and reset["status"] == "PASS",
         "policy_pass": _all(rows),
@@ -198,13 +321,14 @@ def run_d2(pack: Path, device: str) -> dict:
     return {"pass": _all(rows), "metrics": rows}
 
 
-def run_d3_d4(pack: Path) -> dict:
+def run_d3_d4(pack: Path, device: str = "npu:0", xml: Path = DEFAULT_XML) -> dict:
     regimes = {
         "t1_quadruped_stand": ("zero", "pd_hold"),
         "t1_wheel_drive": ("wheel_spin",),
         "t1_mode_transition_adversarial": ("adversarial",),
     }
     backends = ("warp_cuda", "warp_cpu", "native_mujoco")
+    pairs = (("warp_cuda", "warp_cpu"), ("warp_cpu", "native_mujoco"), ("warp_cuda", "native_mujoco"))
     frames = (0, 19, 99, 199, 499)
     divergence_rows = {}
     for regime, modes in regimes.items():
@@ -214,25 +338,70 @@ def run_d3_d4(pack: Path) -> dict:
                 path = pack / "dynamics" / regime / f"{mode}_{backend}_500.npz"
                 with np.load(path, allow_pickle=False) as archive:
                     states[backend] = (
-                        np.stack([archive["qpos"][frame] for frame in frames]),
-                        np.stack([archive["qvel"][frame] for frame in frames]),
+                        np.stack([archive["qpos"][frame] for frame in frames]).astype(np.float64),
+                        np.stack([archive["qvel"][frame] for frame in frames]).astype(np.float64),
                     )
-            for left, right in (("warp_cuda", "warp_cpu"), ("warp_cpu", "native_mujoco")):
+            for left, right in pairs:
                 key = f"{regime}/{mode}/{left}_vs_{right}"
                 divergence_rows[key] = {
                     "qpos": _metric(f"{key}/qpos", states[left][0], states[right][0]),
                     "qvel": _metric(f"{key}/qvel", states[left][1], states[right][1]),
                     "note": "Cross-backend trajectory divergence is reported, not attributed to NPU operator error.",
                 }
-    return {
+    result = {
         "pass": False,
         "status": "BLOCKED",
-        "reason": "t1_xml_missing",
-        "expected_path": os.environ.get("T1_XML", "/root/autodl-tmp/work/qyro-t1-urdf/xml/T1-V2.xml"),
+        "reason": "t1_pinned_xml_invalid",
+        "expected_path": str(xml),
         "upstream_sha": UPSTREAM_SHA,
+        "xml_sha256": XML_SHA,
         "cross_backend_divergence": divergence_rows,
         "frames": list(frames),
+        "metrics": {},
     }
+    if not xml.is_file() or _sha256(xml) != XML_SHA:
+        return result
+    model, topology, dimensions = _load_pinned_model(xml)
+    rows = {}
+    with torch.inference_mode():
+        for regime, modes in regimes.items():
+            for mode in modes:
+                states = {}
+                for backend in backends:
+                    path = pack / "dynamics" / regime / f"{mode}_{backend}_500.npz"
+                    with np.load(path, allow_pickle=False) as archive:
+                        states[backend] = (
+                            np.stack([archive["qpos"][frame] for frame in frames]).astype(np.float64),
+                            np.stack([archive["qvel"][frame] for frame in frames]).astype(np.float64),
+                        )
+                _qpos, qvel = states["native_mujoco"]
+                # Same generated acceleration for every backend and frozen frame.
+                qacc = np.random.default_rng(499).normal(scale=0.1, size=qvel.shape)
+                for backend in backends:
+                    rows.update(
+                        _physics_rows(
+                            model,
+                            topology,
+                            device,
+                            f"{regime}/{mode}/{backend}",
+                            states[backend][0],
+                            states[backend][1],
+                            qacc,
+                        )
+                    )
+    result.update(
+        {
+            "pass": _all(rows),
+            "status": "PASS" if _all(rows) else "FAIL",
+            "reason": None,
+            "path": str(xml),
+            "xml_sha256": _sha256(xml),
+            "dimensions": dimensions,
+            "metrics": rows,
+            "same_state_reference": "Native MuJoCo RNEA/CRBA/FK at each backend's frozen qpos/qvel and a shared deterministic qacc.",
+        }
+    )
+    return result
 
 
 def run_d5(pack: Path, policy: torch.nn.Module, device: str) -> dict:
@@ -255,7 +424,40 @@ def run_d5(pack: Path, policy: torch.nn.Module, device: str) -> dict:
     return {"pass": _all(rows), "metrics": rows, "npu_provider_claimed": False}
 
 
-def run_d6(pack: Path, policy: torch.nn.Module, device: str) -> dict:
+def _validate_s08_report(report_path: Path | None) -> dict:
+    if report_path is None:
+        return {"status": "BLOCKED", "reason": "t1_s08_report_not_supplied", "pass": False}
+    try:
+        report = json.loads(report_path.read_text())
+        throughput = float(report["hybrid"]["env_steps_per_sec"])
+        report_xml = Path(report.get("xml", ""))
+        valid = (
+            report.get("schema") == "t1-npu-s08-v1"
+            and report.get("status") == "PASS"
+            and report.get("pass") is True
+            and report.get("upstream_sha") == UPSTREAM_SHA
+            and report.get("xml_sha256") == XML_SHA
+            and report_xml.is_file()
+            and _sha256(report_xml) == XML_SHA
+            and report.get("num_envs") == 2304
+            and report.get("policy_device", "").startswith("npu:")
+            and report.get("native_backend") == "mujoco_mj_step_per_env"
+            and bool(np.isfinite(throughput))
+            and throughput > 0
+        )
+        return {
+            "status": "PASS" if valid else "FAIL",
+            "reason": "valid_measured_report" if valid else "t1_s08_report_invalid",
+            "pass": valid,
+            "path": str(report_path),
+            "env_steps_per_sec": throughput,
+            "report": report,
+        }
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"status": "BLOCKED", "reason": f"t1_s08_report_unreadable: {exc}", "pass": False}
+
+
+def run_d6(pack: Path, policy: torch.nn.Module, device: str, s08_report: Path | None = None) -> dict:
     golden = json.loads((pack / "d6_invariants_and_s08_perf.json").read_text())
     with np.load(pack / "d1_op_isolated.npz", allow_pickle=False) as archive:
         batch1 = archive["batch_1_input"]
@@ -272,11 +474,16 @@ def run_d6(pack: Path, policy: torch.nn.Module, device: str) -> dict:
             "env_steps_per_sec": baseline,
         },
     }
+    s08 = _validate_s08_report(s08_report)
+    rows["npu_s08_report"] = {"pass": s08["pass"]}
+    invariants_pass = _all({key: row for key, row in rows.items() if key != "npu_s08_report"})
     return {
-        "pass": _all(rows),
+        "pass": invariants_pass and s08["pass"],
+        "invariants_pass": invariants_pass,
         "metrics": rows,
-        "npu_s08_status": "BLOCKED",
-        "npu_s08_reason": "t1_batched_env_unavailable",
+        "npu_s08_status": s08["status"],
+        "npu_s08_reason": s08["reason"],
+        "npu_s08": s08,
     }
 
 
@@ -284,21 +491,26 @@ def run(args) -> dict:
     sys.path.insert(0, str(REPO / "ascend/src"))
     pack = args.pack.resolve()
     _verify_pack(pack)
+    xml = args.xml or Path(os.environ.get("T1_XML", str(args.t1_urdf / "xml/T1-V2.xml")))
     policy = _load_policy(pack / "checkpoint.pt", args.device)
     result = {
-        "schema": "t1-goldenpack-npu-alignment-v1",
+        "schema": "t1-goldenpack-npu-alignment-v2",
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "device": args.device,
         "pack": str(pack),
-        "D1": run_d1(pack, policy, args.device),
+        "mc_repo": str(args.mc_repo),
+        "t1_urdf": str(args.t1_urdf),
+        "xml": str(xml),
+        "D1": run_d1(pack, policy, args.device, xml),
         "D2": run_d2(pack, args.device),
-        "D3_D4": run_d3_d4(pack),
+        "D3_D4": run_d3_d4(pack, args.device, xml),
         "D5": run_d5(pack, policy, args.device),
-        "D6_S08": run_d6(pack, policy, args.device),
+        "D6_S08": run_d6(pack, policy, args.device, args.s08_report),
         "non_claims": [
             "T1 obs_dim remains None in embodiments/t1.py; 58 is inferred only from this GoldenPack checkpoint.",
             "No full NPU T1 contact/constraint physics is claimed.",
-            "No ONNX NPU provider or T1 NPU S08 throughput is claimed.",
+            "No ONNX NPU provider is claimed.",
+            "T1 NPU S08 uses native MuJoCo mj_step per env with explicit host/NPU policy boundaries; it is not full NPU simulation.",
             "Booster T1 assets are never substituted for the pinned Qyro T1-V2 model.",
         ],
     }
@@ -314,6 +526,10 @@ def main() -> None:
     parser.add_argument("--pack", type=Path, default=DEFAULT_PACK)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="npu:0")
+    parser.add_argument("--mc-repo", type=Path, default=DEFAULT_MC_REPO)
+    parser.add_argument("--t1-urdf", type=Path, default=DEFAULT_T1_URDF)
+    parser.add_argument("--xml", type=Path, default=None)
+    parser.add_argument("--s08-report", type=Path, default=None)
     args = parser.parse_args()
     result = run(args)
     print(json.dumps({name: result[name]["pass"] for name in ("D1", "D2", "D3_D4", "D5", "D6_S08")} | {"overall_pass": result["overall_pass"]}, indent=2))

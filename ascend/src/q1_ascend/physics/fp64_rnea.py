@@ -1,4 +1,4 @@
-"""FP64 eager NPU Newton-Euler recursion for fixed-Q1 precision mode."""
+"""FP64 eager NPU Newton-Euler recursion for tree rigid-body topologies."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import weakref
 
 import torch
 
-from .topology import Q1_NV, Q1Topology
+from .topology import JOINT_FREE, JOINT_HINGE, JOINT_SLIDE, Q1Topology
 
 _CACHE: dict[tuple[int, str], tuple[weakref.ReferenceType, dict[str, torch.Tensor]]] = {}
 
@@ -81,17 +81,31 @@ def _constants(topology: Q1Topology, device: torch.device) -> dict[str, torch.Te
     return values
 
 
+def _dimensions(topology: Q1Topology) -> tuple[int, int]:
+    """Derive generalized dimensions from the topology, not a robot name."""
+    widths = {JOINT_FREE: 7, JOINT_HINGE: 1, JOINT_SLIDE: 1}
+    addresses = [
+        address + widths[joint_type]
+        for joint_type, address in zip(topology.joint_types, topology.qpos_addresses)
+        if joint_type in widths
+    ]
+    if not addresses or any(address < 0 for address in addresses):
+        raise ValueError("topology has invalid joint qpos addresses")
+    return max(addresses), len(topology.dof_armature)
+
+
 def _validate(qpos: torch.Tensor, qvel: torch.Tensor, topology: Q1Topology) -> int:
+    nq, nv = _dimensions(topology)
     if not isinstance(qpos, torch.Tensor) or not qpos.is_npu or qpos.dtype != torch.float64:
         raise ValueError("qpos 必须为 FP64 NPU tensor")
-    if qpos.ndim != 2 or qpos.shape[1] != 29 or qpos.shape[0] == 0 or not qpos.is_contiguous():
-        raise ValueError("qpos 必须为非空连续 (N,29) FP64 NPU tensor")
+    if qpos.ndim != 2 or qpos.shape[1] != nq or qpos.shape[0] == 0 or not qpos.is_contiguous():
+        raise ValueError(f"qpos 必须为非空连续 (N,{nq}) FP64 NPU tensor")
     if not isinstance(qvel, torch.Tensor) or not qvel.is_npu or qvel.dtype != torch.float64:
         raise ValueError("qvel 必须为 FP64 NPU tensor")
-    if qvel.shape != (qpos.shape[0], Q1_NV) or not qvel.is_contiguous() or qvel.device != qpos.device:
-        raise ValueError("qvel 必须为同设备连续 (N,28) FP64 NPU tensor")
-    if topology.num_bodies != 26:
-        raise ValueError("FP64 RNEA 仅支持 Q1 26 body 拓扑")
+    if qvel.shape != (qpos.shape[0], nv) or not qvel.is_contiguous() or qvel.device != qpos.device:
+        raise ValueError(f"qvel 必须为同设备连续 (N,{nv}) FP64 NPU tensor")
+    if not topology.parents or topology.parents[0] != -1:
+        raise ValueError("FP64 RNEA requires a rooted body topology")
     return qpos.shape[0]
 
 
@@ -141,6 +155,15 @@ def _inertia_mul(
     return _quat_apply(quat, local)
 
 
+def fk_fp64_npu(qpos: torch.Tensor, topology: Q1Topology) -> torch.Tensor:
+    """Return FP64 body-origin poses [N,num_bodies,7] on NPU."""
+    if not isinstance(qpos, torch.Tensor):
+        raise TypeError("qpos 必须为 FP64 NPU tensor")
+    nv = _dimensions(topology)[1]
+    _validate(qpos, torch.zeros((qpos.shape[0], nv), dtype=torch.float64, device=qpos.device), topology)
+    return _fk(qpos, topology, _constants(topology, qpos.device))
+
+
 def rnea_fp64_npu(
     qpos: torch.Tensor,
     qvel: torch.Tensor,
@@ -149,20 +172,21 @@ def rnea_fp64_npu(
 ) -> torch.Tensor:
     """Return M(q)qacc + C(q,qvel) + gravity for qacc [N,nv,B]."""
     nenv = _validate(qpos, qvel, topology)
+    nv = _dimensions(topology)[1]
     if (
         not isinstance(qacc, torch.Tensor)
         or not qacc.is_npu
         or qacc.dtype != torch.float64
         or qacc.device != qpos.device
         or qacc.ndim != 3
-        or qacc.shape[:2] != (nenv, Q1_NV)
+        or qacc.shape[:2] != (nenv, nv)
         or not qacc.is_contiguous()
     ):
-        raise ValueError("qacc 必须为同设备连续 (N,28,B) FP64 NPU tensor")
+        raise ValueError(f"qacc 必须为同设备连续 (N,{nv},B) FP64 NPU tensor")
     basis = qacc.shape[2]
     constants = _constants(topology, qpos.device)
     poses = _fk(qpos, topology, constants)
-    qvel_e = qvel[:, None, :].expand(nenv, basis, Q1_NV)
+    qvel_e = qvel[:, None, :].expand(nenv, basis, nv)
     omega, velocity, alpha, acceleration, forces, moments = [], [], [], [], [], []
     for body, parent in enumerate(topology.parents):
         pos = poses[:, body, :3]
@@ -254,7 +278,7 @@ def rnea_fp64_npu(
             forces[parent] = forces[parent] + forces[body]
             moments[parent] = moments[parent] + moments[body] + _cross(offset, forces[body])
 
-    out = torch.zeros((nenv, Q1_NV, basis), dtype=qpos.dtype, device=qpos.device)
+    out = torch.zeros((nenv, nv, basis), dtype=qpos.dtype, device=qpos.device)
     for body in range(topology.num_bodies):
         joint_type = topology.joint_types[body]
         dof = topology.dof_addresses[body]
@@ -283,9 +307,12 @@ def rnea_fp64_npu(
 
 
 def mass_matrix_fp64_npu(qpos: torch.Tensor, topology: Q1Topology) -> torch.Tensor:
-    nenv = _validate(qpos, torch.zeros((qpos.shape[0], Q1_NV), dtype=torch.float64, device=qpos.device), topology)
-    basis = torch.eye(Q1_NV, dtype=torch.float64)[None].expand(nenv, -1, -1).to(qpos.device)
-    zero = torch.zeros((nenv, Q1_NV), dtype=torch.float64, device=qpos.device)
+    if not isinstance(qpos, torch.Tensor):
+        raise TypeError("qpos 必须为 FP64 NPU tensor")
+    nv = _dimensions(topology)[1]
+    nenv = _validate(qpos, torch.zeros((qpos.shape[0], nv), dtype=torch.float64, device=qpos.device), topology)
+    basis = torch.eye(nv, dtype=torch.float64)[None].expand(nenv, -1, -1).to(qpos.device)
+    zero = torch.zeros((nenv, nv), dtype=torch.float64, device=qpos.device)
     bias = rnea_fp64_npu(qpos, zero, zero[:, :, None], topology)[:, :, 0]
     inertial = rnea_fp64_npu(qpos, zero, basis, topology) - bias[:, :, None]
     return inertial + torch.diag_embed(_constants(topology, qpos.device)["dof_armature"])[None]

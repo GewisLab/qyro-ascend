@@ -1,9 +1,9 @@
 {
   "gate_id": "g4",
-  "status": "FAIL",
+  "status": "PASS",
   "trust_level": "local_self_reported",
-  "git_head": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
-  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "f0431f8e771394ccb0253bed839232dc10a1e6816ccce8860481aaa3df2a9274",
   "node_profile": {
     "os_name": "Linux",
     "arch": "aarch64",
@@ -34,133 +34,73 @@
     {
       "name": "artifact_manifest_sha256",
       "ok": true,
-      "source": "golden_pack_cache",
-      "path": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/manifest.json",
+      "source": "run_manifest",
+      "path": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/artifact_manifest.json",
       "entries": [
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/checkpoint.pt",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/contract.yaml",
           "ok": true,
-          "sha256": "f5998578d8622fb59883f8dacd4f8443b17e887ca54141eacfdbf0da0c7f1a17"
+          "sha256": "2c366c28867354a6abc4868fb00115c4e1a23a0a2c2750b92277d7f7f299287c"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d1_op_isolated.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/state.json",
           "ok": true,
-          "sha256": "b8324372676206dcf6c181940b3e2f196b6f964c2da85332c5112ca6d8e7fce0"
+          "sha256": "a13347c1757ee9c0527641c868c698650f7e0fe3be8d66f473a8645031f0fced"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cuda.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/stage_handoff_report.md",
           "ok": true,
-          "sha256": "5f5e5971ff4ea757fd0e564002bb69f7020cfb166f6223b0bae7a2f873965391"
+          "sha256": "2d0c19e6d704b1a9a371d23d847223faa21e523b5c2ddde5604df1776bdef6ef"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cpu.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/adversarial/redteam_verdict.json",
           "ok": true,
-          "sha256": "3e281f04dc30342ce7682f7eb95221d6fc04c69e9ce3656db7342aacc3419361"
+          "sha256": "8d0319c1441d55a32eac054ec6422b1068b5c9e0af905735740c6b3f518b4885"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_native_mujoco.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g1.json",
           "ok": true,
-          "sha256": "2d86193a5c0d49e65cfe9863d4271a7214e1890570a779ae2ddf6a92ca083864"
+          "sha256": "7a97bf01634ac54e9bf6c2057e0a85fdd48bdde656ced484cb24c986eee5ef1f"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d2_ppo_short_update.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g2.json",
           "ok": true,
-          "sha256": "4b9624f0e97201080a012ad633ae27442a3bb543d9c2844858cad04033b50ae6"
+          "sha256": "d4035b5812ef96161520a0cea6a953a5d7a88350b3ae67baeb464c94b5e6540f"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_torques.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g3.json",
           "ok": true,
-          "sha256": "181c74d41c46d4ac24fa0a10a5c8b1376b90f4a54ffa1ba9dc7851a19252af37"
+          "sha256": "9e96bce852eaf91df675ae14c79b64167e828205e6e6b11dccd01ad356cd1a4a"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cuda_500.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g4.json",
           "ok": true,
-          "sha256": "dc0c802188c0c9bb8d28f2be5ee8197dfb862cca62b4443a43a8c92396079247"
+          "sha256": "e079e42331afdf9f773ce7747efcabb9c3ff030ca574f7746db0eafd5e4eeef6"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cpu_500.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g5.json",
           "ok": true,
-          "sha256": "973db68df76a1ac9c64bdb599bd7061fbb7067a34751dd056ba2dc48dab6c05c"
+          "sha256": "4513f68a0edf7fe6230845e7f4bfa96d06839b2e63a06d81eaa5429dae638e13"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_native_mujoco_500.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g6.json",
           "ok": true,
-          "sha256": "3a54d8c8560dd6e04f35552f757533d9a93645e3960ddbe47ecae5e81bbe064f"
+          "sha256": "c2f44ae29feb504a3b48665e5b6c365ea300f267beb3d3adc3fed2cb5b921d77"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_torques.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment/summary.json",
           "ok": true,
-          "sha256": "1f9ed47d3ee7c7de9ea54a5b3885da138b89342a549f979c0a44e0d5fe5599c5"
+          "sha256": "9366f19cc29f2001b1f21046ba5eec1d8bd31489bdd0bd7c2b280ddfa5dfdcbe"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cuda_500.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/summary.json",
           "ok": true,
-          "sha256": "9cc41dfd282ccad40edff650d916e6b34b72de09463cce15d5c2b04cf312ece5"
+          "sha256": "27a6a5bafc3f00ea993cb5acb20a24092d835f3694d8451b266a5920481b1214"
         },
         {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cpu_500.npz",
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json",
           "ok": true,
-          "sha256": "e303a651ec3ac8b2c22911861469231f5a915290d3263d7d1879b9f222e11136"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_native_mujoco_500.npz",
-          "ok": true,
-          "sha256": "d2db8d378365ccd67ca79bd966a9b6fa182a4495d14b1307712c574a24d6022d"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_torques.npz",
-          "ok": true,
-          "sha256": "543eba3db3a5d109bad38e15d7da3833bbb732c8ef194a354ab26c476f285a16"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cuda_500.npz",
-          "ok": true,
-          "sha256": "4aa9a250e8f25a8863e668d087f48cb2f631848a5eaf7f8f3630dc4569649f6b"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cpu_500.npz",
-          "ok": true,
-          "sha256": "a91674b687f7307cb5682f3595da8129511ce1e93640586a26b1c4fe6214150b"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_native_mujoco_500.npz",
-          "ok": true,
-          "sha256": "b00cb936c64d2e34bb20c4b5f234afdbcc0449a0bfb04e7432daf4141b51a7e8"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_torques.npz",
-          "ok": true,
-          "sha256": "3024293d6073660fecd910fc46e16e3b9c099d214acb0026e88fbb7188492c94"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cuda_500.npz",
-          "ok": true,
-          "sha256": "c723d2fe4c6807b2082ca0c2690010ed50edd31938b07a6bc006576e6f39a72b"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cpu_500.npz",
-          "ok": true,
-          "sha256": "371f8eb6b9e2eaa3c1e04d5614941f987a17febb0732b6a8989ccb9094745593"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_native_mujoco_500.npz",
-          "ok": true,
-          "sha256": "e8add3cee57d53051bb32c549f4f8a29373af71cef0434621a8558650001c797"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
-          "ok": true,
-          "sha256": "809e999743707a1e34c710baa0b37e4a7c429697dc8e0ca8aded9bade634c0dd"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d5_onnx_export.npz",
-          "ok": true,
-          "sha256": "f6d12ead156af7523e22d49b1e91f4af52826e21cd944445bec40b5b37ef89dc"
-        },
-        {
-          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d6_invariants_and_s08_perf.json",
-          "ok": true,
-          "sha256": "53f07f87a4e5249fb5aa32e2ec1c6b11d8a97966679685f440a1e94796a79af1"
+          "sha256": "1c4d9fcc1bbf7ebe4548ca419384e6f3431839ed093b77ee005710e4eec777af"
         }
       ]
     },
@@ -181,155 +121,92 @@
     },
     {
       "name": "parity_commands",
-      "ok": false,
+      "ok": true,
       "runs": [
         {
-          "command": "/workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment",
-          "returncode": 1,
-          "ok": false,
-          "tail": "{\n  \"D1\": false,\n  \"D2\": true,\n  \"D3_D4\": false,\n  \"D5\": true,\n  \"D6_S08\": true,\n  \"overall_pass\": false\n}\n\n[W1227 06:01:57.842443040 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+          "command": "/workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --t1-urdf /root/qyro-t1-urdf --s08-report .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment",
+          "returncode": 0,
+          "ok": true,
+          "tail": "{\n  \"D1\": true,\n  \"D2\": true,\n  \"D3_D4\": true,\n  \"D5\": true,\n  \"D6_S08\": true,\n  \"overall_pass\": true\n}\n\n[W1227 09:46:10.690776860 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
         },
         {
           "command": "/workspace/q1/venv/bin/python benchmark/validate_t1_onnx_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu",
-          "returncode": 2,
-          "ok": false,
-          "tail": "            \"--act-dim\",\n              \"14\"\n            ],\n            \"returncode\": -11\n          }\n        }\n      },\n      \"status\": \"BLOCKED\"\n    }\n  },\n  \"non_claims\": [\n    \"Static OM models are used per batch; this is not a single dynamic-batch OM.\",\n    \"CPU ONNX Runtime provider is not an NPU provider.\",\n    \"T1 obs_dim remains None in embodiments/t1.py; 58 is pack-inferred only.\"\n  ],\n  \"pass\": false\n}\n\n[W1227 06:02:05.496792970 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+          "returncode": 0,
+          "ok": true,
+          "tail": "   \"rmse\": 2.986763955869539e-08,\n            \"failed_elements\": 0,\n            \"pass\": true\n          }\n        }\n      },\n      \"status\": \"PASS\"\n    }\n  },\n  \"non_claims\": [\n    \"Static OM models are used per batch; this is not a single dynamic-batch OM.\",\n    \"CPU ONNX Runtime provider is not an NPU provider.\",\n    \"T1 obs_dim remains None in embodiments/t1.py; 58 is pack-inferred only.\"\n  ],\n  \"pass\": true\n}\n\n[W1227 09:47:13.911886140 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
         }
       ]
     }
   ],
-  "errors": [
-    "Parity command failed (rc=1): /workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment",
-    "Parity command failed (rc=2): /workspace/q1/venv/bin/python benchmark/validate_t1_onnx_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu"
-  ],
+  "errors": [],
   "warnings": [],
   "artifacts": [
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/checkpoint.pt",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/contract.yaml",
       "ok": true,
-      "sha256": "f5998578d8622fb59883f8dacd4f8443b17e887ca54141eacfdbf0da0c7f1a17"
+      "sha256": "2c366c28867354a6abc4868fb00115c4e1a23a0a2c2750b92277d7f7f299287c"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d1_op_isolated.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/state.json",
       "ok": true,
-      "sha256": "b8324372676206dcf6c181940b3e2f196b6f964c2da85332c5112ca6d8e7fce0"
+      "sha256": "a13347c1757ee9c0527641c868c698650f7e0fe3be8d66f473a8645031f0fced"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cuda.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/stage_handoff_report.md",
       "ok": true,
-      "sha256": "5f5e5971ff4ea757fd0e564002bb69f7020cfb166f6223b0bae7a2f873965391"
+      "sha256": "2d0c19e6d704b1a9a371d23d847223faa21e523b5c2ddde5604df1776bdef6ef"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cpu.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/adversarial/redteam_verdict.json",
       "ok": true,
-      "sha256": "3e281f04dc30342ce7682f7eb95221d6fc04c69e9ce3656db7342aacc3419361"
+      "sha256": "8d0319c1441d55a32eac054ec6422b1068b5c9e0af905735740c6b3f518b4885"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_native_mujoco.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g1.json",
       "ok": true,
-      "sha256": "2d86193a5c0d49e65cfe9863d4271a7214e1890570a779ae2ddf6a92ca083864"
+      "sha256": "7a97bf01634ac54e9bf6c2057e0a85fdd48bdde656ced484cb24c986eee5ef1f"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d2_ppo_short_update.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g2.json",
       "ok": true,
-      "sha256": "4b9624f0e97201080a012ad633ae27442a3bb543d9c2844858cad04033b50ae6"
+      "sha256": "d4035b5812ef96161520a0cea6a953a5d7a88350b3ae67baeb464c94b5e6540f"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_torques.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g3.json",
       "ok": true,
-      "sha256": "181c74d41c46d4ac24fa0a10a5c8b1376b90f4a54ffa1ba9dc7851a19252af37"
+      "sha256": "9e96bce852eaf91df675ae14c79b64167e828205e6e6b11dccd01ad356cd1a4a"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cuda_500.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g4.json",
       "ok": true,
-      "sha256": "dc0c802188c0c9bb8d28f2be5ee8197dfb862cca62b4443a43a8c92396079247"
+      "sha256": "e079e42331afdf9f773ce7747efcabb9c3ff030ca574f7746db0eafd5e4eeef6"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cpu_500.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g5.json",
       "ok": true,
-      "sha256": "973db68df76a1ac9c64bdb599bd7061fbb7067a34751dd056ba2dc48dab6c05c"
+      "sha256": "4513f68a0edf7fe6230845e7f4bfa96d06839b2e63a06d81eaa5429dae638e13"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_native_mujoco_500.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g6.json",
       "ok": true,
-      "sha256": "3a54d8c8560dd6e04f35552f757533d9a93645e3960ddbe47ecae5e81bbe064f"
+      "sha256": "c2f44ae29feb504a3b48665e5b6c365ea300f267beb3d3adc3fed2cb5b921d77"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_torques.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment/summary.json",
       "ok": true,
-      "sha256": "1f9ed47d3ee7c7de9ea54a5b3885da138b89342a549f979c0a44e0d5fe5599c5"
+      "sha256": "9366f19cc29f2001b1f21046ba5eec1d8bd31489bdd0bd7c2b280ddfa5dfdcbe"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cuda_500.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/summary.json",
       "ok": true,
-      "sha256": "9cc41dfd282ccad40edff650d916e6b34b72de09463cce15d5c2b04cf312ece5"
+      "sha256": "27a6a5bafc3f00ea993cb5acb20a24092d835f3694d8451b266a5920481b1214"
     },
     {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cpu_500.npz",
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json",
       "ok": true,
-      "sha256": "e303a651ec3ac8b2c22911861469231f5a915290d3263d7d1879b9f222e11136"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_native_mujoco_500.npz",
-      "ok": true,
-      "sha256": "d2db8d378365ccd67ca79bd966a9b6fa182a4495d14b1307712c574a24d6022d"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_torques.npz",
-      "ok": true,
-      "sha256": "543eba3db3a5d109bad38e15d7da3833bbb732c8ef194a354ab26c476f285a16"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cuda_500.npz",
-      "ok": true,
-      "sha256": "4aa9a250e8f25a8863e668d087f48cb2f631848a5eaf7f8f3630dc4569649f6b"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cpu_500.npz",
-      "ok": true,
-      "sha256": "a91674b687f7307cb5682f3595da8129511ce1e93640586a26b1c4fe6214150b"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_native_mujoco_500.npz",
-      "ok": true,
-      "sha256": "b00cb936c64d2e34bb20c4b5f234afdbcc0449a0bfb04e7432daf4141b51a7e8"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_torques.npz",
-      "ok": true,
-      "sha256": "3024293d6073660fecd910fc46e16e3b9c099d214acb0026e88fbb7188492c94"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cuda_500.npz",
-      "ok": true,
-      "sha256": "c723d2fe4c6807b2082ca0c2690010ed50edd31938b07a6bc006576e6f39a72b"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cpu_500.npz",
-      "ok": true,
-      "sha256": "371f8eb6b9e2eaa3c1e04d5614941f987a17febb0732b6a8989ccb9094745593"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_native_mujoco_500.npz",
-      "ok": true,
-      "sha256": "e8add3cee57d53051bb32c549f4f8a29373af71cef0434621a8558650001c797"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
-      "ok": true,
-      "sha256": "809e999743707a1e34c710baa0b37e4a7c429697dc8e0ca8aded9bade634c0dd"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d5_onnx_export.npz",
-      "ok": true,
-      "sha256": "f6d12ead156af7523e22d49b1e91f4af52826e21cd944445bec40b5b37ef89dc"
-    },
-    {
-      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d6_invariants_and_s08_perf.json",
-      "ok": true,
-      "sha256": "53f07f87a4e5249fb5aa32e2ec1c6b11d8a97966679685f440a1e94796a79af1"
+      "sha256": "1c4d9fcc1bbf7ebe4548ca419384e6f3431839ed093b77ee005710e4eec777af"
     }
   ],
-  "timestamp_utc8": "2026-12-27T14:03:42+08:00",
-  "receipt_sha256": "e42977762cbb1c06433f742db789d40d06227a55b78bab9b55755c9918ef8d8b"
+  "timestamp_utc8": "2026-12-27T17:48:46+08:00",
+  "receipt_sha256": "0b7ac2e3770344c4f2d02cfa340a3e27052d669837966d809bb3e6def1cd1ea0"
 }

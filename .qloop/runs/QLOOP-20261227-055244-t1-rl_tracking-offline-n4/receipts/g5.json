@@ -2,8 +2,8 @@
   "gate_id": "g5",
   "status": "PASS",
   "trust_level": "local_self_reported",
-  "git_head": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
-  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "b7e218c7a4430d6cbdaa363bd70b60db4829fce42e919b866f20dddcf28120e4",
   "node_profile": {
     "os_name": "Linux",
     "arch": "aarch64",
@@ -42,6 +42,6 @@
     "perf_report.json not found; attribution check skipped until perf report is written"
   ],
   "artifacts": [],
-  "timestamp_utc8": "2026-12-27T14:03:43+08:00",
-  "receipt_sha256": "05b3009b5195c42894cdca0a1492d0125d69101400f8c01d2615e17440c7e608"
+  "timestamp_utc8": "2026-12-27T17:48:50+08:00",
+  "receipt_sha256": "9a688aac571ea9545f1404610b51014b7cbb748a45ee7ef9c7c471e2f9726206"
 }

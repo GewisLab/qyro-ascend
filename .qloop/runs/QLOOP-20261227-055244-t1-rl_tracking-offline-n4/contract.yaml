@@ -10,7 +10,7 @@ stage_meta:
   stage_id: N4
   parent_run_id: QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3
   next_stage_hint: ''
-  expected_terminal_state: BLOCKED
+  expected_terminal_state: DELIVERED_FULL
 golden_oracle:
   cache_key: t1:fcf05c563dc6fad857f4c6f15acc1864de0214fc
   pack_dir: golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc
@@ -77,17 +77,15 @@ scenarios:
 - id: SC-04
   description: T1 reset and D3/D4 NPU physics operators align against pinned T1-V2 XML
   required: true
-  accept_blocked: true
 - id: SC-05
   description: T1 policy.onnx Torch NPU and ORT CPU parity matches frozen outputs
   required: true
 - id: SC-06
-  description: T1 D6 invariants and RTX 5090 S08 baseline are preserved without claiming NPU S08
+  description: T1 D6 invariants, RTX 5090 baseline and measured NPU-policy/native-physics S08 are preserved
   required: true
 - id: SC-07
-  description: T1 ATC OM evidence is real and ACL failures remain explicit blockers
+  description: T1 ATC OM inference and all output parity pass on certified 910B
   required: true
-  accept_blocked: true
 - id: SC-08
   description: embodiments/t1.py obs_dim=None lock and protected upstream files remain unchanged
   required: true
@@ -101,8 +99,8 @@ non_claims:
 - T1 obs_dim remains None in embodiments/t1.py; 58 is inferred only from the GoldenPack checkpoint.
 - Does not claim full NPU T1 contact/constraint physics without the pinned XML and verified adapter.
 - Does not claim unverified SoC certification or end-to-end training speedup.
-- No ONNX NPU provider or T1 NPU S08 throughput is claimed.
-- Missing T1-V2 XML and ACL inference failures remain explicit blockers.
+- No ONNX NPU provider or full NPU contact-physics throughput is claimed; T1 S08 uses NPU policy plus explicit native CPU physics.
+- Missing pinned assets, invalid XML hashes or failed ACL parity remain explicit blockers.
 traceability:
   SC-01:
   - golden:T1:D1
@@ -124,7 +122,7 @@ traceability:
 cpu_test_commands:
 - env PYTHONPATH=/root/qyro-ascend/ascend/src /workspace/q1/venv/bin/python -m pytest benchmark/tests/test_t1_goldenpack_replay.py embodiments/tests/test_embodiments.py -q
 parity_commands:
-- /workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment
+- /workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --t1-urdf /root/qyro-t1-urdf --s08-report .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment
 - /workspace/q1/venv/bin/python benchmark/validate_t1_onnx_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu
 artifact_schemas:
   golden_alignment:
@@ -140,29 +138,25 @@ artifact_schemas:
     - device
     - pack
     required_subpasses:
-    - D1.policy_pass
+    - D1.pass
     - D2.pass
+    - D3_D4.pass
     - D5.pass
     - D6_S08.pass
-    required_blocked_dimensions:
-    - D1.reset
-    - D3_D4
     required_diagnostics:
     - D3_D4.cross_backend_divergence
     required_values:
       device: npu:0
       pack: /root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc
       D1.gae_backend: triton
-      D1.reset.status: BLOCKED
-      D1.reset.reason: t1_xml_missing
-      D3_D4.status: BLOCKED
-      D3_D4.reason: t1_xml_missing
-      D6_S08.npu_s08_status: BLOCKED
+      D1.reset.status: PASS
+      D3_D4.status: PASS
+      D6_S08.npu_s08_status: PASS
     backend_attribution_required:
     - warp_cuda
     - warp_cpu
     - native_mujoco
-    pass_condition: D1.policy_pass and D2.pass and D5.pass and D6_S08.pass and D1.reset.status == BLOCKED and D3_D4.status == BLOCKED
+    pass_condition: overall_pass == true
   onnx_npu:
     path: .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/summary.json
     required_fields:
@@ -180,7 +174,7 @@ artifact_schemas:
     - 63
     - 64
     - 129
-    required_batch_inference_returncode: -11
+    required_batch_inference_returncode: 0
     required_values:
       device: npu:0
       pack: /root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc
@@ -189,6 +183,25 @@ artifact_schemas:
     - BLOCKED
     blocked_requires_reason: true
     pass_condition: status == PASS
+  s08_npu:
+    path: .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json
+    required_fields:
+    - status
+    - pass
+    - device
+    - xml_sha256
+    - upstream_sha
+    - num_envs
+    - hybrid
+    - native
+    - rtx5090_reference
+    required_values:
+      status: PASS
+      device: npu:0
+      num_envs: 2304
+      upstream_sha: fcf05c563dc6fad857f4c6f15acc1864de0214fc
+      xml_sha256: 9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267
+    pass_condition: status == PASS and pass == true
 artifact_policy:
   git_lfs_threshold_mb: 2
   require_lfs_for_large_binaries: true

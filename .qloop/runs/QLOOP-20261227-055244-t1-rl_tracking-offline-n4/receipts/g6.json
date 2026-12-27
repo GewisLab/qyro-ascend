@@ -2,8 +2,8 @@
   "gate_id": "g6",
   "status": "PASS",
   "trust_level": "local_self_reported",
-  "git_head": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
-  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "318814057008c77359e240030ac4944109f76ef27567bb08d3d10233331abb84",
   "node_profile": {
     "os_name": "Linux",
     "arch": "aarch64",
@@ -46,7 +46,7 @@
           "sig_ok": true
         },
         "g4": {
-          "status": "FAIL",
+          "status": "PASS",
           "trust": "local_self_reported",
           "sig_ok": true
         },
@@ -64,10 +64,8 @@
     }
   ],
   "errors": [],
-  "warnings": [
-    "G4 status is FAIL; only downstream draft delivery allowed."
-  ],
+  "warnings": [],
   "artifacts": [],
-  "timestamp_utc8": "2026-12-27T14:03:43+08:00",
-  "receipt_sha256": "3f35b4ef98a8d4864fd4eccc666634a1179b325dbcca6e5a529b8950567ce3dc"
+  "timestamp_utc8": "2026-12-27T17:48:51+08:00",
+  "receipt_sha256": "65273a43f8207e5d043196fbfa25a4e0f0ff1cf29a3edc759ca28b06eb3135e0"
 }

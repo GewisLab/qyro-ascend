@@ -95,6 +95,7 @@ def main() -> int:
                 f"--input_shape={input_name}:{batch},58",
                 f"--output={om_base}",
                 "--soc_version=Ascend910_9382",
+                "--precision_mode=must_keep_origin_dtype",
             ]
             converted = subprocess.run(command, check=False, capture_output=True, text=True, timeout=300, cwd=om_base.parent)
             (output / f"atc_b{batch}.log").write_text(converted.stdout + converted.stderr)
