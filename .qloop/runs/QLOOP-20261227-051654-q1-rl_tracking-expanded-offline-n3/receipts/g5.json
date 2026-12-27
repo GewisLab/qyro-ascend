@@ -1,0 +1,51 @@
+{
+  "gate_id": "g5",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "d3c4ae20435b659603838e6c342900e506a9a330",
+  "diff_sha256": "6ab7ba05d536cc8bfc61deaf4f57dc7728cf4141f2825f44382704926bc36b27",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "hotpath_host_sync_scan",
+      "ok": true,
+      "hits": {}
+    },
+    {
+      "name": "perf_decomposition_schema",
+      "ok": true,
+      "missing": []
+    },
+    {
+      "name": "soc_certification_guard",
+      "ok": true,
+      "soc": "910B",
+      "certification_status": "certified"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T13:47:05+08:00",
+  "receipt_sha256": "7a4ddf12ed86614dce6726a9e2652b299de5f1e3c532a42f3ab2d17814e11cf6"
+}

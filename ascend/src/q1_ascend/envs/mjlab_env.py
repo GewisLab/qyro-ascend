@@ -101,7 +101,7 @@ class MjlabVecEnv:
         self.boundary_metrics["host_transfers"] += 1
         self.boundary_metrics["host_bytes"] += tensor.numel() * tensor.element_size()
         self.boundary_metrics["syncs"] += 1
-        return tensor.detach().cpu().numpy()
+        return tensor.detach().cpu().numpy()  # qloop: allow-sync(explicit policy-to-CPU-sim boundary)
 
     def reset_tensor(self):
         obs, _ = self.env.reset()

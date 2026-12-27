@@ -1,0 +1,61 @@
+{
+  "schema": "q1-l4-perf-v1",
+  "generated_at_utc": "2026-12-27T05:27:50Z",
+  "device": "npu:0",
+  "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+  "status": "PASS",
+  "soc": "910B",
+  "soc_detail": "Ascend910_9382",
+  "certification_status": "certified",
+  "num_envs": 2304,
+  "steps": 20,
+  "native": {
+    "e2e_ms_per_control_step": 2333.3685160032474,
+    "env_steps_per_sec": 987.4136829215679,
+    "host_sync_count": null
+  },
+  "hybrid": {
+    "e2e_ms_per_control_step": 23797.958938061493,
+    "env_steps_per_sec": 96.81502543964288,
+    "host_sync_count": 69,
+    "boundary_metrics": {
+      "host_transfers": 0,
+      "host_bytes": 0,
+      "syncs": 0
+    }
+  },
+  "s08_reference": {
+    "gpu": "RTX 5090",
+    "num_envs": 4096,
+    "env_steps_per_sec": 91747.38035407194,
+    "physics_steps_per_sec": 917473.8035407194,
+    "source": "frozen_goldenpack"
+  },
+  "non_claims": [
+    "No official p99/p999/jitter SLA is defined; values are reported without inventing a threshold.",
+    "Kernel, launch and transfer timings are separated; end-to-end includes CPU simulation."
+  ],
+  "pure_kernel_ms": 0.0841030000000319,
+  "api_launch_ms": 1.2420735089108348,
+  "transfer_ms": 0.48498851829208434,
+  "e2e_metric": {
+    "e2e_ms_per_control_step": 23797.958938061493,
+    "env_steps_per_sec": 96.81502543964288,
+    "host_sync_count": 69,
+    "boundary_metrics": {
+      "host_transfers": 0,
+      "host_bytes": 0,
+      "syncs": 0
+    }
+  },
+  "peak_memory_mb": 13.28759765625,
+  "host_sync_count": 69,
+  "s08_comparison": {
+    "native_env_steps_per_sec": 987.4136829215679,
+    "hybrid_env_steps_per_sec": 96.81502543964288,
+    "native_vs_rtx5090_ratio": 0.010762309279141662,
+    "hybrid_vs_rtx5090_ratio": 0.0010552347660065483,
+    "note": "NPU measurements use 2304 envs and CPU simulation; RTX 5090 reference uses 4096 envs. Ratios are descriptive, not a speedup claim."
+  },
+  "pass": true
+}
