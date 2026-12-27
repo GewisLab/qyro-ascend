@@ -1,0 +1,74 @@
+{
+  "schema_version": "qloop-state-v1",
+  "run_id": "QLOOP-20261227-055244-t1-rl_tracking-offline-n4",
+  "title": "T1 14-DoF offline GoldenPack adaptation on Ascend 910B",
+  "state": "BLOCKED",
+  "created_at": "2026-12-27T13:52:47+08:00",
+  "updated_at": "2026-12-27T14:05:16+08:00",
+  "checkpoints": [
+    {
+      "state": "INIT",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
+      "timestamp": "2026-12-27T13:52:47+08:00",
+      "note": "Run initialized"
+    },
+    {
+      "state": "CONTRACT_FROZEN",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
+      "timestamp": "2026-12-27T14:01:26+08:00",
+      "note": "G1 PASS; T1 partial-success and expected BLOCKED semantics are explicit"
+    },
+    {
+      "state": "BLOCKED",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
+      "timestamp": "2026-12-27T14:05:16+08:00",
+      "note": "T1 D1 policy, D2, D5 and D6 pass on NPU, but pinned T1-V2 XML is unavailable so D1 reset/D3/D4 physics and NPU S08 remain BLOCKED. T1 ATC conversion succeeds for all batches while ACL inference returns -11. obs_dim=None remains locked."
+    }
+  ],
+  "history": [
+    {
+      "from": null,
+      "to": "INIT",
+      "reason": "Initialized Q-Loop run",
+      "timestamp": "2026-12-27T13:52:47+08:00",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928"
+    },
+    {
+      "from": "INIT",
+      "to": "SPEC_DRAFT",
+      "reason": "Created initial AscendSpec contract",
+      "timestamp": "2026-12-27T13:52:47+08:00",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928"
+    },
+    {
+      "from": "SPEC_DRAFT",
+      "to": "SPEC_ADVERSARIAL",
+      "reason": "Contract challenger counterexamples addressed with partial-success condition, canonical pack hash verification, unconditional obs_dim lock and explicit blocker invariants",
+      "timestamp": "2026-12-27T14:01:26+08:00",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928"
+    },
+    {
+      "from": "SPEC_ADVERSARIAL",
+      "to": "CONTRACT_FROZEN",
+      "reason": "G1 PASS; T1 partial-success and expected BLOCKED semantics are explicit",
+      "timestamp": "2026-12-27T14:01:26+08:00",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928"
+    },
+    {
+      "from": "CONTRACT_FROZEN",
+      "to": "CODING",
+      "reason": "T1 offline adapter implementation and evidence collection",
+      "timestamp": "2026-12-27T14:01:26+08:00",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928"
+    },
+    {
+      "from": "CODING",
+      "to": "BLOCKED",
+      "reason": "T1 D1 policy, D2, D5 and D6 pass on NPU, but pinned T1-V2 XML is unavailable so D1 reset/D3/D4 physics and NPU S08 remain BLOCKED. T1 ATC conversion succeeds for all batches while ACL inference returns -11. obs_dim=None remains locked.",
+      "timestamp": "2026-12-27T14:05:16+08:00",
+      "git_sha": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928"
+    }
+  ],
+  "blocked_reason": "T1 D1 policy, D2, D5 and D6 pass on NPU, but pinned T1-V2 XML is unavailable so D1 reset/D3/D4 physics and NPU S08 remain BLOCKED. T1 ATC conversion succeeds for all batches while ACL inference returns -11. obs_dim=None remains locked.",
+  "rollback_count": 0
+}

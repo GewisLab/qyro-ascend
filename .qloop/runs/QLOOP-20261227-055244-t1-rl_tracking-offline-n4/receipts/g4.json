@@ -1,0 +1,335 @@
+{
+  "gate_id": "g4",
+  "status": "FAIL",
+  "trust_level": "local_self_reported",
+  "git_head": "32bf81b822d8e768d90ff0c3ebe183dfde9e9928",
+  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "operator_catalog_no_silent_fallback",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "artifact_manifest_sha256",
+      "ok": true,
+      "source": "golden_pack_cache",
+      "path": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/manifest.json",
+      "entries": [
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/checkpoint.pt",
+          "ok": true,
+          "sha256": "f5998578d8622fb59883f8dacd4f8443b17e887ca54141eacfdbf0da0c7f1a17"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d1_op_isolated.npz",
+          "ok": true,
+          "sha256": "b8324372676206dcf6c181940b3e2f196b6f964c2da85332c5112ca6d8e7fce0"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cuda.npz",
+          "ok": true,
+          "sha256": "5f5e5971ff4ea757fd0e564002bb69f7020cfb166f6223b0bae7a2f873965391"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cpu.npz",
+          "ok": true,
+          "sha256": "3e281f04dc30342ce7682f7eb95221d6fc04c69e9ce3656db7342aacc3419361"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_native_mujoco.npz",
+          "ok": true,
+          "sha256": "2d86193a5c0d49e65cfe9863d4271a7214e1890570a779ae2ddf6a92ca083864"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d2_ppo_short_update.npz",
+          "ok": true,
+          "sha256": "4b9624f0e97201080a012ad633ae27442a3bb543d9c2844858cad04033b50ae6"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_torques.npz",
+          "ok": true,
+          "sha256": "181c74d41c46d4ac24fa0a10a5c8b1376b90f4a54ffa1ba9dc7851a19252af37"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cuda_500.npz",
+          "ok": true,
+          "sha256": "dc0c802188c0c9bb8d28f2be5ee8197dfb862cca62b4443a43a8c92396079247"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cpu_500.npz",
+          "ok": true,
+          "sha256": "973db68df76a1ac9c64bdb599bd7061fbb7067a34751dd056ba2dc48dab6c05c"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_native_mujoco_500.npz",
+          "ok": true,
+          "sha256": "3a54d8c8560dd6e04f35552f757533d9a93645e3960ddbe47ecae5e81bbe064f"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_torques.npz",
+          "ok": true,
+          "sha256": "1f9ed47d3ee7c7de9ea54a5b3885da138b89342a549f979c0a44e0d5fe5599c5"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cuda_500.npz",
+          "ok": true,
+          "sha256": "9cc41dfd282ccad40edff650d916e6b34b72de09463cce15d5c2b04cf312ece5"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cpu_500.npz",
+          "ok": true,
+          "sha256": "e303a651ec3ac8b2c22911861469231f5a915290d3263d7d1879b9f222e11136"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_native_mujoco_500.npz",
+          "ok": true,
+          "sha256": "d2db8d378365ccd67ca79bd966a9b6fa182a4495d14b1307712c574a24d6022d"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_torques.npz",
+          "ok": true,
+          "sha256": "543eba3db3a5d109bad38e15d7da3833bbb732c8ef194a354ab26c476f285a16"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cuda_500.npz",
+          "ok": true,
+          "sha256": "4aa9a250e8f25a8863e668d087f48cb2f631848a5eaf7f8f3630dc4569649f6b"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cpu_500.npz",
+          "ok": true,
+          "sha256": "a91674b687f7307cb5682f3595da8129511ce1e93640586a26b1c4fe6214150b"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_native_mujoco_500.npz",
+          "ok": true,
+          "sha256": "b00cb936c64d2e34bb20c4b5f234afdbcc0449a0bfb04e7432daf4141b51a7e8"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_torques.npz",
+          "ok": true,
+          "sha256": "3024293d6073660fecd910fc46e16e3b9c099d214acb0026e88fbb7188492c94"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cuda_500.npz",
+          "ok": true,
+          "sha256": "c723d2fe4c6807b2082ca0c2690010ed50edd31938b07a6bc006576e6f39a72b"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cpu_500.npz",
+          "ok": true,
+          "sha256": "371f8eb6b9e2eaa3c1e04d5614941f987a17febb0732b6a8989ccb9094745593"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_native_mujoco_500.npz",
+          "ok": true,
+          "sha256": "e8add3cee57d53051bb32c549f4f8a29373af71cef0434621a8558650001c797"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+          "ok": true,
+          "sha256": "809e999743707a1e34c710baa0b37e4a7c429697dc8e0ca8aded9bade634c0dd"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d5_onnx_export.npz",
+          "ok": true,
+          "sha256": "f6d12ead156af7523e22d49b1e91f4af52826e21cd944445bec40b5b37ef89dc"
+        },
+        {
+          "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d6_invariants_and_s08_perf.json",
+          "ok": true,
+          "sha256": "53f07f87a4e5249fb5aa32e2ec1c6b11d8a97966679685f440a1e94796a79af1"
+        }
+      ]
+    },
+    {
+      "name": "golden_oracle_multi_dim",
+      "ok": true,
+      "dimensions_present": [
+        "D1_op_isolated",
+        "D2_short_update",
+        "D3_physics_multi_regime",
+        "D4_cross_motion_ood",
+        "D5_export_and_sim2sim",
+        "D6_invariants_and_faults"
+      ],
+      "missing_dimensions": [],
+      "motions_count": 3,
+      "strict_multi_dim": true
+    },
+    {
+      "name": "parity_commands",
+      "ok": false,
+      "runs": [
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment",
+          "returncode": 1,
+          "ok": false,
+          "tail": "{\n  \"D1\": false,\n  \"D2\": true,\n  \"D3_D4\": false,\n  \"D5\": true,\n  \"D6_S08\": true,\n  \"overall_pass\": false\n}\n\n[W1227 06:01:57.842443040 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+        },
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/validate_t1_onnx_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu",
+          "returncode": 2,
+          "ok": false,
+          "tail": "            \"--act-dim\",\n              \"14\"\n            ],\n            \"returncode\": -11\n          }\n        }\n      },\n      \"status\": \"BLOCKED\"\n    }\n  },\n  \"non_claims\": [\n    \"Static OM models are used per batch; this is not a single dynamic-batch OM.\",\n    \"CPU ONNX Runtime provider is not an NPU provider.\",\n    \"T1 obs_dim remains None in embodiments/t1.py; 58 is pack-inferred only.\"\n  ],\n  \"pass\": false\n}\n\n[W1227 06:02:05.496792970 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "Parity command failed (rc=1): /workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment",
+    "Parity command failed (rc=2): /workspace/q1/venv/bin/python benchmark/validate_t1_onnx_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu"
+  ],
+  "warnings": [],
+  "artifacts": [
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/checkpoint.pt",
+      "ok": true,
+      "sha256": "f5998578d8622fb59883f8dacd4f8443b17e887ca54141eacfdbf0da0c7f1a17"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d1_op_isolated.npz",
+      "ok": true,
+      "sha256": "b8324372676206dcf6c181940b3e2f196b6f964c2da85332c5112ca6d8e7fce0"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cuda.npz",
+      "ok": true,
+      "sha256": "5f5e5971ff4ea757fd0e564002bb69f7020cfb166f6223b0bae7a2f873965391"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cpu.npz",
+      "ok": true,
+      "sha256": "3e281f04dc30342ce7682f7eb95221d6fc04c69e9ce3656db7342aacc3419361"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_native_mujoco.npz",
+      "ok": true,
+      "sha256": "2d86193a5c0d49e65cfe9863d4271a7214e1890570a779ae2ddf6a92ca083864"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d2_ppo_short_update.npz",
+      "ok": true,
+      "sha256": "4b9624f0e97201080a012ad633ae27442a3bb543d9c2844858cad04033b50ae6"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_torques.npz",
+      "ok": true,
+      "sha256": "181c74d41c46d4ac24fa0a10a5c8b1376b90f4a54ffa1ba9dc7851a19252af37"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cuda_500.npz",
+      "ok": true,
+      "sha256": "dc0c802188c0c9bb8d28f2be5ee8197dfb862cca62b4443a43a8c92396079247"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cpu_500.npz",
+      "ok": true,
+      "sha256": "973db68df76a1ac9c64bdb599bd7061fbb7067a34751dd056ba2dc48dab6c05c"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_native_mujoco_500.npz",
+      "ok": true,
+      "sha256": "3a54d8c8560dd6e04f35552f757533d9a93645e3960ddbe47ecae5e81bbe064f"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_torques.npz",
+      "ok": true,
+      "sha256": "1f9ed47d3ee7c7de9ea54a5b3885da138b89342a549f979c0a44e0d5fe5599c5"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cuda_500.npz",
+      "ok": true,
+      "sha256": "9cc41dfd282ccad40edff650d916e6b34b72de09463cce15d5c2b04cf312ece5"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cpu_500.npz",
+      "ok": true,
+      "sha256": "e303a651ec3ac8b2c22911861469231f5a915290d3263d7d1879b9f222e11136"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_native_mujoco_500.npz",
+      "ok": true,
+      "sha256": "d2db8d378365ccd67ca79bd966a9b6fa182a4495d14b1307712c574a24d6022d"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_torques.npz",
+      "ok": true,
+      "sha256": "543eba3db3a5d109bad38e15d7da3833bbb732c8ef194a354ab26c476f285a16"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cuda_500.npz",
+      "ok": true,
+      "sha256": "4aa9a250e8f25a8863e668d087f48cb2f631848a5eaf7f8f3630dc4569649f6b"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cpu_500.npz",
+      "ok": true,
+      "sha256": "a91674b687f7307cb5682f3595da8129511ce1e93640586a26b1c4fe6214150b"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_native_mujoco_500.npz",
+      "ok": true,
+      "sha256": "b00cb936c64d2e34bb20c4b5f234afdbcc0449a0bfb04e7432daf4141b51a7e8"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_torques.npz",
+      "ok": true,
+      "sha256": "3024293d6073660fecd910fc46e16e3b9c099d214acb0026e88fbb7188492c94"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cuda_500.npz",
+      "ok": true,
+      "sha256": "c723d2fe4c6807b2082ca0c2690010ed50edd31938b07a6bc006576e6f39a72b"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cpu_500.npz",
+      "ok": true,
+      "sha256": "371f8eb6b9e2eaa3c1e04d5614941f987a17febb0732b6a8989ccb9094745593"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_native_mujoco_500.npz",
+      "ok": true,
+      "sha256": "e8add3cee57d53051bb32c549f4f8a29373af71cef0434621a8558650001c797"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+      "ok": true,
+      "sha256": "809e999743707a1e34c710baa0b37e4a7c429697dc8e0ca8aded9bade634c0dd"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d5_onnx_export.npz",
+      "ok": true,
+      "sha256": "f6d12ead156af7523e22d49b1e91f4af52826e21cd944445bec40b5b37ef89dc"
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d6_invariants_and_s08_perf.json",
+      "ok": true,
+      "sha256": "53f07f87a4e5249fb5aa32e2ec1c6b11d8a97966679685f440a1e94796a79af1"
+    }
+  ],
+  "timestamp_utc8": "2026-12-27T14:03:42+08:00",
+  "receipt_sha256": "e42977762cbb1c06433f742db789d40d06227a55b78bab9b55755c9918ef8d8b"
+}

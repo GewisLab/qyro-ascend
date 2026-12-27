@@ -1,0 +1,254 @@
+{
+  "schema": "t1-onnx-npu-parity-v1",
+  "generated_at_utc": "2026-12-27T06:02:05.876384+00:00",
+  "device": "npu:0",
+  "pack": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+  "status": "BLOCKED",
+  "toolchain": {
+    "atc": "/usr/local/Ascend/cann-9.2.0/bin/atc",
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "acl": true
+  },
+  "models": {
+    "t1_policy": {
+      "path": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+      "batches": {
+        "1": {
+          "cpu_vs_npu": {
+            "max_abs": 5.960464477539063e-08,
+            "rmse": 3.478996049082207e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "ort_cpu_vs_golden": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 4.779003415925939e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "conversion": {
+            "command": [
+              "/usr/local/Ascend/cann-9.2.0/bin/atc",
+              "--model=/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+              "--framework=5",
+              "--input_shape=obs:1,58",
+              "--output=/tmp/t1_om_b1_d77els45/policy_b1",
+              "--soc_version=Ascend910_9382"
+            ],
+            "returncode": 0,
+            "om_path": "/tmp/t1_om_b1_d77els45/policy_b1.om"
+          },
+          "inference": {
+            "command": [
+              "/workspace/q1/venv/bin/python",
+              "/root/qyro-ascend/benchmark/acl_om_infer.py",
+              "--model",
+              "/tmp/t1_om_b1_d77els45/policy_b1.om",
+              "--input",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/input_b1.npy",
+              "--output",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/om_output_b1.npy",
+              "--batch",
+              "1",
+              "--obs-dim",
+              "58",
+              "--act-dim",
+              "14"
+            ],
+            "returncode": -11
+          }
+        },
+        "2": {
+          "cpu_vs_npu": {
+            "max_abs": 7.450580596923828e-08,
+            "rmse": 3.339476537750475e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "ort_cpu_vs_golden": {
+            "max_abs": 5.960464477539063e-08,
+            "rmse": 3.107644350372531e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "conversion": {
+            "command": [
+              "/usr/local/Ascend/cann-9.2.0/bin/atc",
+              "--model=/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+              "--framework=5",
+              "--input_shape=obs:2,58",
+              "--output=/tmp/t1_om_b2_b9zhe1ka/policy_b2",
+              "--soc_version=Ascend910_9382"
+            ],
+            "returncode": 0,
+            "om_path": "/tmp/t1_om_b2_b9zhe1ka/policy_b2.om"
+          },
+          "inference": {
+            "command": [
+              "/workspace/q1/venv/bin/python",
+              "/root/qyro-ascend/benchmark/acl_om_infer.py",
+              "--model",
+              "/tmp/t1_om_b2_b9zhe1ka/policy_b2.om",
+              "--input",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/input_b2.npy",
+              "--output",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/om_output_b2.npy",
+              "--batch",
+              "2",
+              "--obs-dim",
+              "58",
+              "--act-dim",
+              "14"
+            ],
+            "returncode": -11
+          }
+        },
+        "63": {
+          "cpu_vs_npu": {
+            "max_abs": 2.0489096641540527e-07,
+            "rmse": 5.099843098734738e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "ort_cpu_vs_golden": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 3.142615863702621e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "conversion": {
+            "command": [
+              "/usr/local/Ascend/cann-9.2.0/bin/atc",
+              "--model=/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+              "--framework=5",
+              "--input_shape=obs:63,58",
+              "--output=/tmp/t1_om_b63_zpowb_q8/policy_b63",
+              "--soc_version=Ascend910_9382"
+            ],
+            "returncode": 0,
+            "om_path": "/tmp/t1_om_b63_zpowb_q8/policy_b63.om"
+          },
+          "inference": {
+            "command": [
+              "/workspace/q1/venv/bin/python",
+              "/root/qyro-ascend/benchmark/acl_om_infer.py",
+              "--model",
+              "/tmp/t1_om_b63_zpowb_q8/policy_b63.om",
+              "--input",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/input_b63.npy",
+              "--output",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/om_output_b63.npy",
+              "--batch",
+              "63",
+              "--obs-dim",
+              "58",
+              "--act-dim",
+              "14"
+            ],
+            "returncode": -11
+          }
+        },
+        "64": {
+          "cpu_vs_npu": {
+            "max_abs": 2.7567148208618164e-07,
+            "rmse": 5.292410118416027e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "ort_cpu_vs_golden": {
+            "max_abs": 1.341104507446289e-07,
+            "rmse": 3.3153090007342487e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "conversion": {
+            "command": [
+              "/usr/local/Ascend/cann-9.2.0/bin/atc",
+              "--model=/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+              "--framework=5",
+              "--input_shape=obs:64,58",
+              "--output=/tmp/t1_om_b64_bvhmy34k/policy_b64",
+              "--soc_version=Ascend910_9382"
+            ],
+            "returncode": 0,
+            "om_path": "/tmp/t1_om_b64_bvhmy34k/policy_b64.om"
+          },
+          "inference": {
+            "command": [
+              "/workspace/q1/venv/bin/python",
+              "/root/qyro-ascend/benchmark/acl_om_infer.py",
+              "--model",
+              "/tmp/t1_om_b64_bvhmy34k/policy_b64.om",
+              "--input",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/input_b64.npy",
+              "--output",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/om_output_b64.npy",
+              "--batch",
+              "64",
+              "--obs-dim",
+              "58",
+              "--act-dim",
+              "14"
+            ],
+            "returncode": -11
+          }
+        },
+        "129": {
+          "cpu_vs_npu": {
+            "max_abs": 1.8998980522155762e-07,
+            "rmse": 5.464693204946367e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "ort_cpu_vs_golden": {
+            "max_abs": 1.564621925354004e-07,
+            "rmse": 3.28859283425771e-08,
+            "failed_elements": 0,
+            "pass": true
+          },
+          "conversion": {
+            "command": [
+              "/usr/local/Ascend/cann-9.2.0/bin/atc",
+              "--model=/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+              "--framework=5",
+              "--input_shape=obs:129,58",
+              "--output=/tmp/t1_om_b129_6ix8265v/policy_b129",
+              "--soc_version=Ascend910_9382"
+            ],
+            "returncode": 0,
+            "om_path": "/tmp/t1_om_b129_6ix8265v/policy_b129.om"
+          },
+          "inference": {
+            "command": [
+              "/workspace/q1/venv/bin/python",
+              "/root/qyro-ascend/benchmark/acl_om_infer.py",
+              "--model",
+              "/tmp/t1_om_b129_6ix8265v/policy_b129.om",
+              "--input",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/input_b129.npy",
+              "--output",
+              "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/om_output_b129.npy",
+              "--batch",
+              "129",
+              "--obs-dim",
+              "58",
+              "--act-dim",
+              "14"
+            ],
+            "returncode": -11
+          }
+        }
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "non_claims": [
+    "Static OM models are used per batch; this is not a single dynamic-batch OM.",
+    "CPU ONNX Runtime provider is not an NPU provider.",
+    "T1 obs_dim remains None in embodiments/t1.py; 58 is pack-inferred only."
+  ],
+  "pass": false
+}

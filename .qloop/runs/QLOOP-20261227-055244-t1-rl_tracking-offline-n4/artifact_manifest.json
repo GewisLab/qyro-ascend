@@ -1,0 +1,68 @@
+{
+  "schema": "qloop-artifact-manifest-v1",
+  "run_id": "QLOOP-20261227-055244-t1-rl_tracking-offline-n4",
+  "generated_via": "offline_frozen_goldenpack_replay",
+  "dimensions": [
+    "D1_op_isolated",
+    "D2_short_update",
+    "D3_physics_multi_regime",
+    "D4_cross_motion_ood",
+    "D5_export_and_sim2sim",
+    "D6_invariants_and_faults"
+  ],
+  "motions": [
+    "t1_quadruped_stand",
+    "t1_wheel_drive",
+    "t1_mode_transition_adversarial"
+  ],
+  "artifacts": [
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/contract.yaml",
+      "sha256": "c319e66a86a98d81c6a752b1c857a17ae656e56012801c4e3b5c484025a78ad7"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/state.json",
+      "sha256": "d0696cb52e9c2ef7f0de68a84ef2e20b43f8a1b6069f2f9ab90c5b0b2f4c9dfd"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/stage_handoff_report.md",
+      "sha256": "2d0c19e6d704b1a9a371d23d847223faa21e523b5c2ddde5604df1776bdef6ef"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/adversarial/redteam_verdict.json",
+      "sha256": "b9748ae0ebcc98b1a6f162b48cfaf5fe6a947775d921f5236f331ace290cfa3a"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g1.json",
+      "sha256": "f2c95fe2ef2173a5759d79f585c592771a5a9c3953ba7afef4b957939a13fce8"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g2.json",
+      "sha256": "5ef3d84360be9186f79894735c80f822f4a3e56bf9f511997e898ccca299fa6e"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g3.json",
+      "sha256": "92a5c882cd8a76771c9f7c55e9c6ec7c1d586e2422d02f5fc3fcab3ead52df23"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g4.json",
+      "sha256": "e079e42331afdf9f773ce7747efcabb9c3ff030ca574f7746db0eafd5e4eeef6"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g5.json",
+      "sha256": "f06be8590417a5840a95778ec94b109f2a518287778f994aad47123fb81bed4c"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g6.json",
+      "sha256": "ac327b216536550efe1af0c5c05c6f12927861211c1fe823ec6c3d433a4d7dda"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment/summary.json",
+      "sha256": "2a37b3b25e892aad26241605e9b6ece800b60008a6b13bc3d05cee88e7007079"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/summary.json",
+      "sha256": "e5471a1cb181bc3d162f63e0214366a274993af338c81a6281c52b74089f11c1"
+    }
+  ]
+}
