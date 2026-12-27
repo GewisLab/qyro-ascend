@@ -1,0 +1,346 @@
+{
+  "gate_id": "g4",
+  "status": "FAIL",
+  "trust_level": "local_self_reported",
+  "git_head": "1b34e4696ec80e75d825ed9ead48eb48be192311",
+  "diff_sha256": "1766a7209cc75eec54932efa5c866810c464b515aabcb248cfcb921bb9356e39",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "operator_catalog_no_silent_fallback",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "artifact_manifest_sha256",
+      "ok": true,
+      "source": "run_manifest",
+      "path": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/artifact_manifest.json",
+      "entries": [
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/contract.yaml",
+          "ok": true,
+          "sha256": "587ad8f7d8ec9f963349b110dde048465e2440c6459e916d98502ac143752922"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/state.json",
+          "ok": true,
+          "sha256": "4729eabc2fedc8d7b52e26eb801de94252fed865bd456145cf5bc60797db6382"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/adversarial/contract_challenger.json",
+          "ok": true,
+          "sha256": "855b93540ed1c991115c8fcbe5d2327e2939cff640815ad8501733c4862e2e57"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/adversarial/redteam_verdict.json",
+          "ok": true,
+          "sha256": "42a919b60a9435490af921ae26962c1d1bd9e9b2aff23d344b12945ca6bbf1fc"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/receipts/g1.json",
+          "ok": true,
+          "sha256": "f00ad2955552308933622f6dccd38c87efa8ccccbb4190bd145205b1e08bafb1"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/receipts/g2.json",
+          "ok": true,
+          "sha256": "c2a302ec86d34352eb140a0dd4ef4609afc584cad2e261d6b155763ad7982351"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/receipts/g3.json",
+          "ok": true,
+          "sha256": "c8531b024138cf6ba837f6e185f3d0a5c9014223ceecd816af308ed127e1f5ea"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/summary.json",
+          "ok": true,
+          "sha256": "ab27ba1e68af89127f93a70fcb8fd4b42ed953d875aaa48eb1c7f1c178f9dc7d"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/perf_report.json",
+          "ok": true,
+          "sha256": "92b12978e40d5ad96f8cac58ac3b03e24380336b23b5ec5073acfaa419962a54"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/throughput.csv",
+          "ok": true,
+          "sha256": "d39bbcfd573e3e2014aaa529419dbb69c474c7b2a0f59a366e0f05146c6e1a10"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/policy_parity.json",
+          "ok": true,
+          "sha256": "dfc39da885acf85a2318895775876e141c1ce57ef332512e2f473063b54d3c26"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/q1_eager/perf_report.json",
+          "ok": true,
+          "sha256": "09f888bd77c0e281bbb74ca92d632b21ffde0246c65b9faebe550785924d42d2"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/q1_torchair/perf_report.json",
+          "ok": true,
+          "sha256": "9ed088fce9009e23187265d0ad9fb5129e704ecb4352a5674d91d269ca075f36"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/t1_eager.json",
+          "ok": true,
+          "sha256": "0bcd52ec77b74f41fa495ff222379ce3ed876b379469fa76171baff288d0810c"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/t1_torchair.json",
+          "ok": true,
+          "sha256": "d15fff04f73feba88d8d8a9aa0654865517b235863dd45c1d6bb1d9dac88f509"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators/summary.json",
+          "ok": true,
+          "sha256": "6bccda76817125cec292c0713d959ebfc92ae2cfb7d055d9655f776b86482b57"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/summary.json",
+          "ok": true,
+          "sha256": "5e21fb8d2fc35605f19f914ca7e6a4d63acdd914ed7405708416dd7f2594b050"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/t1_plane_scene.xml",
+          "ok": true,
+          "sha256": "ce624207ad77a9bc22e4f91c93f53069aef6737bb9b32ce00373fbc93a24cfb8"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/same_state_arrays.npz",
+          "ok": true,
+          "sha256": "4a9217788fe5b85258d0d5c81e3a0597d0ada58aed58e816c75d54fd037b0e06"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/ppo/summary.json",
+          "ok": true,
+          "sha256": "a5627424a042960a9fd4ceef56c476e19574103cca2a2e9ea0eb1710dc3def17"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/q1_replay/summary.json",
+          "ok": true,
+          "sha256": "0ac52889f345722a429f953df19e84cd1a5fb2d9882b4d50fe1a7738d966bf2e"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/q1_onnx/summary.json",
+          "ok": true,
+          "sha256": "60ae409513c80d6e10115d5f8b76229a4e979cc71ab9826d0badd028a2931c9e"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/t1_replay/summary.json",
+          "ok": true,
+          "sha256": "831636da74bdc66159878883196fe559e383db920d4a74585d169097f44768dd"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/t1_onnx/summary.json",
+          "ok": true,
+          "sha256": "c05e16ea9dce5e1e14da5ed2c154ff3b9d42902b54ac466d2a8414c8076051a9"
+        },
+        {
+          "path": "reports/N5_PERFORMANCE_CONTACT_2026-12-27.md",
+          "ok": true,
+          "sha256": "c1c68b90ff59d5c53a6c72c52dfdd2de5724b31df8f9ae2df54626ccb5800cba"
+        }
+      ]
+    },
+    {
+      "name": "golden_oracle_multi_dim",
+      "ok": true,
+      "dimensions_present": [
+        "D1_op_isolated",
+        "D2_short_update",
+        "D3_physics_multi_regime",
+        "D4_cross_motion_ood",
+        "D5_export_and_sim2sim",
+        "D6_invariants_and_faults"
+      ],
+      "missing_dimensions": [],
+      "motions_count": 6,
+      "strict_multi_dim": true
+    },
+    {
+      "name": "parity_commands",
+      "ok": false,
+      "runs": [
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/validate_n5_throughput.py --review .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/summary.json --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput_review",
+          "returncode": 0,
+          "ok": true,
+          "tail": "{\n  \"status\": \"PASS\",\n  \"scope\": \"policy parity recheck; full 2304-env throughput is validated from the frozen standalone report\",\n  \"source_report\": \"/root/qyro-ascend/.qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/summary.json\",\n  \"source_report_sha256\": \"ab27ba1e68af89127f93a70fcb8fd4b42ed953d875aaa48eb1c7f1c178f9dc7d\",\n  \"policy_parity\": \"PASS\"\n}\n\n[W1227 12:16:44.879530660 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+        },
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/benchmark_n5_operators.py --review .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators/summary.json --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators_review",
+          "returncode": 0,
+          "ok": true,
+          "tail": "{\n  \"status\": \"PASS\",\n  \"scope\": \"schema/provenance/batch-coverage review of the complete standalone NPU operator report\",\n  \"source_report\": \"/root/qyro-ascend/.qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators/summary.json\",\n  \"source_report_sha256\": \"6bccda76817125cec292c0713d959ebfc92ae2cfb7d055d9655f776b86482b57\"\n}"
+        },
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/validate_n5_contact.py --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact",
+          "returncode": 1,
+          "ok": false,
+          "tail": "ROR] 2026-12-27-12:17:04 (PID:2400669, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception\n\nTraceback (most recent call last):\n  File \"/root/qyro-ascend/benchmark/validate_n5_contact.py\", line 403, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/root/qyro-ascend/benchmark/validate_n5_contact.py\", line 342, in main\n    specs = load_specs(args)\n            ^^^^^^^^^^^^^^^^\n  File \"/root/qyro-ascend/benchmark/validate_n5_contact.py\", line 68, in load_specs\n    from q1_ascend.envs.q1_model import build_q1_model\nModuleNotFoundError: No module named 'q1_ascend'"
+        },
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/run_n5_ppo.py --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/ppo",
+          "returncode": 0,
+          "ok": true,
+          "tail": "h may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features\nThe model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).\n[W1227 12:17:42.356902670 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "Parity command failed (rc=1): /workspace/q1/venv/bin/python benchmark/validate_n5_contact.py --output .qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact"
+  ],
+  "warnings": [],
+  "artifacts": [
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/contract.yaml",
+      "ok": true,
+      "sha256": "587ad8f7d8ec9f963349b110dde048465e2440c6459e916d98502ac143752922"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/state.json",
+      "ok": true,
+      "sha256": "4729eabc2fedc8d7b52e26eb801de94252fed865bd456145cf5bc60797db6382"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/adversarial/contract_challenger.json",
+      "ok": true,
+      "sha256": "855b93540ed1c991115c8fcbe5d2327e2939cff640815ad8501733c4862e2e57"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/adversarial/redteam_verdict.json",
+      "ok": true,
+      "sha256": "42a919b60a9435490af921ae26962c1d1bd9e9b2aff23d344b12945ca6bbf1fc"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/receipts/g1.json",
+      "ok": true,
+      "sha256": "f00ad2955552308933622f6dccd38c87efa8ccccbb4190bd145205b1e08bafb1"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/receipts/g2.json",
+      "ok": true,
+      "sha256": "c2a302ec86d34352eb140a0dd4ef4609afc584cad2e261d6b155763ad7982351"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/receipts/g3.json",
+      "ok": true,
+      "sha256": "c8531b024138cf6ba837f6e185f3d0a5c9014223ceecd816af308ed127e1f5ea"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/summary.json",
+      "ok": true,
+      "sha256": "ab27ba1e68af89127f93a70fcb8fd4b42ed953d875aaa48eb1c7f1c178f9dc7d"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/perf_report.json",
+      "ok": true,
+      "sha256": "92b12978e40d5ad96f8cac58ac3b03e24380336b23b5ec5073acfaa419962a54"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/throughput.csv",
+      "ok": true,
+      "sha256": "d39bbcfd573e3e2014aaa529419dbb69c474c7b2a0f59a366e0f05146c6e1a10"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/policy_parity.json",
+      "ok": true,
+      "sha256": "dfc39da885acf85a2318895775876e141c1ce57ef332512e2f473063b54d3c26"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/q1_eager/perf_report.json",
+      "ok": true,
+      "sha256": "09f888bd77c0e281bbb74ca92d632b21ffde0246c65b9faebe550785924d42d2"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/q1_torchair/perf_report.json",
+      "ok": true,
+      "sha256": "9ed088fce9009e23187265d0ad9fb5129e704ecb4352a5674d91d269ca075f36"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/t1_eager.json",
+      "ok": true,
+      "sha256": "0bcd52ec77b74f41fa495ff222379ce3ed876b379469fa76171baff288d0810c"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/throughput/t1_torchair.json",
+      "ok": true,
+      "sha256": "d15fff04f73feba88d8d8a9aa0654865517b235863dd45c1d6bb1d9dac88f509"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/operators/summary.json",
+      "ok": true,
+      "sha256": "6bccda76817125cec292c0713d959ebfc92ae2cfb7d055d9655f776b86482b57"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/summary.json",
+      "ok": true,
+      "sha256": "5e21fb8d2fc35605f19f914ca7e6a4d63acdd914ed7405708416dd7f2594b050"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/t1_plane_scene.xml",
+      "ok": true,
+      "sha256": "ce624207ad77a9bc22e4f91c93f53069aef6737bb9b32ce00373fbc93a24cfb8"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/contact/same_state_arrays.npz",
+      "ok": true,
+      "sha256": "4a9217788fe5b85258d0d5c81e3a0597d0ada58aed58e816c75d54fd037b0e06"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/ppo/summary.json",
+      "ok": true,
+      "sha256": "a5627424a042960a9fd4ceef56c476e19574103cca2a2e9ea0eb1710dc3def17"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/q1_replay/summary.json",
+      "ok": true,
+      "sha256": "0ac52889f345722a429f953df19e84cd1a5fb2d9882b4d50fe1a7738d966bf2e"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/q1_onnx/summary.json",
+      "ok": true,
+      "sha256": "60ae409513c80d6e10115d5f8b76229a4e979cc71ab9826d0badd028a2931c9e"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/t1_replay/summary.json",
+      "ok": true,
+      "sha256": "831636da74bdc66159878883196fe559e383db920d4a74585d169097f44768dd"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-191625-q1-rl_tracking-stage-n5-910b-e2e-throughput/evidence/regression/t1_onnx/summary.json",
+      "ok": true,
+      "sha256": "c05e16ea9dce5e1e14da5ed2c154ff3b9d42902b54ac466d2a8414c8076051a9"
+    },
+    {
+      "path": "reports/N5_PERFORMANCE_CONTACT_2026-12-27.md",
+      "ok": true,
+      "sha256": "c1c68b90ff59d5c53a6c72c52dfdd2de5724b31df8f9ae2df54626ccb5800cba"
+    }
+  ],
+  "timestamp_utc8": "2026-12-27T20:17:50+08:00",
+  "receipt_sha256": "c0d3cad128447cabd9dfc629c4350b7fa20f3580830be961adb9413f0c7d2fa4"
+}
