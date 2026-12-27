@@ -47,3 +47,38 @@ export QLOOP_FORGE_ROLE=contributor_atomgit_only
 3. **官方仓库命名已统一 `QyroTech/*`**（严禁残留旧组织名），大文件（`.npz`/`.pt`/`.onnx`/`.om`/`.mp4`）同仓走 Git LFS。
 4. **多本体架构**：`qyro-ascend/embodiments/{base,q1,t1}.py` 已建立，T1 严禁复用 Q1 的 22-DoF / 119-obs 硬编码。
 5. **保护文件**：`upstream/primebot_rl_mjlab/{src,tests}/` 4 个文件对应 open PR #2，保持逐字节不变。
+
+---
+
+## 4. 【2026-12-27 增补】Q1 6D 黄金参考包已封存上线，Stage N3 离线验证启动清单
+
+RTX 4080 SUPER（CUDA 12.8 / PyTorch `2.8.0+cu128` / `allow_tf32=False`）已通过极简确定性采集脚本 [`benchmark/capture_golden_pack_6d.py`](../benchmark/capture_golden_pack_6d.py) 完成全 6 维度 GoldenPack 采集并推送至 AtomGit LFS：
+
+- **黄金包目录**：`golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6/`（共 37 个清单元件 + `GPU_REPORT.md` + `capture_6d.log`）
+- **核心解阻点**：
+  - `D2` (`d2_ppo_short_update.npz`) 已显式包含 **17 个 `init_parameter_*` 权重** 与 SGD/Adam 连续 3 步 `loss`/`gradient`/`parameter` 及 Welford `13+19=32` 合并真值，**直接解除 B01 循环反推阻塞**。
+  - `D3` + `D4` 已含 3 个工况目录（`q1_getUp`、`q1_lie`、`q1_getUp_adversarial_ood`），完整区分 `warp_cuda`、`warp_cpu`、`native_mujoco` 20/100/500 步轨迹。
+  - `D1`（动态 batch `1,2,63,64,129`、zero/extreme/noncontig、GAE、reset）、`D5`（`policy.onnx` + 动态 batch 推理）、`D6`（不变式）+ `S08`（4080S 4096 env = `58,935 env_steps/s` / `589,352 phys_steps/s`）全部就绪。
+- **GPU 测项已全部冻结，后续无需再用 GPU；请直接在 910B 执行 Stage N3**：
+
+```bash
+git -C ~/qyro-ascend pull --ff-only origin main
+git -C ~/qyro-ascend lfs pull
+# 验证本地黄金包完整命中（应返回 G4 PASS）
+PYTHONPATH=~/qyro-ascend-loop/src python3 - <<'PY'
+from pathlib import Path
+from qloop.capabilities import probe_node
+from qloop.gates.g4_oracle_parity import run
+r = run(Path("~/qyro-ascend").expanduser(), None, {
+  "embodiment": "q1",
+  "upstream_sha": "c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+  "golden_oracle": {"strict_multi_dim": True, "required_dimensions": [
+    "D1_op_isolated","D2_short_update","D3_physics_multi_regime",
+    "D4_cross_motion_ood","D5_export_and_sim2sim","D6_invariants_and_faults"
+  ], "min_cross_motion_count": 3},
+}, probe_node(), "local_self_reported")
+print(r.status, r.errors)
+PY
+```
+
+随后按 `~/qyro-ascend` 的 Q-Loop 合同推进 **B01（PPO 连续 3 步 + Welford）→ D1/D3/D4/D5/D6 全维度 910B 精度对齐 → B02/B03 OM/Triton-Ascend 性能对齐与 S08 对比**，仅推送 AtomGit（`origin`）并发出本轮 `qloop stage-report`。
