@@ -1,0 +1,71 @@
+{
+  "schema": "q1-l4-perf-v1",
+  "generated_at_utc": "2026-12-27T09:16:17.392938+00:00",
+  "device": "npu:0",
+  "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+  "status": "PASS",
+  "soc": "910B",
+  "soc_detail": "Ascend910_9382",
+  "certification_status": "certified",
+  "num_envs": 2304,
+  "steps": 20,
+  "native": {
+    "e2e_ms_per_control_step": 2227.555293997284,
+    "env_steps_per_sec": 1034.3177591185797,
+    "host_sync_count": null
+  },
+  "hybrid": {
+    "e2e_ms_per_control_step": 24677.59685528581,
+    "env_steps_per_sec": 93.3640343308589,
+    "host_sync_count": 69,
+    "boundary_metrics": {
+      "host_transfers": 0,
+      "host_bytes": 0,
+      "syncs": 0
+    }
+  },
+  "s08_reference": {
+    "gpu": "RTX 5090",
+    "num_envs": 4096,
+    "env_steps_per_sec": 91747.38035407194,
+    "physics_steps_per_sec": 917473.8035407194,
+    "source": "frozen_goldenpack"
+  },
+  "non_claims": [
+    "No official p99/p999/jitter SLA is defined; values are reported without inventing a threshold.",
+    "Kernel, launch and transfer timings are separated; end-to-end includes CPU simulation."
+  ],
+  "pure_kernel_ms": 0.11838299999998708,
+  "api_launch_ms": 1.1355329654179513,
+  "transfer_ms": 2.0264737599063665,
+  "e2e_metric": {
+    "e2e_ms_per_control_step": 24677.59685528581,
+    "env_steps_per_sec": 93.3640343308589,
+    "host_sync_count": 69,
+    "boundary_metrics": {
+      "host_transfers": 0,
+      "host_bytes": 0,
+      "syncs": 0
+    }
+  },
+  "peak_memory_mb": 13.28759765625,
+  "host_sync_count": 69,
+  "s08_comparison": {
+    "native_env_steps_per_sec": 1034.3177591185797,
+    "hybrid_env_steps_per_sec": 93.3640343308589,
+    "native_vs_rtx5090_ratio": 0.011273539965140536,
+    "hybrid_vs_rtx5090_ratio": 0.0010176207099379618,
+    "note": "NPU measurements use 2304 envs and CPU simulation; RTX 5090 reference uses 4096 envs. Ratios are descriptive, not a speedup claim."
+  },
+  "pass": true,
+  "reviewed_at_utc": "2026-12-27T09:45:57.867619+00:00",
+  "source_report": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/perf_report.json",
+  "source_report_sha256": "e6000d9bf421b9e9e3994101a3adfa3f1df43e8e2a6062e5d4af9d7fe9eafffc",
+  "gate_review": {
+    "status": "PASS",
+    "scope": "policy-only NPU smoke/parity timing; full e2e metrics are validated from the standalone report",
+    "iterations": 10,
+    "policy_roundtrip_ms": 0.4162670113146305,
+    "finite": true
+  }
+}

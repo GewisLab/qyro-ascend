@@ -1,0 +1,53 @@
+{
+  "gate_id": "g3",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "33f665269f5576792c056abb32ca5ac4b7de98fa21abcb090d82a9234855bf11",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "python_syntax",
+      "ok": true,
+      "checked": 13,
+      "errors": []
+    },
+    {
+      "name": "cpu_tests",
+      "ok": true,
+      "runs": [
+        {
+          "command": "env PYTHONPATH=/root/qyro-ascend/ascend/src Q1_XML=/workspace/q1/repos/primebot_rl_mjlab/src/assets/robots/q1_v3/xml/q1_v3_mc_without_scene.xml Q1_MOTION=/workspace/q1/repos/primebot_rl_mjlab/src/assets/motions/q1/q1_getUp.npz /workspace/q1/venv/bin/python -m pytest ascend/tests/unit/test_ppo_device.py ascend/tests/physics/test_physics_spec.py -q",
+          "returncode": 0,
+          "ok": true,
+          "tail": "....                                                                     [100%]\n4 passed in 3.62s"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T17:37:12+08:00",
+  "receipt_sha256": "a3e83db5234987725d16aebccf54d7c22268628b8bcba0a5ddd675869fb2d2ef"
+}

@@ -1,4 +1,4 @@
-"""CPU and Native MuJoCo reference implementations for Q1 physics operators."""
+"""CPU and Native MuJoCo reference implementations for rigid-body operators."""
 
 from __future__ import annotations
 
@@ -10,8 +10,6 @@ from .topology import (
     JOINT_FREE,
     JOINT_HINGE,
     JOINT_SLIDE,
-    Q1_NQ,
-    Q1_NV,
     Q1Topology,
 )
 
@@ -42,10 +40,10 @@ def _quat_normalize_np(q: np.ndarray) -> np.ndarray:
 
 
 def batched_fk_cpu(qpos: np.ndarray, topology: Q1Topology) -> np.ndarray:
-    """FP32 NumPy FK reference for a batch of Q1 configurations."""
+    """FP32 NumPy FK reference for a batch of configurations."""
     qpos = np.asarray(qpos, dtype=np.float32)
-    if qpos.ndim != 2 or qpos.shape[1] != Q1_NQ:
-        raise ValueError(f"qpos 必须为 (N,{Q1_NQ})，实际 {qpos.shape}")
+    if qpos.ndim != 2:
+        raise ValueError(f"qpos 必须为 (N,nq)，实际 {qpos.shape}")
     n = qpos.shape[0]
     poses = np.empty((n, topology.num_bodies, 7), dtype=np.float32)
     identity = np.broadcast_to(np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32), (n, 4))
@@ -91,8 +89,8 @@ def batched_fk_mujoco(
     import mujoco
 
     qpos = np.asarray(qpos, dtype=np.float64)
-    if qpos.ndim != 2 or qpos.shape[1] != Q1_NQ:
-        raise ValueError(f"qpos 必须为 (N,{Q1_NQ})，实际 {qpos.shape}")
+    if qpos.ndim != 2 or qpos.shape[1] != model.nq:
+        raise ValueError(f"qpos 必须为 (N,{model.nq})，实际 {qpos.shape}")
     data = mujoco.MjData(model)
     poses = np.empty((qpos.shape[0], len(body_ids), 7), dtype=np.float64)
     for i, configuration in enumerate(qpos):
@@ -111,10 +109,11 @@ def explicit_integrate_positions_cpu(
     """Explicit free-base/hinge position integration; qvel is unchanged."""
     qpos = np.asarray(qpos, dtype=np.float32)
     qvel = np.asarray(qvel, dtype=np.float32)
-    if qpos.ndim != 2 or qpos.shape[1] != Q1_NQ:
-        raise ValueError(f"qpos 必须为 (N,{Q1_NQ})，实际 {qpos.shape}")
-    if qvel.shape != (qpos.shape[0], Q1_NV):
-        raise ValueError(f"qvel 必须为 (N,{Q1_NV})，实际 {qvel.shape}")
+    if qpos.ndim != 2:
+        raise ValueError(f"qpos 必须为 (N,nq)，实际 {qpos.shape}")
+    if qvel.ndim != 2 or qvel.shape[0] != qpos.shape[0]:
+        raise ValueError("qvel 必须为 (N,nv)")
+    nq, nv = qpos.shape[1], qvel.shape[1]
     if not np.isfinite(dt) or dt < 0:
         raise ValueError("dt 必须为有限非负数")
     result = qpos.copy()
@@ -128,7 +127,7 @@ def explicit_integrate_positions_cpu(
         (np.cos(speed * dt * 0.5)[:, None], omega * scale[:, None]), axis=-1
     ).astype(np.float32)
     result[:, 3:7] = _quat_normalize_np(_quat_mul_np(qpos[:, 3:7], delta))
-    result[:, 7:29] += qvel[:, 6:28] * dt
+    result[:, 7:nq] += qvel[:, 6:nv] * dt
     return result
 
 
@@ -144,10 +143,10 @@ def rnea_mujoco(
     qpos = np.asarray(qpos, dtype=np.float64)
     qvel = np.asarray(qvel, dtype=np.float64)
     qacc = np.asarray(qacc, dtype=np.float64)
-    if qpos.ndim != 2 or qpos.shape[1] != Q1_NQ:
-        raise ValueError(f"qpos 必须为 (N,{Q1_NQ})，实际 {qpos.shape}")
-    if qvel.shape != (qpos.shape[0], Q1_NV) or qacc.shape != qvel.shape:
-        raise ValueError("qvel/qacc 必须为 (N,nv)")
+    if qpos.ndim != 2 or qpos.shape[1] != model.nq:
+        raise ValueError(f"qpos 必须为 (N,{model.nq})，实际 {qpos.shape}")
+    if qvel.shape != (qpos.shape[0], model.nv) or qacc.shape != qvel.shape:
+        raise ValueError(f"qvel/qacc 必须为 (N,{model.nv})")
     data = mujoco.MjData(model)
     result = np.zeros_like(qacc)
     for i in range(qpos.shape[0]):
@@ -164,10 +163,10 @@ def mass_matrix_mujoco(model: Any, qpos: np.ndarray) -> np.ndarray:
     import mujoco
 
     qpos = np.asarray(qpos, dtype=np.float64)
-    if qpos.ndim != 2 or qpos.shape[1] != Q1_NQ:
-        raise ValueError(f"qpos 必须为 (N,{Q1_NQ})，实际 {qpos.shape}")
+    if qpos.ndim != 2 or qpos.shape[1] != model.nq:
+        raise ValueError(f"qpos 必须为 (N,{model.nq})，实际 {qpos.shape}")
     data = mujoco.MjData(model)
-    result = np.zeros((qpos.shape[0], Q1_NV, Q1_NV), dtype=np.float64)
+    result = np.zeros((qpos.shape[0], model.nv, model.nv), dtype=np.float64)
     for i in range(qpos.shape[0]):
         data.qpos[:] = qpos[i]
         mujoco.mj_forward(model, data)
@@ -185,10 +184,10 @@ def jacobian_mujoco(
     import mujoco
 
     qpos = np.asarray(qpos, dtype=np.float64)
-    if qpos.ndim != 2 or qpos.shape[1] != Q1_NQ:
-        raise ValueError(f"qpos 必须为 (N,{Q1_NQ})，实际 {qpos.shape}")
+    if qpos.ndim != 2 or qpos.shape[1] != model.nq:
+        raise ValueError(f"qpos 必须为 (N,{model.nq})，实际 {qpos.shape}")
     data = mujoco.MjData(model)
-    jacp = np.zeros((qpos.shape[0], len(body_ids), 3, Q1_NV), dtype=np.float64)
+    jacp = np.zeros((qpos.shape[0], len(body_ids), 3, model.nv), dtype=np.float64)
     jacr = np.zeros_like(jacp)
     for i in range(qpos.shape[0]):
         data.qpos[:] = qpos[i]

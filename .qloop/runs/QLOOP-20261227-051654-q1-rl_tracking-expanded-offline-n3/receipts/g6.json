@@ -1,0 +1,71 @@
+{
+  "gate_id": "g6",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "25e222d2e2729114352a4f9a652b3e239528e61db10a5ad72bf92aa2b2e9c12e",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "receipt_chain",
+      "ok": true,
+      "receipts": {
+        "g1": {
+          "status": "PASS",
+          "trust": "local_self_reported",
+          "sig_ok": true
+        },
+        "g2": {
+          "status": "PASS",
+          "trust": "local_self_reported",
+          "sig_ok": true
+        },
+        "g3": {
+          "status": "PASS",
+          "trust": "local_self_reported",
+          "sig_ok": true
+        },
+        "g4": {
+          "status": "PASS",
+          "trust": "local_self_reported",
+          "sig_ok": true
+        },
+        "g5": {
+          "status": "PASS",
+          "trust": "local_self_reported",
+          "sig_ok": true
+        }
+      }
+    },
+    {
+      "name": "pr_draft_hygiene",
+      "ok": true,
+      "note": "not an upstream PR"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T17:46:05+08:00",
+  "receipt_sha256": "14a1719f38ca097f0e52760394926458a4b85ca6f7a19ea67ba8172c51a1fc81"
+}

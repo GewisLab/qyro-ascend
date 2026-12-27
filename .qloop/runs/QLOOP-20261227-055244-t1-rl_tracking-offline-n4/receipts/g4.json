@@ -1,0 +1,212 @@
+{
+  "gate_id": "g4",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "f0431f8e771394ccb0253bed839232dc10a1e6816ccce8860481aaa3df2a9274",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "operator_catalog_no_silent_fallback",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "artifact_manifest_sha256",
+      "ok": true,
+      "source": "run_manifest",
+      "path": "/root/qyro-ascend/.qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/artifact_manifest.json",
+      "entries": [
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/contract.yaml",
+          "ok": true,
+          "sha256": "2c366c28867354a6abc4868fb00115c4e1a23a0a2c2750b92277d7f7f299287c"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/state.json",
+          "ok": true,
+          "sha256": "a13347c1757ee9c0527641c868c698650f7e0fe3be8d66f473a8645031f0fced"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/stage_handoff_report.md",
+          "ok": true,
+          "sha256": "2d0c19e6d704b1a9a371d23d847223faa21e523b5c2ddde5604df1776bdef6ef"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/adversarial/redteam_verdict.json",
+          "ok": true,
+          "sha256": "8d0319c1441d55a32eac054ec6422b1068b5c9e0af905735740c6b3f518b4885"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g1.json",
+          "ok": true,
+          "sha256": "7a97bf01634ac54e9bf6c2057e0a85fdd48bdde656ced484cb24c986eee5ef1f"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g2.json",
+          "ok": true,
+          "sha256": "d4035b5812ef96161520a0cea6a953a5d7a88350b3ae67baeb464c94b5e6540f"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g3.json",
+          "ok": true,
+          "sha256": "9e96bce852eaf91df675ae14c79b64167e828205e6e6b11dccd01ad356cd1a4a"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g4.json",
+          "ok": true,
+          "sha256": "e079e42331afdf9f773ce7747efcabb9c3ff030ca574f7746db0eafd5e4eeef6"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g5.json",
+          "ok": true,
+          "sha256": "4513f68a0edf7fe6230845e7f4bfa96d06839b2e63a06d81eaa5429dae638e13"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g6.json",
+          "ok": true,
+          "sha256": "c2f44ae29feb504a3b48665e5b6c365ea300f267beb3d3adc3fed2cb5b921d77"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment/summary.json",
+          "ok": true,
+          "sha256": "9366f19cc29f2001b1f21046ba5eec1d8bd31489bdd0bd7c2b280ddfa5dfdcbe"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/summary.json",
+          "ok": true,
+          "sha256": "27a6a5bafc3f00ea993cb5acb20a24092d835f3694d8451b266a5920481b1214"
+        },
+        {
+          "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json",
+          "ok": true,
+          "sha256": "1c4d9fcc1bbf7ebe4548ca419384e6f3431839ed093b77ee005710e4eec777af"
+        }
+      ]
+    },
+    {
+      "name": "golden_oracle_multi_dim",
+      "ok": true,
+      "dimensions_present": [
+        "D1_op_isolated",
+        "D2_short_update",
+        "D3_physics_multi_regime",
+        "D4_cross_motion_ood",
+        "D5_export_and_sim2sim",
+        "D6_invariants_and_faults"
+      ],
+      "missing_dimensions": [],
+      "motions_count": 3,
+      "strict_multi_dim": true
+    },
+    {
+      "name": "parity_commands",
+      "ok": true,
+      "runs": [
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/replay_t1_golden_pack_npu.py --t1-urdf /root/qyro-t1-urdf --s08-report .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment",
+          "returncode": 0,
+          "ok": true,
+          "tail": "{\n  \"D1\": true,\n  \"D2\": true,\n  \"D3_D4\": true,\n  \"D5\": true,\n  \"D6_S08\": true,\n  \"overall_pass\": true\n}\n\n[W1227 09:46:10.690776860 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+        },
+        {
+          "command": "/workspace/q1/venv/bin/python benchmark/validate_t1_onnx_npu.py --output .qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu",
+          "returncode": 0,
+          "ok": true,
+          "tail": "   \"rmse\": 2.986763955869539e-08,\n            \"failed_elements\": 0,\n            \"pass\": true\n          }\n        }\n      },\n      \"status\": \"PASS\"\n    }\n  },\n  \"non_claims\": [\n    \"Static OM models are used per batch; this is not a single dynamic-batch OM.\",\n    \"CPU ONNX Runtime provider is not an NPU provider.\",\n    \"T1 obs_dim remains None in embodiments/t1.py; 58 is pack-inferred only.\"\n  ],\n  \"pass\": true\n}\n\n[W1227 09:47:13.911886140 NPUCachingAllocator.cpp:168] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/contract.yaml",
+      "ok": true,
+      "sha256": "2c366c28867354a6abc4868fb00115c4e1a23a0a2c2750b92277d7f7f299287c"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/state.json",
+      "ok": true,
+      "sha256": "a13347c1757ee9c0527641c868c698650f7e0fe3be8d66f473a8645031f0fced"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/stage_handoff_report.md",
+      "ok": true,
+      "sha256": "2d0c19e6d704b1a9a371d23d847223faa21e523b5c2ddde5604df1776bdef6ef"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/adversarial/redteam_verdict.json",
+      "ok": true,
+      "sha256": "8d0319c1441d55a32eac054ec6422b1068b5c9e0af905735740c6b3f518b4885"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g1.json",
+      "ok": true,
+      "sha256": "7a97bf01634ac54e9bf6c2057e0a85fdd48bdde656ced484cb24c986eee5ef1f"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g2.json",
+      "ok": true,
+      "sha256": "d4035b5812ef96161520a0cea6a953a5d7a88350b3ae67baeb464c94b5e6540f"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g3.json",
+      "ok": true,
+      "sha256": "9e96bce852eaf91df675ae14c79b64167e828205e6e6b11dccd01ad356cd1a4a"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g4.json",
+      "ok": true,
+      "sha256": "e079e42331afdf9f773ce7747efcabb9c3ff030ca574f7746db0eafd5e4eeef6"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g5.json",
+      "ok": true,
+      "sha256": "4513f68a0edf7fe6230845e7f4bfa96d06839b2e63a06d81eaa5429dae638e13"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/receipts/g6.json",
+      "ok": true,
+      "sha256": "c2f44ae29feb504a3b48665e5b6c365ea300f267beb3d3adc3fed2cb5b921d77"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/golden_alignment/summary.json",
+      "ok": true,
+      "sha256": "9366f19cc29f2001b1f21046ba5eec1d8bd31489bdd0bd7c2b280ddfa5dfdcbe"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/onnx_npu/summary.json",
+      "ok": true,
+      "sha256": "27a6a5bafc3f00ea993cb5acb20a24092d835f3694d8451b266a5920481b1214"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-055244-t1-rl_tracking-offline-n4/evidence/s08_npu/report.json",
+      "ok": true,
+      "sha256": "1c4d9fcc1bbf7ebe4548ca419384e6f3431839ed093b77ee005710e4eec777af"
+    }
+  ],
+  "timestamp_utc8": "2026-12-27T17:48:46+08:00",
+  "receipt_sha256": "0b7ac2e3770344c4f2d02cfa340a3e27052d669837966d809bb3e6def1cd1ea0"
+}

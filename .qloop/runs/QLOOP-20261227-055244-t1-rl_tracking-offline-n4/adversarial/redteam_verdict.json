@@ -1,0 +1,57 @@
+{
+  "schema": "qloop-redteam-verdict-v1",
+  "run_id": "QLOOP-20261227-055244-t1-rl_tracking-offline-n4",
+  "timestamp_utc": "2026-12-27T09:36:00Z",
+  "verdict": "PASS",
+  "scope": "T1 implementation and evidence integrity; final acceptance requires signed G1-G6 receipts.",
+  "attacks": [
+    {
+      "id": "A1",
+      "name": "T1 obs_dim lock bypass",
+      "result": "PASS",
+      "evidence": "embodiments/t1.py is unchanged; T1_SPEC.obs_dim is None and is_dimension_locked is False. The regression assertion is unconditional."
+    },
+    {
+      "id": "A2",
+      "name": "Substituted or unpinned T1 XML/model",
+      "result": "PASS",
+      "evidence": "AtomGit QyroTech/t1-urdf HEAD is fcf05c563dc6fad857f4c6f15acc1864de0214fc. T1-V2.xml SHA256 is 9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267; loader rejects missing files, hash mismatches and wrong nq/nv/nu/nbody/nsensor/sensordata. No Booster asset is used."
+    },
+    {
+      "id": "A3",
+      "name": "CPU fallback or fabricated NPU physics evidence",
+      "result": "PASS",
+      "evidence": "D1 reset and D3/D4 compare FP64 NPU FK/RNEA/CRBA against native MuJoCo at identical frozen states. T1 topology constants are FP64. Cross-backend trajectory divergence remains separate and non-gating."
+    },
+    {
+      "id": "A4",
+      "name": "ACL buffer, memcpy or multi-input binding defect",
+      "result": "PASS",
+      "evidence": "ACL binds aclDataBuffer objects, uses H2D=1 and D2H=2, releases all resources in finally, and supports repeated named inputs plus multi-output NPZ. Sixteen focused tests pass; all five T1 OM batches execute with returncode 0."
+    },
+    {
+      "id": "A5",
+      "name": "S08 overclaim or invalid measurement",
+      "result": "PASS",
+      "evidence": "Measured 2304-env T1 S08 uses NPU policy plus native MuJoCo mj_step per env with explicit host boundaries. Report records XML hash, dimensions, native and hybrid throughput, and the frozen RTX 5090 reference. No full NPU simulation is claimed."
+    },
+    {
+      "id": "A6",
+      "name": "Precision relaxation or protected upstream modification",
+      "result": "PASS",
+      "evidence": "OM uses ATC must_keep_origin_dtype and passes the original atol=1e-5/rtol=0.01 for batches 1/2/63/64/129. Protected upstream has zero diff; only AtomGit is used."
+    }
+  ],
+  "verification": {
+    "targeted_acl_tests": "16 passed",
+    "full_offline_suite": "117 passed, 3 skipped, 2 warnings",
+    "changed_file_ruff": "PASS",
+    "independent_t1_replay": "PASS",
+    "independent_t1_om_validation": "PASS",
+    "independent_t1_s08": "PASS"
+  },
+  "non_claims": [
+    "This verdict does not replace signed G1-G6 receipts.",
+    "No ONNX NPU provider, full NPU contact physics, or training speedup is claimed."
+  ]
+}

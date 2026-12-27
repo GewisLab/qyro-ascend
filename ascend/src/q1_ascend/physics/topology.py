@@ -47,6 +47,7 @@ class Q1Topology:
         cls,
         model: Any,
         body_ids: tuple[int, ...] | None = None,
+        dtype: type = np.float32,
     ) -> Q1Topology:
         import mujoco
 
@@ -63,17 +64,17 @@ class Q1Topology:
         joint_types: list[int] = []
         qpos_addresses: list[int] = []
         dof_addresses: list[int] = []
-        body_pos = np.zeros((len(body_ids), 3), dtype=np.float32)
-        body_quat = np.zeros((len(body_ids), 4), dtype=np.float32)
+        body_pos = np.zeros((len(body_ids), 3), dtype=dtype)
+        body_quat = np.zeros((len(body_ids), 4), dtype=dtype)
         body_quat[:, 0] = 1.0
-        joint_anchors = np.zeros((len(body_ids), 3), dtype=np.float32)
-        joint_axes = np.zeros((len(body_ids), 3), dtype=np.float32)
-        body_mass = np.zeros((len(body_ids),), dtype=np.float32)
-        body_inertia = np.zeros((len(body_ids), 3), dtype=np.float32)
-        body_ipos = np.zeros((len(body_ids), 3), dtype=np.float32)
-        body_iquat = np.zeros((len(body_ids), 4), dtype=np.float32)
+        joint_anchors = np.zeros((len(body_ids), 3), dtype=dtype)
+        joint_axes = np.zeros((len(body_ids), 3), dtype=dtype)
+        body_mass = np.zeros((len(body_ids),), dtype=dtype)
+        body_inertia = np.zeros((len(body_ids), 3), dtype=dtype)
+        body_ipos = np.zeros((len(body_ids), 3), dtype=dtype)
+        body_iquat = np.zeros((len(body_ids), 4), dtype=dtype)
         body_iquat[:, 0] = 1.0
-        dof_armature = np.asarray(model.dof_armature, dtype=np.float32).copy()
+        dof_armature = np.asarray(model.dof_armature, dtype=dtype).copy()
         type_map = {
             int(mujoco.mjtJoint.mjJNT_FREE): JOINT_FREE,
             int(mujoco.mjtJoint.mjJNT_HINGE): JOINT_HINGE,

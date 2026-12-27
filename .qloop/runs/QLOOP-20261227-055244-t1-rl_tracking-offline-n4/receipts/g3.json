@@ -1,0 +1,53 @@
+{
+  "gate_id": "g3",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "9ad230fb78167d8ba746cc55a80991100f796c2bd43925af85346a88616d9795",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "python_syntax",
+      "ok": true,
+      "checked": 13,
+      "errors": []
+    },
+    {
+      "name": "cpu_tests",
+      "ok": true,
+      "runs": [
+        {
+          "command": "env PYTHONPATH=/root/qyro-ascend/ascend/src /workspace/q1/venv/bin/python -m pytest benchmark/tests/test_t1_goldenpack_replay.py embodiments/tests/test_embodiments.py -q",
+          "returncode": 0,
+          "ok": true,
+          "tail": "......                                                                   [100%]\n6 passed in 8.76s"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T17:38:02+08:00",
+  "receipt_sha256": "b6a606be4c39da1f6373622425e93521c1895b53c347ce559d894fd2743b26f5"
+}

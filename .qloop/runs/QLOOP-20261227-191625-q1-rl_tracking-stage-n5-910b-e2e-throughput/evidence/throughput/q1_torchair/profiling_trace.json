@@ -1,0 +1,525 @@
+ {
+    "schemaVersion": 1,
+    "deviceProperties": [],
+    
+      "trace_id": "CC69A6175F664D37A0E179AB3BC11BD4",
+      "profile_memory": 1,
+      "record_shapes": 1,
+      "host_name": "cad337d4e586",
+    "displayTimeUnit": "ms",
+    "baseTimeNanoseconds": 1790857026000000000,
+    "traceEvents": [
+    
+  {
+    "ph": "M",
+    "name": "process_name",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 0,
+    "args": {
+      "name": "NPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_labels",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 0,
+    "args": {
+      "labels": "Ascend NPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 0,
+    "args": {
+      "sort_index": 16777216
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_name",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_labels",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 0,
+    "args": {
+      "labels": "CPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 0,
+    "args": {
+      "sort_index": 1927564
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 1927564,
+    "args": {
+      "name": "thread 1927564 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 1927564,
+    "args": {
+      "sort_index": 1927564
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 1927564,
+    "args": {
+      "name": "thread 1927564 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514663063877.250,
+    "pid": 1927564,
+    "tid": 1927564,
+    "args": {
+      "sort_index": 1927564
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 40,
+    "args": {
+      "name": "NPU stream 40"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 40,
+    "args": {
+      "sort_index": 40
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 37,
+    "args": {
+      "name": "NPU stream 37"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514663063877.250,
+    "pid": 0,
+    "tid": 37,
+    "args": {
+      "sort_index": 37
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "TorchDynamo Cache Lookup",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663140520.604,
+    "dur": 293.840
+    ,
+    "args": {
+      "External id": 1,"Record function id": 1, "Ev Idx": 0
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "Torch-Compiled Region: 0/0",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663140821.084,
+    "dur": 1182.980
+    ,
+    "args": {
+      "External id": 2,"Record function id": 2, "Ev Idx": 1
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "Pregraph bytecode",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141002.194,
+    "dur": 54.820
+    ,
+    "args": {
+      "External id": 3,"Record function id": 3, "Ev Idx": 2
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "AOTDispatcher Runtime Wrapper Prologue",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141141.224,
+    "dur": 37.790
+    ,
+    "args": {
+      "External id": 4,"Record function id": 4, "Ev Idx": 3
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "user_annotation",
+    "name": "npu_fx_compiler inference",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141276.514,
+    "dur": 707.380
+    ,
+    "args": {
+      "External id": 5,"Record function id": 5, "Ev Idx": 4
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "TorchNpuGraphBase::Run",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141455.274,
+    "dur": 353.710
+    ,
+    "args": {
+      "External id": 6,"Record function id": 6, "Ev Idx": 5
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "AssembleInputs",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141463.834,
+    "dur": 12.460
+    ,
+    "args": {
+      "External id": 7,"Record function id": 7, "Ev Idx": 6
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "AssembleOutputs",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141523.134,
+    "dur": 10.380
+    ,
+    "args": {
+      "External id": 8,"Record function id": 8, "Ev Idx": 7
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "ExecuteGraph",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141535.904,
+    "dur": 194.560
+    ,
+    "args": {
+      "External id": 9,"Record function id": 9, "Ev Idx": 8
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "RefreshAtTensorFromGeTensor",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141733.224,
+    "dur": 69.400
+    ,
+    "args": {
+      "External id": 10,"Record function id": 10, "Ev Idx": 9
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::empty",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141749.174,
+    "dur": 19.760
+    ,
+    "args": {
+      "External id": 11,"Record function id": 11, "Concrete Inputs": ["[0]", "6", "", "", "", ""], "Input type": ["ScalarList", "Scalar", "", "", "", ""], "Input Strides": [[], [], [], [], [], []], "Input Dims": [[], [], [], [], [], []], "Ev Idx": 10
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141755.984,
+    "dur": 12.420
+    ,
+    "args": {
+      "External id": 12,"Record function id": 12, "Ev Idx": 11
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::set_",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141794.024,
+    "dur": 7.610
+    ,
+    "args": {
+      "External id": 13,"Record function id": 13, "Concrete Inputs": ["", "", "0", "[2304, 22]", "[]"], "Input type": ["float", "", "Scalar", "ScalarList", "ScalarList"], "Input Strides": [[1], [], [], [], []], "Input Dims": [[0], [], [], [], []], "Ev Idx": 12
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "UpdateModelParam",
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141653.304,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 9,
+    "pid": 1927564,
+    "tid": 1927564,
+    "ts": 7514663141653.304,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "UpdateModelParam",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514663141653.304,
+    "dur": 2.680
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 9,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514663141653.304,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_fused_op_add_sqrt_sub_real_div_37c49e78650cb15a505010d1752f02ef4e274ab72d8f56b02046a8b7c5eafe9e__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141726.945,
+    "dur": 12.301
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_matmulv2_6dac3d992bdbe641261b879cab1405b409f599df2d51fe2fd1a64e501bf81dd8__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141739.266,
+    "dur": 19.240
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_fused_op_mul_add_elu_572ce95b9631d98c82748ca87e3f63a793dee7da401527262c211d151675f33f__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141758.526,
+    "dur": 14.620
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_matmulv2_aa53508e53105906e82ed229202452a77173401578f8d0c47b65c743b4685a3b__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141773.166,
+    "dur": 17.521
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_fused_op_mul_add_elu_b84dddae708f19910c080fc7fc3fbeb5efd0acf2cd6bdb1573823d548d7656b5__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141790.707,
+    "dur": 11.980
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_matmulv2_dad854ef87a6ee956e259b1e3b53341acccc8dc75f9dc03db20aface6cf6acae__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141802.727,
+    "dur": 7.480
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_fused_op_mul_add_elu_9005e06e9e5276fea5fece12835a9ec2b600ae54afd81d88d90fd77834b8a841__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141810.227,
+    "dur": 11.400
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_matmulv2_089a3f667dc747ae83e1da4082a2984af8ab7101a107f5a4c71559ec590b56fe__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141821.647,
+    "dur": 4.800
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "te_fused_op_mul_add_4b87d9f60acf2de6a7a1b7032ea8d82c50b60cdeaab6c58ddee2f42fa7e48a3b__kernel0",
+    "pid": 0,
+    "tid": 37,
+    "ts": 7514663141826.467,
+    "dur": 7.761
+    ,
+    "args": {
+      "streamId": 37, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "Trace",
+    "name": "PyTorch Profiler (0)",
+    "pid": "Spans",
+    "tid": "PyTorch Profiler",
+    "ts": 7514663063747.820,
+    "dur": 78468.310
+    ,
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 7514663063747.820,
+    "pid": "Spans",
+    "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Iteration Start: PyTorch Profiler",
+    "pid": "Traces",
+    "tid": "Trace PyTorch Profiler",
+    "ts": 7514663063747.820
+    
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Record Window End",
+    "pid": "",
+    "tid": "",
+    "ts": 7514663142419.520
+    
+  }
+  ],"traceName": "/tmp/n5_validation_final/q1_torchair/profiling_trace.json" }

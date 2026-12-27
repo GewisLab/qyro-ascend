@@ -1,0 +1,47 @@
+{
+  "gate_id": "g5",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "b7e218c7a4430d6cbdaa363bd70b60db4829fce42e919b866f20dddcf28120e4",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "hotpath_host_sync_scan",
+      "ok": true,
+      "hits": {}
+    },
+    {
+      "name": "perf_decomposition_schema",
+      "ok": true,
+      "note": "No perf_report.json submitted yet"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "perf_report.json not found; attribution check skipped until perf report is written"
+  ],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T17:48:50+08:00",
+  "receipt_sha256": "9a688aac571ea9545f1404610b51014b7cbb748a45ee7ef9c7c471e2f9726206"
+}

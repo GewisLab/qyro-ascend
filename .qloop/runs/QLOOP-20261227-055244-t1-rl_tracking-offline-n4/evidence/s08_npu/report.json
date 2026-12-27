@@ -1,0 +1,81 @@
+{
+  "schema": "t1-npu-s08-v1",
+  "generated_at_utc": "2026-12-27T09:33:01.391465+00:00",
+  "status": "PASS",
+  "pass": true,
+  "pack": "/root/qyro-ascend/golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+  "mc_repo": "/root/mc_framework_q1",
+  "t1_urdf": "/root/qyro-t1-urdf",
+  "xml": "/root/qyro-t1-urdf/xml/T1-V2.xml",
+  "xml_sha256": "9428d55a868705afea1d8638a9c310ea71d14d167caef5bf14bc0db577c89267",
+  "upstream_sha": "fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+  "device": "npu:0",
+  "policy_device": "npu:0",
+  "native_backend": "mujoco_mj_step_per_env",
+  "num_envs": 2304,
+  "warmup_steps": 3,
+  "measured_steps": 20,
+  "decimation": 10,
+  "model_dimensions": {
+    "actual": {
+      "nq": 21,
+      "nv": 20,
+      "nu": 14,
+      "nbody": 18,
+      "sensor_count": 47,
+      "sensordata": 58
+    },
+    "expected": {
+      "nq": 21,
+      "nv": 20,
+      "nu": 14,
+      "nbody": 18,
+      "sensor_count": 47,
+      "sensordata": 58
+    },
+    "pass": true,
+    "topology_bodies": 17
+  },
+  "native": {
+    "backend": "mujoco_mj_step_per_env",
+    "env_steps_per_sec": 2328.4303640520866,
+    "physics_steps_per_sec": 23284.303640520862,
+    "mean_ms_per_control_step": 989.5077969995327,
+    "control": "zero actions; no policy inference"
+  },
+  "hybrid": {
+    "env_steps_per_sec": 1644.126522185454,
+    "physics_steps_per_sec": 16441.26522185454,
+    "wall_s": 28.027040120214224,
+    "mean_ms_per_control_step": 1401.3520060107112,
+    "p99_ms_per_control_step": 2432.386528337374,
+    "max_ms_per_control_step": 2521.416849922389,
+    "timing_note": "Per-step wall times include native CPU physics and host scheduling; max/p99 expose transient outliers.",
+    "mean_h2d_observation_ms": 4.629112500697374,
+    "mean_d2h_action_ms": 0.2538679982535541,
+    "mean_policy_api_launch_ms": 0.6812640000134706,
+    "mean_policy_sync_ms": 0.08933248464018106,
+    "mean_native_mujoco_ms": 1395.7110439543612,
+    "host_boundaries_per_control_step": 4,
+    "host_boundary_counts_measured": {
+      "h2d_observation_transfers": 20,
+      "d2h_action_transfers": 20,
+      "npu_synchronizes": 40
+    },
+    "control_step_definition": "one 58-dim observation and 14-dim action per env; 10 native mj_step calls"
+  },
+  "rtx5090_reference": {
+    "env_steps_per_sec": 12877.883846504259,
+    "num_envs": 4096,
+    "source": "frozen T1 GoldenPack d6_invariants_and_s08_perf.json"
+  },
+  "comparison": {
+    "npu_policy_native_physics_vs_rtx5090_ratio": 0.1276705506729475,
+    "note": "Descriptive ratio only: NPU run uses 2304 envs; RTX5090 uses 4096 and GPU simulation. No speedup claim."
+  },
+  "non_claims": [
+    "No full NPU contact, constraint solve, or simulation step is claimed.",
+    "Native MuJoCo mj_step runs per environment on CPU inside the measured wall time.",
+    "The native zero-action baseline excludes policy inference and is not an equivalent GPU S08 implementation."
+  ]
+}

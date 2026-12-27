@@ -1,0 +1,72 @@
+{
+  "gate_id": "g2",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "6d5659df8d0139d37dcf0803b56eb05513af5676f10aa9e102755f4477fd301b",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "readonly_paths",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "name": "allowed_globs",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "name": "ast_vendor_firewall",
+      "ok": true,
+      "scanned": 7,
+      "hits": {}
+    },
+    {
+      "name": "git_lfs_enforcement",
+      "ok": true,
+      "lfs_tracked": [],
+      "violations": []
+    },
+    {
+      "name": "junk_files",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "name": "dependency_lock_guard",
+      "ok": true,
+      "findings": []
+    },
+    {
+      "name": "stale_primebottech_guard",
+      "ok": true,
+      "files": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T17:37:50+08:00",
+  "receipt_sha256": "b256b5f90fa2060b75cf9487a841ec3f6722689456b7f62c2fbf1279b3292dc4"
+}

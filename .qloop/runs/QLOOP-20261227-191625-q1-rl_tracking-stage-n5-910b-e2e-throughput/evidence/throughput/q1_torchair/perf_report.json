@@ -1,0 +1,146 @@
+{
+  "schema": "q1-l4-perf-v2",
+  "generated_at_utc": "2026-12-27T11:39:07.698324+00:00",
+  "device": "npu:0",
+  "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
+  "status": "PASS",
+  "soc": "910B",
+  "soc_detail": "Ascend910_9382",
+  "certification_status": "certified",
+  "num_envs": 2304,
+  "steps": 3,
+  "warmup_steps": 1,
+  "graph_mode": "torchair",
+  "native": {
+    "e2e_ms_per_control_step": 2251.279706678664,
+    "env_steps_per_sec": 1023.4179223332115,
+    "wall_s": 6.753839120035991,
+    "host_sync_count": 0,
+    "backend": "q1_ascend Q1TrackingEnv CPU sim/manager"
+  },
+  "hybrid": {
+    "mean_python_ms": 0.03090997536977132,
+    "mean_h2d_transfer_ms": 0.7592933252453804,
+    "mean_d2h_transfer_ms": 0.26923674158751965,
+    "mean_api_launch_ms": 1.696163322776556,
+    "mean_device_elapsed_ms": 1.5825733343760173,
+    "mean_sync_wait_ms": 0.0,
+    "mean_cpu_sim_ms": 24527.033490051206,
+    "mean_policy_sync_wall_ms": 0.32567667464415234,
+    "e2e_wall_s": 73.59041395015083,
+    "mean_e2e_ms_per_control_step": 24530.13798338361,
+    "p99_e2e_ms_per_control_step": 25862.89893151261,
+    "max_e2e_ms_per_control_step": 25892.996209906414,
+    "timing_note": "E2E is measured wall clock. Device elapsed is a subset of sync wait and is not added to the disjoint stage sum. Python is the residual and includes manager/scheduling overhead.",
+    "physics_device": "cpu",
+    "physics_backend": "official MjlabVecEnv CPU sim/manager",
+    "env_steps_per_sec": 93.92527679871588,
+    "physics_steps_per_sec": 939.2527679871589,
+    "host_boundary_counts_measured": {
+      "npu_synchronizes": 6,
+      "implicit_d2h_syncs": 3,
+      "h2d_observation_transfers": 3,
+      "d2h_action_transfers": 3
+    },
+    "host_boundary_counts_per_control_step": {
+      "npu_synchronizes": 2.0,
+      "implicit_d2h_syncs": 1.0,
+      "h2d_observation_transfers": 1.0,
+      "d2h_action_transfers": 1.0
+    },
+    "host_boundary_counts_total": {
+      "npu_synchronizes": 6,
+      "implicit_d2h_syncs": 3,
+      "h2d_observation_transfers": 3,
+      "d2h_action_transfers": 3
+    },
+    "boundary_metrics": {
+      "host_transfers": 0,
+      "host_bytes": 0,
+      "syncs": 0
+    },
+    "finite_action_check": true
+  },
+  "s08_reference": {
+    "gpu": "RTX 5090",
+    "num_envs": 4096,
+    "env_steps_per_sec": 91747.38035407194,
+    "physics_steps_per_sec": 917473.8035407194,
+    "source": "frozen_goldenpack"
+  },
+  "non_claims": [
+    "No official p99/p999/jitter SLA is defined; values are reported without inventing a threshold.",
+    "Q1 official MjlabVecEnv simulation and manager run on CPU; policy runs on NPU. This is not NPU physics.",
+    "The default 3-step measured loop is intentionally reduced at 2304 envs; warmup, reset and profiler time are excluded."
+  ],
+  "profiler": {
+    "trace": "/tmp/n5_validation_final/q1_torchair/profiling_trace.json",
+    "policy_calls": 1,
+    "pure_kernel_ms": 0.10978299999998126,
+    "host_boundary_counts": {
+      "npu_synchronizes": 3,
+      "implicit_d2h_syncs": 0,
+      "h2d_observation_transfers": 0,
+      "d2h_action_transfers": 0,
+      "policy_calls": 1
+    },
+    "note": "Standalone profiler scope; its launch + kernel time is not E2E and is excluded from measured sync/transfer totals."
+  },
+  "pure_kernel_ms": 0.10978299999998126,
+  "api_launch_ms": 1.696163322776556,
+  "transfer_ms": 1.0285300668329,
+  "e2e_metric": {
+    "mean_python_ms": 0.03090997536977132,
+    "mean_h2d_transfer_ms": 0.7592933252453804,
+    "mean_d2h_transfer_ms": 0.26923674158751965,
+    "mean_api_launch_ms": 1.696163322776556,
+    "mean_device_elapsed_ms": 1.5825733343760173,
+    "mean_sync_wait_ms": 0.0,
+    "mean_cpu_sim_ms": 24527.033490051206,
+    "mean_policy_sync_wall_ms": 0.32567667464415234,
+    "e2e_wall_s": 73.59041395015083,
+    "mean_e2e_ms_per_control_step": 24530.13798338361,
+    "p99_e2e_ms_per_control_step": 25862.89893151261,
+    "max_e2e_ms_per_control_step": 25892.996209906414,
+    "timing_note": "E2E is measured wall clock. Device elapsed is a subset of sync wait and is not added to the disjoint stage sum. Python is the residual and includes manager/scheduling overhead.",
+    "physics_device": "cpu",
+    "physics_backend": "official MjlabVecEnv CPU sim/manager",
+    "env_steps_per_sec": 93.92527679871588,
+    "physics_steps_per_sec": 939.2527679871589,
+    "host_boundary_counts_measured": {
+      "npu_synchronizes": 6,
+      "implicit_d2h_syncs": 3,
+      "h2d_observation_transfers": 3,
+      "d2h_action_transfers": 3
+    },
+    "host_boundary_counts_per_control_step": {
+      "npu_synchronizes": 2.0,
+      "implicit_d2h_syncs": 1.0,
+      "h2d_observation_transfers": 1.0,
+      "d2h_action_transfers": 1.0
+    },
+    "host_boundary_counts_total": {
+      "npu_synchronizes": 6,
+      "implicit_d2h_syncs": 3,
+      "h2d_observation_transfers": 3,
+      "d2h_action_transfers": 3
+    },
+    "boundary_metrics": {
+      "host_transfers": 0,
+      "host_bytes": 0,
+      "syncs": 0
+    },
+    "finite_action_check": true
+  },
+  "peak_memory_mb": 43.24755859375,
+  "host_sync_count": 6,
+  "measured_control_steps": 3,
+  "s08_comparison": {
+    "native_env_steps_per_sec": 1023.4179223332115,
+    "hybrid_env_steps_per_sec": 93.92527679871588,
+    "native_vs_rtx5090_ratio": 0.011154737262073664,
+    "hybrid_vs_rtx5090_ratio": 0.001023737968716262,
+    "note": "NPU measurements use 2304 envs and CPU simulation; RTX 5090 reference uses 4096 envs. Ratios are descriptive, not a speedup claim."
+  },
+  "pass": true
+}

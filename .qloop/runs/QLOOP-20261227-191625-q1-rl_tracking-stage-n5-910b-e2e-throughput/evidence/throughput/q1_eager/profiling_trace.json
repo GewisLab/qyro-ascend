@@ -1,0 +1,1285 @@
+ {
+    "schemaVersion": 1,
+    "deviceProperties": [],
+    
+      "trace_id": "E2B7C7D92D854E89B014F65F1EEE536F",
+      "profile_memory": 1,
+      "record_shapes": 1,
+      "host_name": "cad337d4e586",
+    "displayTimeUnit": "ms",
+    "baseTimeNanoseconds": 1790857026000000000,
+    "traceEvents": [
+    
+  {
+    "ph": "M",
+    "name": "process_name",
+    "ts": 7514499506205.190,
+    "pid": 0,
+    "tid": 0,
+    "args": {
+      "name": "NPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_labels",
+    "ts": 7514499506205.190,
+    "pid": 0,
+    "tid": 0,
+    "args": {
+      "labels": "Ascend NPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 7514499506205.190,
+    "pid": 0,
+    "tid": 0,
+    "args": {
+      "sort_index": 16777216
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_name",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_labels",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 0,
+    "args": {
+      "labels": "CPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 0,
+    "args": {
+      "sort_index": 1923381
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 1923381,
+    "args": {
+      "name": "thread 1923381 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 1923381,
+    "args": {
+      "sort_index": 1923381
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 1923381,
+    "args": {
+      "name": "thread 1923381 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514499506205.190,
+    "pid": 1923381,
+    "tid": 1923381,
+    "args": {
+      "sort_index": 1923381
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 7514499506205.190,
+    "pid": 0,
+    "tid": 40,
+    "args": {
+      "name": "NPU stream 40"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 7514499506205.190,
+    "pid": 0,
+    "tid": 40,
+    "args": {
+      "sort_index": 40
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::sub",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579563.986,
+    "dur": 68.820
+    ,
+    "args": {
+      "External id": 1,"Record function id": 1, "Concrete Inputs": ["", "", "1"], "Input type": ["float", "float", "Scalar"], "Input Strides": [[119, 1], [119, 1], []], "Input Dims": [[2304, 119], [1, 119], []], "Ev Idx": 0
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579580.996,
+    "dur": 20.060
+    ,
+    "args": {
+      "External id": 2,"Record function id": 2, "Ev Idx": 1
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnSub",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579621.106,
+    "dur": 8.650
+    ,
+    "args": {
+      "External id": 3,"Record function id": 3, "Ev Idx": 2
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::add",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579683.456,
+    "dur": 48.350
+    ,
+    "args": {
+      "External id": 4,"Record function id": 4, "Concrete Inputs": ["", "", "1"], "Input type": ["float", "double", "Scalar"], "Input Strides": [[119, 1], [], []], "Input Dims": [[1, 119], [], []], "Ev Idx": 3
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579691.366,
+    "dur": 5.030
+    ,
+    "args": {
+      "External id": 5,"Record function id": 5, "Ev Idx": 4
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::item",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579700.356,
+    "dur": 19.750
+    ,
+    "args": {
+      "External id": 6,"Record function id": 6, "Concrete Inputs": [""], "Input type": ["double"], "Input Strides": [[]], "Input Dims": [[]], "Ev Idx": 5
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::_local_scalar_dense",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579717.966,
+    "dur": 1.770
+    ,
+    "args": {
+      "External id": 7,"Record function id": 7, "Concrete Inputs": [""], "Input type": ["double"], "Input Strides": [[]], "Input Dims": [[]], "Ev Idx": 6
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnAdds",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579727.696,
+    "dur": 2.160
+    ,
+    "args": {
+      "External id": 8,"Record function id": 8, "Ev Idx": 7
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::sqrt",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579744.346,
+    "dur": 17.480
+    ,
+    "args": {
+      "External id": 9,"Record function id": 9, "Concrete Inputs": [""], "Input type": ["float"], "Input Strides": [[119, 1]], "Input Dims": [[1, 119]], "Ev Idx": 8
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579748.296,
+    "dur": 3.990
+    ,
+    "args": {
+      "External id": 10,"Record function id": 10, "Ev Idx": 9
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnSqrt",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579759.536,
+    "dur": 1.280
+    ,
+    "args": {
+      "External id": 11,"Record function id": 11, "Ev Idx": 10
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::div",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579771.186,
+    "dur": 22.400
+    ,
+    "args": {
+      "External id": 12,"Record function id": 12, "Concrete Inputs": ["", ""], "Input type": ["float", "float"], "Input Strides": [[119, 1], [119, 1]], "Input Dims": [[2304, 119], [1, 119]], "Ev Idx": 11
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579777.946,
+    "dur": 3.430
+    ,
+    "args": {
+      "External id": 13,"Record function id": 13, "Ev Idx": 12
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnDiv",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579790.646,
+    "dur": 1.410
+    ,
+    "args": {
+      "External id": 14,"Record function id": 14, "Ev Idx": 13
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579894.536,
+    "dur": 68.690
+    ,
+    "args": {
+      "External id": 15,"Record function id": 15, "Concrete Inputs": ["", "", ""], "Input type": ["float", "float", "float"], "Input Strides": [[119, 1], [119, 1], [1]], "Input Dims": [[2304, 119], [512, 119], [512]], "Ev Idx": 14
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579899.706,
+    "dur": 27.180
+    ,
+    "args": {
+      "External id": 16,"Record function id": 16, "Concrete Inputs": [""], "Input type": ["float"], "Input Strides": [[119, 1]], "Input Dims": [[512, 119]], "Ev Idx": 15
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579905.546,
+    "dur": 18.450
+    ,
+    "args": {
+      "External id": 17,"Record function id": 17, "Concrete Inputs": ["", "0", "1"], "Input type": ["float", "Scalar", "Scalar"], "Input Strides": [[119, 1], [], []], "Input Dims": [[512, 119], [], []], "Ev Idx": 16
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579917.996,
+    "dur": 5.280
+    ,
+    "args": {
+      "External id": 18,"Record function id": 18, "Concrete Inputs": ["", "[119, 512]", "[1, 119]", ""], "Input type": ["float", "ScalarList", "ScalarList", ""], "Input Strides": [[119, 1], [], [], []], "Input Dims": [[512, 119], [], [], []], "Ev Idx": 17
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579931.596,
+    "dur": 30.640
+    ,
+    "args": {
+      "External id": 19,"Record function id": 19, "Concrete Inputs": ["", "", "", "1", "1"], "Input type": ["float", "float", "float", "Scalar", "Scalar"], "Input Strides": [[1], [119, 1], [1, 119], [], []], "Input Dims": [[512], [2304, 119], [119, 512], [], []], "Ev Idx": 18
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579936.736,
+    "dur": 4.770
+    ,
+    "args": {
+      "External id": 20,"Record function id": 20, "Ev Idx": 19
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnAddmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579955.486,
+    "dur": 3.510
+    ,
+    "args": {
+      "External id": 21,"Record function id": 21, "Ev Idx": 20
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::elu",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580006.616,
+    "dur": 19.330
+    ,
+    "args": {
+      "External id": 22,"Record function id": 22, "Concrete Inputs": ["", "1.", "1", "1"], "Input type": ["float", "Scalar", "Scalar", "Scalar"], "Input Strides": [[512, 1], [], [], []], "Input Dims": [[2304, 512], [], [], []], "Ev Idx": 21
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580010.386,
+    "dur": 3.840
+    ,
+    "args": {
+      "External id": 23,"Record function id": 23, "Ev Idx": 22
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnElu",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580021.716,
+    "dur": 3.160
+    ,
+    "args": {
+      "External id": 24,"Record function id": 24, "Ev Idx": 23
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580047.006,
+    "dur": 25.360
+    ,
+    "args": {
+      "External id": 25,"Record function id": 25, "Concrete Inputs": ["", "", ""], "Input type": ["float", "float", "float"], "Input Strides": [[512, 1], [512, 1], [1]], "Input Dims": [[2304, 512], [256, 512], [256]], "Ev Idx": 24
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580048.246,
+    "dur": 7.500
+    ,
+    "args": {
+      "External id": 26,"Record function id": 26, "Concrete Inputs": [""], "Input type": ["float"], "Input Strides": [[512, 1]], "Input Dims": [[256, 512]], "Ev Idx": 25
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580049.356,
+    "dur": 5.110
+    ,
+    "args": {
+      "External id": 27,"Record function id": 27, "Concrete Inputs": ["", "0", "1"], "Input type": ["float", "Scalar", "Scalar"], "Input Strides": [[512, 1], [], []], "Input Dims": [[256, 512], [], []], "Ev Idx": 26
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580051.796,
+    "dur": 2.200
+    ,
+    "args": {
+      "External id": 28,"Record function id": 28, "Concrete Inputs": ["", "[512, 256]", "[1, 512]", ""], "Input type": ["float", "ScalarList", "ScalarList", ""], "Input Strides": [[512, 1], [], [], []], "Input Dims": [[256, 512], [], [], []], "Ev Idx": 27
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580056.986,
+    "dur": 14.830
+    ,
+    "args": {
+      "External id": 29,"Record function id": 29, "Concrete Inputs": ["", "", "", "1", "1"], "Input type": ["float", "float", "float", "Scalar", "Scalar"], "Input Strides": [[1], [512, 1], [1, 512], [], []], "Input Dims": [[256], [2304, 512], [512, 256], [], []], "Ev Idx": 28
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580059.346,
+    "dur": 3.460
+    ,
+    "args": {
+      "External id": 30,"Record function id": 30, "Ev Idx": 29
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnAddmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580068.186,
+    "dur": 2.730
+    ,
+    "args": {
+      "External id": 31,"Record function id": 31, "Ev Idx": 30
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::elu",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580088.676,
+    "dur": 12.460
+    ,
+    "args": {
+      "External id": 32,"Record function id": 32, "Concrete Inputs": ["", "1.", "1", "1"], "Input type": ["float", "Scalar", "Scalar", "Scalar"], "Input Strides": [[256, 1], [], [], []], "Input Dims": [[2304, 256], [], [], []], "Ev Idx": 31
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580089.826,
+    "dur": 3.180
+    ,
+    "args": {
+      "External id": 33,"Record function id": 33, "Ev Idx": 32
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnElu",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580097.306,
+    "dur": 2.880
+    ,
+    "args": {
+      "External id": 34,"Record function id": 34, "Ev Idx": 33
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580116.726,
+    "dur": 22.230
+    ,
+    "args": {
+      "External id": 35,"Record function id": 35, "Concrete Inputs": ["", "", ""], "Input type": ["float", "float", "float"], "Input Strides": [[256, 1], [256, 1], [1]], "Input Dims": [[2304, 256], [128, 256], [128]], "Ev Idx": 34
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580117.896,
+    "dur": 6.520
+    ,
+    "args": {
+      "External id": 36,"Record function id": 36, "Concrete Inputs": [""], "Input type": ["float"], "Input Strides": [[256, 1]], "Input Dims": [[128, 256]], "Ev Idx": 35
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580118.906,
+    "dur": 4.390
+    ,
+    "args": {
+      "External id": 37,"Record function id": 37, "Concrete Inputs": ["", "0", "1"], "Input type": ["float", "Scalar", "Scalar"], "Input Strides": [[256, 1], [], []], "Input Dims": [[128, 256], [], []], "Ev Idx": 36
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580121.016,
+    "dur": 1.930
+    ,
+    "args": {
+      "External id": 38,"Record function id": 38, "Concrete Inputs": ["", "[256, 128]", "[1, 256]", ""], "Input type": ["float", "ScalarList", "ScalarList", ""], "Input Strides": [[256, 1], [], [], []], "Input Dims": [[128, 256], [], [], []], "Ev Idx": 37
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580125.606,
+    "dur": 12.840
+    ,
+    "args": {
+      "External id": 39,"Record function id": 39, "Concrete Inputs": ["", "", "", "1", "1"], "Input type": ["float", "float", "float", "Scalar", "Scalar"], "Input Strides": [[1], [256, 1], [1, 256], [], []], "Input Dims": [[128], [2304, 256], [256, 128], [], []], "Ev Idx": 38
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580127.066,
+    "dur": 2.920
+    ,
+    "args": {
+      "External id": 40,"Record function id": 40, "Ev Idx": 39
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnAddmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580134.686,
+    "dur": 2.930
+    ,
+    "args": {
+      "External id": 41,"Record function id": 41, "Ev Idx": 40
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::elu",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580152.366,
+    "dur": 26.510
+    ,
+    "args": {
+      "External id": 42,"Record function id": 42, "Concrete Inputs": ["", "1.", "1", "1"], "Input type": ["float", "Scalar", "Scalar", "Scalar"], "Input Strides": [[128, 1], [], [], []], "Input Dims": [[2304, 128], [], [], []], "Ev Idx": 41
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580153.516,
+    "dur": 3.040
+    ,
+    "args": {
+      "External id": 43,"Record function id": 43, "Ev Idx": 42
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnElu",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580172.646,
+    "dur": 4.860
+    ,
+    "args": {
+      "External id": 44,"Record function id": 44, "Ev Idx": 43
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::linear",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580197.546,
+    "dur": 30.350
+    ,
+    "args": {
+      "External id": 45,"Record function id": 45, "Concrete Inputs": ["", "", ""], "Input type": ["float", "float", "float"], "Input Strides": [[128, 1], [128, 1], [1]], "Input Dims": [[2304, 128], [22, 128], [22]], "Ev Idx": 44
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::t",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580198.986,
+    "dur": 8.820
+    ,
+    "args": {
+      "External id": 46,"Record function id": 46, "Concrete Inputs": [""], "Input type": ["float"], "Input Strides": [[128, 1]], "Input Dims": [[22, 128]], "Ev Idx": 45
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::transpose",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580200.346,
+    "dur": 6.190
+    ,
+    "args": {
+      "External id": 47,"Record function id": 47, "Concrete Inputs": ["", "0", "1"], "Input type": ["float", "Scalar", "Scalar"], "Input Strides": [[128, 1], [], []], "Input Dims": [[22, 128], [], []], "Ev Idx": 46
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580203.516,
+    "dur": 2.500
+    ,
+    "args": {
+      "External id": 48,"Record function id": 48, "Concrete Inputs": ["", "[128, 22]", "[1, 128]", ""], "Input type": ["float", "ScalarList", "ScalarList", ""], "Input Strides": [[128, 1], [], [], []], "Input Dims": [[22, 128], [], [], []], "Ev Idx": 47
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::addmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580209.436,
+    "dur": 17.760
+    ,
+    "args": {
+      "External id": 49,"Record function id": 49, "Concrete Inputs": ["", "", "", "1", "1"], "Input type": ["float", "float", "float", "Scalar", "Scalar"], "Input Strides": [[1], [128, 1], [1, 128], [], []], "Input Dims": [[22], [2304, 128], [128, 22], [], []], "Ev Idx": 48
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580211.366,
+    "dur": 4.670
+    ,
+    "args": {
+      "External id": 50,"Record function id": 50, "Ev Idx": 49
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnAddmm",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580222.626,
+    "dur": 3.390
+    ,
+    "args": {
+      "External id": 51,"Record function id": 51, "Ev Idx": 50
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zeros",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580348.786,
+    "dur": 37.250
+    ,
+    "args": {
+      "External id": 52,"Record function id": 52, "Concrete Inputs": ["[2304]", "", "", "", "False"], "Input type": ["ScalarList", "", "", "", "Scalar"], "Input Strides": [[], [], [], [], []], "Input Dims": [[], [], [], [], []], "Ev Idx": 51
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "empty_tensor",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580355.526,
+    "dur": 5.110
+    ,
+    "args": {
+      "External id": 53,"Record function id": 53, "Ev Idx": 52
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580369.796,
+    "dur": 15.420
+    ,
+    "args": {
+      "External id": 54,"Record function id": 54, "Concrete Inputs": [""], "Input type": ["float"], "Input Strides": [[1]], "Input Dims": [[2304]], "Ev Idx": 53
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aclnnInplaceZero",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580380.386,
+    "dur": 3.700
+    ,
+    "args": {
+      "External id": 55,"Record function id": 55, "Ev Idx": 54
+    }
+  },
+  {
+    "ph": "i",
+    
+    "cat": "cpu_instant_event",
+    "s": "t",
+    "name": "[memory]",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579671.906
+    ,
+    "args": {
+      "Total Reserved": 0, "Total Allocated": 8, "Bytes": 8, "Device Id": -1, "Device Type": 0, "Addr": 2825887285760, "finished": false, "Ev Idx": 55
+    }
+  },
+  {
+    "ph": "i",
+    
+    "cat": "cpu_instant_event",
+    "s": "t",
+    "name": "[memory]",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579733.386
+    ,
+    "args": {
+      "Total Reserved": 0, "Total Allocated": 0, "Bytes": -8, "Device Id": -1, "Device Type": 0, "Addr": 2825887285760, "finished": false, "Ev Idx": 56
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "Sub_ee98c6628030785f610b924ab1557b31_high_performance_221000001",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579711.186,
+    "dur": 10.020
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "Add_ee98c6628030785f610b924ab1557b31_high_performance_223000000",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579903.369,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 15,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579903.369,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "Add_ee98c6628030785f610b924ab1557b31_high_performance_223000000",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579903.369,
+    "dur": 1.181
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 15,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579903.369,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "Sqrt_5c5e58e043224cccf51a06108010ae13_high_precision_210000000",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579926.830,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 18,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579926.830,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "Sqrt_5c5e58e043224cccf51a06108010ae13_high_precision_210000000",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579926.830,
+    "dur": 1.060
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 18,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579926.830,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "RealDiv_ee98c6628030785f610b924ab1557b31_high_precision_221000001",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579953.610,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 19,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499579953.610,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "RealDiv_ee98c6628030785f610b924ab1557b31_high_precision_221000001",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579953.610,
+    "dur": 8.981
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 19,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579953.610,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "MatMulV2_ND_ND_ND_FP32_FP32_FP32_false_true_all_65744",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499579985.891,
+    "dur": 18.541
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "Elu_5703d6e339578b11bc6d39a70205aa62_high_performance_210010000",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580046.492,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 25,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580046.492,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "Elu_5703d6e339578b11bc6d39a70205aa62_high_performance_210010000",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580046.492,
+    "dur": 6.920
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 25,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580046.492,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "MatMulV2_ND_ND_ND_FP32_FP32_FP32_false_true_all_66242",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580093.773,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 33,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580093.773,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "MatMulV2_ND_ND_ND_FP32_FP32_FP32_false_true_all_66242",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580093.773,
+    "dur": 14.741
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 33,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580093.773,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "Elu_5703d6e339578b11bc6d39a70205aa62_high_performance_210000000",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580121.954,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 35,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580121.954,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "Elu_5703d6e339578b11bc6d39a70205aa62_high_performance_210000000",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580121.954,
+    "dur": 5.260
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 35,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580121.954,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "privateuse1_runtime",
+    "name": "MatMulV2_ND_ND_ND_FP32_FP32_FP32_false_true_all_66197",
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580167.795,
+    "dur": 0.000
+    
+  },
+  {
+    "ph": "s",
+    "id": 43,
+    "pid": 1923381,
+    "tid": 1923381,
+    "ts": 7514499580167.795,
+    "cat": "ac2g",
+    "name": "ac2g"
+    
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "MatMulV2_ND_ND_ND_FP32_FP32_FP32_false_true_all_66197",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580167.795,
+    "dur": 6.780
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "f",
+    "id": 43,
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580167.795,
+    "cat": "ac2g",
+    "name": "ac2g"
+    , "bp": "e"
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "Elu_5703d6e339578b11bc6d39a70205aa62_high_performance_210000000",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580196.355,
+    "dur": 5.080
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "MatMulV2_ND_ND_ND_FP32_FP32_FP32_false_true_all_65685",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580248.516,
+    "dur": 5.221
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AICORE"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "kernel",
+    "name": "ZerosLike_5c5e58e043224cccf51a06108010ae13_high_performance_210000000",
+    "pid": 0,
+    "tid": 40,
+    "ts": 7514499580406.140,
+    "dur": 1.200
+    ,
+    "args": {
+      "streamId": 40, "type": "KERNEL_AIVEC"
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "Trace",
+    "name": "PyTorch Profiler (0)",
+    "pid": "Spans",
+    "tid": "PyTorch Profiler",
+    "ts": 7514499506089.660,
+    "dur": 74609.360
+    ,
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 7514499506089.660,
+    "pid": "Spans",
+    "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Iteration Start: PyTorch Profiler",
+    "pid": "Traces",
+    "tid": "Trace PyTorch Profiler",
+    "ts": 7514499506089.660
+    
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Record Window End",
+    "pid": "",
+    "tid": "",
+    "ts": 7514499581036.640
+    
+  }
+  ],"traceName": "/tmp/n5_validation_final/q1_eager/profiling_trace.json" }

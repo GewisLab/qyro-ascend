@@ -1,0 +1,6 @@
+backend,stage,ms
+native,e2e,2227.555293997284
+hybrid,transfer,2.0264737599063665
+hybrid,api_launch,1.1355329654179513
+hybrid,pure_kernel,0.11838299999998708
+hybrid,cpu_sim,24673.918017023243

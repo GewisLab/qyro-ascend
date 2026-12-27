@@ -1,0 +1,65 @@
+{
+  "gate_id": "g1",
+  "status": "PASS",
+  "trust_level": "local_self_reported",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "805cb2eaac6469a8d3cb0db1db601961f25c93177d07c20e5438991dde85ef1e",
+  "node_profile": {
+    "os_name": "Linux",
+    "arch": "aarch64",
+    "python_version": "3.12.15",
+    "cpu_count": 640,
+    "has_git": true,
+    "has_git_lfs": false,
+    "has_pytest": true,
+    "has_npu": true,
+    "npu_soc": "Ascend910",
+    "npu_family": "910B",
+    "npu_allowed": true,
+    "has_torch_npu": true,
+    "has_triton_ascend": true,
+    "has_gpu": false,
+    "gpu_name": null,
+    "has_cuda": false,
+    "has_autodl_mcp": false,
+    "has_mujoco": true,
+    "forge_role": "contributor_atomgit_only"
+  },
+  "checks": [
+    {
+      "name": "required_fields",
+      "ok": true,
+      "missing": []
+    },
+    {
+      "name": "invasiveness_tier_valid",
+      "ok": true,
+      "tier": 2
+    },
+    {
+      "name": "forbid_silent_fallback",
+      "ok": true
+    },
+    {
+      "name": "non_claims_present",
+      "ok": true,
+      "count": 5
+    },
+    {
+      "name": "scenario_traceability",
+      "ok": true,
+      "untraced": []
+    },
+    {
+      "name": "registry_match",
+      "ok": true,
+      "embodiment": "q1",
+      "workload": "rl_tracking"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": [],
+  "timestamp_utc8": "2026-12-27T17:37:06+08:00",
+  "receipt_sha256": "f3b0243179a7853265f165b0f6acefb513fae3cc816ca5bcd9682b9f1f7def91"
+}

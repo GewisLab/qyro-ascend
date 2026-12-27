@@ -1,0 +1,100 @@
+{
+  "schema": "qloop-artifact-manifest-v1",
+  "run_id": "QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3",
+  "generated_via": "offline_frozen_goldenpack_replay",
+  "dimensions": [
+    "D1_op_isolated",
+    "D2_short_update",
+    "D3_physics_multi_regime",
+    "D4_cross_motion_ood",
+    "D5_export_and_sim2sim",
+    "D6_invariants_and_faults"
+  ],
+  "motions": [
+    "q1_getUp",
+    "q1_lie",
+    "q1_getUp_adversarial_ood"
+  ],
+  "artifacts": [
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/contract.yaml",
+      "sha256": "882dc743c572c9f10f0460333b324d54f436d994f6b74da8e97edbd49e81d7c4"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/state.json",
+      "sha256": "bbf11f8cd45628fc39b50438f02507f031552503fbdb8e82a36f7c7f6536252b"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/stage_handoff_report.md",
+      "sha256": "63976dca75da4f0664f2315f0903a40d9085991304b8f995ce6c11edfbaed055"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/perf_report.json",
+      "sha256": "8e46c46cbe53dd61c2adaaaa1a84914bf6f6b282a34e7fd16fb7b8331886c107"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/adversarial/redteam_verdict.json",
+      "sha256": "0d1fe4208790f8255401f92c261738e6c6458559494c4ef686000765ba18fe5f"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/receipts/g1.json",
+      "sha256": "c5040762eb98059f98408f756f2214cd7f291a371bdc66f2c5ed253727aa06a7"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/receipts/g2.json",
+      "sha256": "ba75db916d81d48bf9af2cdf561f3647659431bcb046dbc6667adf85e80bbff2"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/receipts/g3.json",
+      "sha256": "b7549599097619c60ee03b3f708ff331e73d03c5d9a84a72755b7a5d83afa8bd"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/receipts/g4.json",
+      "sha256": "69059b0bb835908e3623ac711e9ea16737581b0f19092b6113811a03898b9871"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/receipts/g5.json",
+      "sha256": "4e25cef0b45c2935385b736353927c4d5bc119254914444404725655d74f99e3"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/receipts/g6.json",
+      "sha256": "0c8e87595d6d8fecca3094fb53c48fed5f3c08cd1f51d6ec532ea5090c21289e"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/golden_alignment/summary.json",
+      "sha256": "0be1e9d980dfa19490071168bb627ba795404c1b99aa4b8c83f1f6f0a3fb49df"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/onnx_npu/summary.json",
+      "sha256": "2a5bbb61a6f2f70336a2149fd2bc6cf55d00b70a0c099e1f545b964856706133"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4/perf_report.json",
+      "sha256": "76aad592ceb994ced4aa8789f421844cb842592bc58ad47dd4f847f5575004e3"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4/profiling.csv",
+      "sha256": "3e9742af8e9389e1ffbdd77257f5b7453da58c90bc0e1ecd5c3ab4e5ded88be6"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4/profiling_trace.json.gz",
+      "sha256": "17ea08e8d558e32f2b1439627cb935f265a46bb233d0b77bb248aabd530da311"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4/run.log",
+      "sha256": "cccbb8dbc97cb85ab04810eae41bd42639f4801d6d0a7f0eaa4420e936883fd8"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/perf_report.json",
+      "sha256": "e6000d9bf421b9e9e3994101a3adfa3f1df43e8e2a6062e5d4af9d7fe9eafffc"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/profiling.csv",
+      "sha256": "7fea2e56ff329a6db7c1511182d71012df75d636461c5b582e0a622f4c7ba235"
+    },
+    {
+      "path": ".qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/profiling_trace.json.gz",
+      "sha256": "c376928d374de8d5e8f9701f389653190002e320b8aee2021198fc2ce591856f"
+    }
+  ]
+}

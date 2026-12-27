@@ -1,0 +1,58 @@
+{
+  "schema": "qloop-redteam-verdict-v1",
+  "run_id": "QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3",
+  "timestamp_utc": "2026-12-27T09:36:00Z",
+  "verdict": "PASS",
+  "scope": "Expanded Q1 implementation and evidence integrity; final acceptance requires signed G1-G6 receipts.",
+  "attacks": [
+    {
+      "id": "A1",
+      "name": "Dual-init B01/D2 omission",
+      "result": "PASS",
+      "evidence": "D1/D2 cover trained and random-init weights, including trained_init three-step SGD/Adam and Welford. All frozen metrics pass."
+    },
+    {
+      "id": "A2",
+      "name": "D3/D4 backend conflation or missing policy_init",
+      "result": "PASS",
+      "evidence": "Operator and action metrics keep warp_cuda, warp_cpu and native_mujoco separate, include policy_init and script actions, and retain non-gating drift diagnostics."
+    },
+    {
+      "id": "A3",
+      "name": "Missing official ONNX or model substitution",
+      "result": "PASS",
+      "evidence": "AtomGit QyroTech/mc_framework_q1 HEAD is a8e914be2d743397e64476ade7eb4c044f569c93. Both previously missing ONNX SHA256 values match the frozen manifest; all four official models pass ORT and OM parity without substitution."
+    },
+    {
+      "id": "A4",
+      "name": "ACL false pass after SIGSEGV or incomplete multi-input binding",
+      "result": "PASS",
+      "evidence": "aclDataBuffer objects replace raw pointers, H2D=1/D2H=2, and finally releases datasets, buffers, memory, model, context, device and ACL. The obs+time_step model binds both inputs and all seven outputs. Sixteen focused tests and all 14 OM model/batch inferences pass."
+    },
+    {
+      "id": "A5",
+      "name": "G4 timeout or stale performance evidence",
+      "result": "PASS",
+      "evidence": "A fresh complete standalone L4 report is preserved with compressed profiler trace. G4 uses a fast policy-only recheck that validates the source report SHA256, pack, device, SoC and finite metrics instead of rerunning the slow CPU simulation."
+    },
+    {
+      "id": "A6",
+      "name": "Precision relaxation, protected upstream or remote violation",
+      "result": "PASS",
+      "evidence": "ATC uses must_keep_origin_dtype; all OM outputs pass original atol=1e-5/rtol=0.01. Protected upstream has zero diff, no GPU was requested, and fetch/push remotes are AtomGit-only."
+    }
+  ],
+  "verification": {
+    "targeted_acl_tests": "16 passed",
+    "full_offline_suite": "117 passed, 3 skipped, 2 warnings",
+    "changed_file_ruff": "PASS",
+    "independent_n3_replay": "PASS",
+    "independent_n3_om_validation": "PASS",
+    "independent_n3_l4": "PASS",
+    "known_unrelated_test_issue": "benchmark/tests/test_fp64_oracle_replay.py hard-codes missing /root/primebot_rl_mjlab and is excluded from the offline suite"
+  },
+  "non_claims": [
+    "This verdict does not replace signed G1-G6 receipts.",
+    "No full NPU contact physics, ONNX NPU provider, or training speedup is claimed."
+  ]
+}
