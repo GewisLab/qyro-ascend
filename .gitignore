@@ -26,3 +26,5 @@ reports/*.json
 # 临时
 *.tmp
 *.log
+
+.claude/settings.local.json
