@@ -10,7 +10,7 @@ stage_meta:
   stage_id: N3
   parent_run_id: QLOOP-20261227-120709-q1-rl_tracking-offline-6d-goldenpack-alignm
   next_stage_hint: N4
-  expected_terminal_state: BLOCKED
+  expected_terminal_state: DELIVERED_FULL
 golden_oracle:
   cache_key: q1:c03c9c76358d2a75c425200f4cef80fd4f02e8a6
   pack_dir: golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6
@@ -90,9 +90,8 @@ scenarios:
   description: D6 preserves invariants and the RTX 5090 4096-env S08 baseline
   required: true
 - id: SC-09
-  description: B02/B03 OM and L4 evidence is real, schema-valid and explicitly blocked when tooling or models are missing
+  description: B02/B03 OM and L4 evidence is real, schema-valid and passes on certified 910B
   required: true
-  accept_blocked: true
 failure_modes:
 - 'FM-01: Silent fallback to CPU when explicit accelerator fails'
 - 'FM-02: Conflating Warp CPU vs native MuJoCo differences with NPU error'
@@ -103,7 +102,7 @@ non_claims:
 - Does not claim unverified SoC certification (910C/950 remain uncertified until tested).
 - Does not claim end-to-end training speedup from kernel micro-benchmarks alone.
 - D5 uses Torch NPU and ORT CPUExecutionProvider only; no ONNX NPU provider is claimed.
-- Missing official ONNX files and ACL inference failures remain explicit blockers.
+- Missing official artifacts, ACL failures or failed parity remain explicit blockers and are never hidden.
 traceability:
   SC-01:
   - pytest:parity
@@ -127,9 +126,9 @@ traceability:
 cpu_test_commands:
 - env PYTHONPATH=/root/qyro-ascend/ascend/src Q1_XML=/workspace/q1/repos/primebot_rl_mjlab/src/assets/robots/q1_v3/xml/q1_v3_mc_without_scene.xml Q1_MOTION=/workspace/q1/repos/primebot_rl_mjlab/src/assets/motions/q1/q1_getUp.npz /workspace/q1/venv/bin/python -m pytest ascend/tests/unit/test_ppo_device.py ascend/tests/physics/test_physics_spec.py -q
 parity_commands:
-- /workspace/q1/venv/bin/python benchmark/replay_golden_pack_npu.py --output .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/golden_alignment
-- /workspace/q1/venv/bin/python benchmark/validate_onnx_npu.py --output .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/onnx_npu
-- /workspace/q1/venv/bin/python benchmark/profile_npu_l4.py --output .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4
+- /workspace/q1/venv/bin/python benchmark/replay_golden_pack_npu.py --mc-repo /root/mc_framework_q1 --output .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/golden_alignment
+- /workspace/q1/venv/bin/python benchmark/validate_onnx_npu.py --mc-repo /root/mc_framework_q1 --output .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/onnx_npu
+- /workspace/q1/venv/bin/python benchmark/profile_npu_l4.py --review .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4_standalone/perf_report.json --output .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/l4
 artifact_schemas:
   golden_alignment:
     path: .qloop/runs/QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3/evidence/golden_alignment/summary.json

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -62,8 +63,8 @@ def _ort_inputs(session: ort.InferenceSession, batch: int, seed: int) -> dict[st
     return feed
 
 
-def _official_candidates(official: Path) -> dict[str, Path]:
-    mc_repo = Path("/root/autodl-tmp/work/mc_framework_q1")
+def _official_candidates(official: Path, mc_repo: Path | None = None) -> dict[str, Path]:
+    mc_repo = mc_repo or Path(os.environ.get("Q1_MC_REPO", "/root/mc_framework_q1"))
     return {
         "q1_getUp_os": official / "logs/rsl_rl/q1_tracking/2026-10-10_17-46-17/q1_getUp_os.onnx",
         "q1_tracking_20261010": official / "logs/rsl_rl/q1_tracking/2026-10-10_17-46-17/2026-10-10_17-46-17.onnx",
@@ -77,6 +78,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pack", type=Path, default=REPO / "golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6")
     parser.add_argument("--official", type=Path, default=Path("/workspace/q1/repos/primebot_rl_mjlab"))
+    parser.add_argument("--mc-repo", type=Path, default=Path(os.environ.get("Q1_MC_REPO", "/root/mc_framework_q1")))
     parser.add_argument("--atol", type=float, default=1e-5)
     parser.add_argument("--rtol", type=float, default=1e-2)
     args = parser.parse_args()
@@ -130,7 +132,7 @@ def main() -> int:
             "npu_policy": npu_policies[variant],
             "expected_sha256": None,
         })
-    for name, path in _official_candidates(args.official.resolve()).items():
+    for name, path in _official_candidates(args.official.resolve(), args.mc_repo.resolve()).items():
         model_specs.append({
             "name": f"official/{name}",
             "path": path,
@@ -175,22 +177,31 @@ def main() -> int:
                     )
                 else:
                     feed = _ort_inputs(session, batch, 842)
-                cpu_action = session.run([session.get_outputs()[0].name], feed)[0]
+                cpu_outputs = session.run([item.name for item in session.get_outputs()], feed)
                 batch_row["ort_cpu_vs_golden"] = _metric(
-                    cpu_action, spec["expected"][str(batch)], args.atol, args.rtol
+                    cpu_outputs[0], spec["expected"][str(batch)], args.atol, args.rtol
                 )
                 if atc is None:
                     batch_row["conversion"] = {"status": "BLOCKED", "reason": "atc not found"}
                     overall = False
                     continue
+                input_shapes = []
+                for inp in session.get_inputs():
+                    dims = [
+                        batch if i == 0 and (isinstance(dim, str) or dim is None)
+                        else (int(dim) if isinstance(dim, int) and dim > 0 else 1)
+                        for i, dim in enumerate(inp.shape)
+                    ]
+                    input_shapes.append(f"--input_shape={inp.name}:{','.join(map(str, dims))}")
                 om_base = Path(tempfile.mkdtemp(prefix=f"q1_om_{name.replace('/', '_')}_b{batch}_")) / f"policy_b{batch}"
                 command = [
                     atc,
                     f"--model={spec['path']}",
                     "--framework=5",
-                    f"--input_shape={session.get_inputs()[0].name}:{batch},{session.get_inputs()[0].shape[1]}",
+                    *input_shapes,
                     f"--output={om_base}",
                     "--soc_version=Ascend910_9382",
+                    "--precision_mode=must_keep_origin_dtype",
                 ]
                 converted = subprocess.run(command, check=False, capture_output=True, text=True, timeout=300, cwd=om_base.parent)
                 (output / f"atc_{name.replace('/', '_')}_b{batch}.log").write_text(converted.stdout + converted.stderr)
@@ -202,32 +213,41 @@ def main() -> int:
                 if converted.returncode != 0:
                     overall = False
                     continue
-                input_path = output / f"input_{name.replace('/', '_')}_b{batch}.npy"
-                om_output_path = output / f"om_output_{name.replace('/', '_')}_b{batch}.npy"
-                np.save(input_path, feed[session.get_inputs()[0].name])
+                input_path = output / f"input_{name.replace('/', '_')}_b{batch}.npz"
+                om_output_path = output / f"om_output_{name.replace('/', '_')}_b{batch}.npz"
+                np.savez(input_path, **feed)
                 infer_command = [
                     sys.executable,
                     str(REPO / "benchmark/acl_om_infer.py"),
                     "--model",
                     str(om_base.with_suffix(".om")),
-                    "--input",
-                    str(input_path),
                     "--output",
                     str(om_output_path),
                     "--batch",
                     str(batch),
                 ]
+                for inp in session.get_inputs():
+                    infer_command.extend(["--input", str(input_path), "--input-name", inp.name])
                 inferred = subprocess.run(infer_command, check=False, capture_output=True, text=True, timeout=120)
                 (output / f"acl_{name.replace('/', '_')}_b{batch}.log").write_text(inferred.stdout + inferred.stderr)
                 batch_row["inference"] = {"command": infer_command, "returncode": inferred.returncode}
                 if inferred.returncode != 0:
                     overall = False
                     continue
-                om_action = np.load(om_output_path)
-                batch_row["om_vs_cpu"] = _metric(om_action, cpu_action, args.atol, args.rtol)
+                with np.load(om_output_path, allow_pickle=False) as archive:
+                    om_outputs = [archive[name] for name in archive.files]
+                if len(om_outputs) != len(session.get_outputs()):
+                    raise RuntimeError("OM output count does not match ONNX")
+                om_action = om_outputs[0]
+                batch_row["om_vs_cpu"] = _metric(om_action, cpu_outputs[0], args.atol, args.rtol)
+                batch_row["om_all_outputs_vs_cpu"] = all(
+                    _metric(actual, expected, args.atol, args.rtol)["pass"]
+                    for item, actual, expected in zip(session.get_outputs(), om_outputs, cpu_outputs, strict=True)
+                )
                 if spec["npu_policy"] is not None:
                     batch_row["om_vs_npu"] = _metric(om_action, npu_action, args.atol, args.rtol)
                 overall = overall and batch_row["ort_cpu_vs_golden"]["pass"] and batch_row["om_vs_cpu"]["pass"]
+                overall = overall and batch_row["om_all_outputs_vs_cpu"]
                 if spec["npu_policy"] is not None:
                     overall = overall and batch_row["cpu_vs_npu"]["pass"] and batch_row["om_vs_npu"]["pass"]
             if "status" not in row:

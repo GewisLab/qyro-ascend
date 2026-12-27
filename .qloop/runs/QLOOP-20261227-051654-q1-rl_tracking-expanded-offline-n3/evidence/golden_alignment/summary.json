@@ -1,6 +1,6 @@
 {
   "schema": "q1-goldenpack-npu-alignment-v2",
-  "generated_at_utc": "2026-12-27T05:35:26.912620+00:00",
+  "generated_at_utc": "2026-12-27T09:38:44.379369+00:00",
   "device": "npu:0",
   "pack": "/root/qyro-ascend/golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6",
   "D1": {
@@ -10605,7 +10605,7 @@
     ]
   },
   "D5": {
-    "pass": false,
+    "pass": true,
     "core_pass": true,
     "metrics": {
       "trained/b1_npu_vs_torch_cpu": {
@@ -11120,17 +11120,65 @@
         "rtol": 0.01,
         "pass": true
       },
-      "official/q1_getUp_v4_0": {
-        "pass": false,
-        "reason": "model_missing",
-        "expected_path": "/root/autodl-tmp/work/mc_framework_q1/examples/configs/assets/rl_models/q1_getUp_v4.0_20260708.onnx",
-        "expected_sha256": "06ae7337ed6a9bb0505ce7ca1114f0b13a04d98af2ba5aecd77555b992186518"
+      "official/q1_getUp_v4_0/ort_cpu_vs_golden_cpu": {
+        "name": "official/q1_getUp_v4_0/ort_cpu_vs_golden_cpu",
+        "shape": [
+          1,
+          22
+        ],
+        "finite": true,
+        "max_abs": 4.76837158203125e-07,
+        "rmse": 1.7355070155793413e-07,
+        "max_scaled_error": 0.0004757526720654965,
+        "failed_elements": 0,
+        "atol": 1e-05,
+        "rtol": 0.01,
+        "pass": true
       },
-      "official/q1_lie_v1_1": {
-        "pass": false,
-        "reason": "model_missing",
-        "expected_path": "/root/autodl-tmp/work/mc_framework_q1/examples/configs/assets/rl_models/q1_lie_v1.1_20260709.onnx",
-        "expected_sha256": "cdabe95892aff3feb014bea7f78b9084ce4deb034fae5be88239fa32e61e9259"
+      "official/q1_getUp_v4_0/ort_cpu_vs_golden_cuda": {
+        "name": "official/q1_getUp_v4_0/ort_cpu_vs_golden_cuda",
+        "shape": [
+          1,
+          22
+        ],
+        "finite": true,
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 7.692390306348434e-07,
+        "max_scaled_error": 0.0008594274791741199,
+        "failed_elements": 0,
+        "atol": 1e-05,
+        "rtol": 0.01,
+        "pass": true
+      },
+      "official/q1_lie_v1_1/ort_cpu_vs_golden_cpu": {
+        "name": "official/q1_lie_v1_1/ort_cpu_vs_golden_cpu",
+        "shape": [
+          1,
+          22
+        ],
+        "finite": true,
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 7.277893322329441e-07,
+        "max_scaled_error": 2.3360511957966367e-05,
+        "failed_elements": 0,
+        "atol": 1e-05,
+        "rtol": 0.01,
+        "pass": true
+      },
+      "official/q1_lie_v1_1/ort_cpu_vs_golden_cuda": {
+        "name": "official/q1_lie_v1_1/ort_cpu_vs_golden_cuda",
+        "shape": [
+          1,
+          22
+        ],
+        "finite": true,
+        "max_abs": 2.09808349609375e-05,
+        "rmse": 8.82675800756068e-06,
+        "max_scaled_error": 0.0006064974676743723,
+        "failed_elements": 0,
+        "atol": 1e-05,
+        "rtol": 0.01,
+        "pass": true
       }
     },
     "npu_provider_claimed": false
@@ -11184,5 +11232,5 @@
     "No ONNX NPU provider is claimed; D5 uses Torch NPU and ORT CPUExecutionProvider.",
     "Missing official ONNX files are explicit D5 blockers and are never replaced by other models."
   ],
-  "overall_pass": false
+  "overall_pass": true
 }

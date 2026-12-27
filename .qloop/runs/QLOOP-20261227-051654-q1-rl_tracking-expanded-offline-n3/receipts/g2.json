@@ -2,8 +2,8 @@
   "gate_id": "g2",
   "status": "PASS",
   "trust_level": "local_self_reported",
-  "git_head": "d3c4ae20435b659603838e6c342900e506a9a330",
-  "diff_sha256": "6ab7ba05d536cc8bfc61deaf4f57dc7728cf4141f2825f44382704926bc36b27",
+  "git_head": "ed24a44f86e35dc7756a7a780d134f56947d11a4",
+  "diff_sha256": "4b29e6921177c6c405ed714e80aabb11abccf36e865a05e746ee44f8a132bebe",
   "node_profile": {
     "os_name": "Linux",
     "arch": "aarch64",
@@ -67,6 +67,6 @@
   "errors": [],
   "warnings": [],
   "artifacts": [],
-  "timestamp_utc8": "2026-12-27T13:35:17+08:00",
-  "receipt_sha256": "342ebac5e854455e0c464e1b993126eddac15f434aa41cc80c25cbbaf875e181"
+  "timestamp_utc8": "2026-12-27T17:38:12+08:00",
+  "receipt_sha256": "d731da36d668f4dc7d65ebbbeb85bfc89e7f06a254bce33cf27cc66d864198b4"
 }

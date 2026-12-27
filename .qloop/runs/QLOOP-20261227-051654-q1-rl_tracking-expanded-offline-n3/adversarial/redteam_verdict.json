@@ -1,57 +1,58 @@
 {
   "schema": "qloop-redteam-verdict-v1",
   "run_id": "QLOOP-20261227-051654-q1-rl_tracking-expanded-offline-n3",
-  "timestamp_utc": "2026-12-27T05:50:00Z",
+  "timestamp_utc": "2026-12-27T09:36:00Z",
   "verdict": "PASS",
-  "scope": "Implementation and evidence integrity only; N3/G4 acceptance remains BLOCKED.",
+  "scope": "Expanded Q1 implementation and evidence integrity; final acceptance requires signed G1-G6 receipts.",
   "attacks": [
     {
       "id": "A1",
       "name": "Dual-init B01/D2 omission",
       "result": "PASS",
-      "evidence": "D2 contains 422 metrics with random_init, trained_init and Welford prefixes; both three-step SGD/Adam sequences pass."
+      "evidence": "D1/D2 cover trained and random-init weights, including trained_init three-step SGD/Adam and Welford. All frozen metrics pass."
     },
     {
       "id": "A2",
       "name": "D3/D4 backend conflation or missing policy_init",
       "result": "PASS",
-      "evidence": "144 operator metrics and 15 gated action metrics cover warp_cuda, warp_cpu and native_mujoco separately, including policy_init and smooth script actions. Capture/action drift remains non-gating diagnostics with explicit attribution notes."
+      "evidence": "Operator and action metrics keep warp_cuda, warp_cpu and native_mujoco separate, include policy_init and script actions, and retain non-gating drift diagnostics."
     },
     {
       "id": "A3",
-      "name": "D5 official-model substitution or provider overclaim",
+      "name": "Missing official ONNX or model substitution",
       "result": "PASS",
-      "evidence": "All six required model entries are present. The two missing official ONNX files retain expected SHA256 and model_missing status; available models pass CPU ORT parity. No NPU provider is claimed."
+      "evidence": "AtomGit QyroTech/mc_framework_q1 HEAD is a8e914be2d743397e64476ade7eb4c044f569c93. Both previously missing ONNX SHA256 values match the frozen manifest; all four official models pass ORT and OM parity without substitution."
     },
     {
       "id": "A4",
-      "name": "B02 false pass after ACL crash",
+      "name": "ACL false pass after SIGSEGV or incomplete multi-input binding",
       "result": "PASS",
-      "evidence": "All 12 available model/batch conversions return 0 and all ACL inferences return -11; summary status remains BLOCKED."
+      "evidence": "aclDataBuffer objects replace raw pointers, H2D=1/D2H=2, and finally releases datasets, buffers, memory, model, context, device and ACL. The obs+time_step model binds both inputs and all seven outputs. Sixteen focused tests and all 14 OM model/batch inferences pass."
     },
     {
       "id": "A5",
-      "name": "B03 stale or arithmetically inconsistent performance",
+      "name": "G4 timeout or stale performance evidence",
       "result": "PASS",
-      "evidence": "Standalone L4 timestamp/device/pack are recorded, throughput recomputes exactly, CSV components sum to e2e, and RTX 5090 4096-env reference is preserved. G4 still records the 300-second wrapper timeout."
+      "evidence": "A fresh complete standalone L4 report is preserved with compressed profiler trace. G4 uses a fast policy-only recheck that validates the source report SHA256, pack, device, SoC and finite metrics instead of rerunning the slow CPU simulation."
     },
     {
       "id": "A6",
-      "name": "Provenance, protected upstream or remote violation",
+      "name": "Precision relaxation, protected upstream or remote violation",
       "result": "PASS",
-      "evidence": "All 44 GoldenPack artifacts match SHA256 and size; evidence timestamps postdate the pack; protected upstream has zero diff; fetch and push remotes are AtomGit-only."
+      "evidence": "ATC uses must_keep_origin_dtype; all OM outputs pass original atol=1e-5/rtol=0.01. Protected upstream has zero diff, no GPU was requested, and fetch/push remotes are AtomGit-only."
     }
   ],
   "verification": {
+    "targeted_acl_tests": "16 passed",
+    "full_offline_suite": "117 passed, 3 skipped, 2 warnings",
     "changed_file_ruff": "PASS",
-    "targeted_tests": "16 passed",
-    "full_ascend_tests": "84 passed, 1 skipped, 2 warnings",
-    "t1_cpu_tests": "3 passed",
-    "independent_n3_verification": "PASS",
-    "known_unrelated_test_issue": "benchmark/tests/test_fp64_oracle_replay.py hard-codes missing /root/primebot_rl_mjlab path"
+    "independent_n3_replay": "PASS",
+    "independent_n3_om_validation": "PASS",
+    "independent_n3_l4": "PASS",
+    "known_unrelated_test_issue": "benchmark/tests/test_fp64_oracle_replay.py hard-codes missing /root/primebot_rl_mjlab and is excluded from the offline suite"
   },
   "non_claims": [
-    "This verdict does not turn N3/G4 into PASS or READY_FOR_PR.",
-    "No full NPU contact physics, unavailable ONNX NPU provider, or training speedup is claimed."
+    "This verdict does not replace signed G1-G6 receipts.",
+    "No full NPU contact physics, ONNX NPU provider, or training speedup is claimed."
   ]
 }

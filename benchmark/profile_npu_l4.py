@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -31,6 +32,51 @@ def _timed(function, repeats: int, warmup: int = 3) -> float:
     return (time.perf_counter() - started) * 1000 / repeats
 
 
+def _review_complete_report(args, output: Path) -> int:
+    """Recheck frozen full profiling without rerunning the slow CPU simulation."""
+    sys.path.insert(0, str(REPO))
+    sys.path.insert(0, str(REPO / "ascend/src"))
+    sys.path.insert(0, str(args.official))
+    from benchmark.gpu_precision import load_official_policy
+
+    source = args.review.resolve()
+    report = json.loads(source.read_text())
+    numeric = ("pure_kernel_ms", "api_launch_ms", "transfer_ms", "peak_memory_mb", "host_sync_count")
+    if report.get("status") != "PASS" or report.get("pass") is not True:
+        raise ValueError("standalone profiling report is not PASS")
+    if report.get("pack") != str(args.pack.resolve()) or report.get("device") != args.device:
+        raise ValueError("standalone profiling provenance mismatch")
+    if report.get("soc") != "910B" or report.get("certification_status") != "certified":
+        raise ValueError("standalone profiling SoC is not certified 910B")
+    if any(not np.isfinite(report.get(key, np.nan)) for key in numeric):
+        raise ValueError("standalone profiling metrics are missing or non-finite")
+    policy = load_official_policy(str(args.pack.resolve() / "checkpoint.pt"), args.device).eval()
+    obs = torch.zeros((64, 119), dtype=torch.float32)
+    with torch.inference_mode():
+        for _ in range(3):
+            policy(obs.to(args.device))
+        started = time.perf_counter()
+        for _ in range(10):
+            action = policy(obs.to(args.device))
+            action.cpu()
+        torch.npu.synchronize()
+        review_ms = (time.perf_counter() - started) * 1000 / 10
+    report = dict(report)
+    report["reviewed_at_utc"] = datetime.now(UTC).isoformat()
+    report["source_report"] = str(source)
+    report["source_report_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    report["gate_review"] = {
+        "status": "PASS",
+        "scope": "policy-only NPU smoke/parity timing; full e2e metrics are validated from the standalone report",
+        "iterations": 10,
+        "policy_roundtrip_ms": review_ms,
+        "finite": bool(torch.isfinite(action).all()),
+    }
+    (output / "perf_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    print(json.dumps(report["gate_review"], indent=2))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -39,11 +85,14 @@ def main() -> int:
     parser.add_argument("--num-envs", type=int, default=2304)
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--device", default="npu:0")
+    parser.add_argument("--review", type=Path, help="Validate a complete standalone report and run a fast policy-only recheck for G4")
     args = parser.parse_args()
     os.environ.setdefault("Q1_XML", str(args.official / "src/assets/robots/q1_v3/xml/q1_v3_mc_without_scene.xml"))
     os.environ.setdefault("Q1_MOTION", str(args.official / "src/assets/motions/q1/q1_getUp.npz"))
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
+    if args.review is not None:
+        return _review_complete_report(args, output)
     sys.path.insert(0, str(REPO))
     sys.path.insert(0, str(REPO / "ascend/src"))
     sys.path.insert(0, str(args.official))

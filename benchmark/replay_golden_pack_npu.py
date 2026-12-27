@@ -349,8 +349,8 @@ def run_d3_d4(
     }
 
 
-def _official_onnx_candidates(official: Path) -> dict[str, Path]:
-    mc_repo = Path("/root/autodl-tmp/work/mc_framework_q1")
+def _official_onnx_candidates(official: Path, mc_repo: Path | None = None) -> dict[str, Path]:
+    mc_repo = mc_repo or Path(os.environ.get("Q1_MC_REPO", "/root/mc_framework_q1"))
     return {
         "q1_getUp_os": official / "logs/rsl_rl/q1_tracking/2026-10-10_17-46-17/q1_getUp_os.onnx",
         "q1_tracking_20261010": official / "logs/rsl_rl/q1_tracking/2026-10-10_17-46-17/2026-10-10_17-46-17.onnx",
@@ -359,7 +359,7 @@ def _official_onnx_candidates(official: Path) -> dict[str, Path]:
     }
 
 
-def run_d5(pack: Path, policies: dict[str, torch.nn.Module], official: Path, device: str) -> dict:
+def run_d5(pack: Path, policies: dict[str, torch.nn.Module], official: Path, device: str, mc_repo: Path | None = None) -> dict:
     with np.load(pack / "d5_onnx_export.npz", allow_pickle=False) as archive:
         data = {name: archive[name] for name in archive.files}
     manifest = json.loads((pack / "manifest.json").read_text())
@@ -385,7 +385,7 @@ def run_d5(pack: Path, policies: dict[str, torch.nn.Module], official: Path, dev
                 )
 
     official_rows = {}
-    for name, path in _official_onnx_candidates(official).items():
+    for name, path in _official_onnx_candidates(official, mc_repo).items():
         key = f"official/{name}"
         meta = suite_meta[name]
         if not path.exists():
@@ -473,7 +473,7 @@ def run(args) -> dict:
         "D1": run_d1(pack, policies, args.device),
         "D2": run_d2(pack, args.device),
         "D3_D4": run_d3_d4(pack, policies, cpu_policies, args.device),
-        "D5": run_d5(pack, policies, args.official.resolve(), args.device),
+        "D5": run_d5(pack, policies, args.official.resolve(), args.device, args.mc_repo.resolve()),
         "D6_S08": run_d6(pack, policies, args.device),
         "non_claims": [
             "D3/D4 NPU checks are operator and policy-action parity on frozen backend states, not full NPU contact dynamics.",
@@ -492,6 +492,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pack", type=Path, default=repo / "golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6")
     parser.add_argument("--official", type=Path, default=Path("/workspace/q1/repos/primebot_rl_mjlab"))
+    parser.add_argument("--mc-repo", type=Path, default=Path(os.environ.get("Q1_MC_REPO", "/root/mc_framework_q1")))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="npu:0")
     args = parser.parse_args()
