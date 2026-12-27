@@ -1,8 +1,9 @@
-# Git LFS tracking for important binary artifacts in q1-task-bench.
-# New Q-Loop runs under .qloop/ and large model/video/archive formats go through LFS.
+# Git LFS tracking for important binary artifacts in qyro-ascend (formerly q1-task-bench).
+# New Q-Loop runs under .qloop/, frozen golden_packs/, and large model/video/archive formats go through LFS.
 # Existing pre-LFS historical *.npz blobs under reports/ and .npu-loop/ are intentionally
 # left as-is to avoid rewriting history.
 .qloop/**/*.npz filter=lfs diff=lfs merge=lfs -text
+golden_packs/**/*.npz filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
 *.pth filter=lfs diff=lfs merge=lfs -text
 *.onnx filter=lfs diff=lfs merge=lfs -text

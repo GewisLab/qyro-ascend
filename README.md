@@ -1,9 +1,10 @@
-# q1-task-bench
+# qyro-ascend（原 `q1-task-bench`）
 
-启元 Q1（探索版）专属任务定义、动作数据集与统一 benchmark。
+启元机器人（`QyroTech`）全栈（**Q1 / T1 / 未来新机型**）GPU→昇腾 NPU 适配中枢：通用底座、多本体插件（`embodiments/`）、多维度冻结黄金包（`golden_packs/`）、Triton 算子、物理仿真与统一 benchmark。
 
-**一切基于 Q1**：22 自由度（腿 6×2 + 臂 4×2 + 腰 2）、26 连杆、88cm/16kg，
-MJCF/URDF 资产来自启元官方仓库（仅引用不分发）。
+> **全家桶四仓**：[`qyro-ascend`](https://atomgit.com/GewisLab/qyro-ascend)（主代码/证据） · [`qyro-env`](https://atomgit.com/GewisLab/qyro-env)（无 Docker 一键装机） · [`qyro-ascend-loop`](https://atomgit.com/GewisLab/qyro-ascend-loop)（Q-Loop 状态机/门禁/Skill） · [`qyro-collaboration`](https://atomgit.com/GewisLab/qyro-collaboration)（路线图与协作）
+
+**当前首个锁定本体 Q1（探索版）**：22 自由度（腿 6×2 + 臂 4×2 + 腰 2）、26 连杆、88cm/16kg，MJCF/URDF 资产来自启元官方仓库（仅引用不分发）。T1 插件已在 `embodiments/t1.py` 预留（显式禁用误用 Q1 维度）。
 
 ## 定位
 
@@ -13,7 +14,7 @@ MJCF/URDF 资产来自启元官方仓库（仅引用不分发）。
 QyroTech/primebot_rl_mjlab  ← 官方 Q1 任务、资产与精度参考
             │
             ▼
-GewisLab/q1-task-bench          ← 任务/数据/benchmark + Ascend 训练、推理、物理算子
+GewisLab/qyro-ascend             ← 多本体任务/数据/benchmark + 黄金包 + Ascend 训练/推理/物理算子
             │
             ▼
 GewisLab/qyro-env                ← 无 Docker 一键环境配置与自检（原 q1-docker）

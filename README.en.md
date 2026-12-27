@@ -1,10 +1,12 @@
-# q1-task-bench
+# qyro-ascend (formerly `q1-task-bench`)
 
-Task definitions, motion datasets and a unified benchmark for the **Q1 (QYRO Q1) humanoid**.
+Multi-embodiment (**Q1 / T1 / future QyroTech robots**) GPU-to-Ascend NPU adaptation hub: shared Ascend runtime, embodiment plugins (`embodiments/`), minimal-GPU 6D frozen golden packs (`golden_packs/`), Triton kernels, physics operators, and vendor-neutral upstream bundles.
+
+> **Unified `qyro-*` 4-repo family**: [`qyro-ascend`](https://github.com/GewisLab/qyro-ascend) · [`qyro-env`](https://github.com/GewisLab/qyro-env) · [`qyro-ascend-loop`](https://github.com/GewisLab/qyro-ascend-loop) · [`qyro-collaboration`](https://github.com/GewisLab/qyro-collaboration)
 
 > 中文文档见 [README.md](README.md)（AtomGit 主仓库默认中文）。
 
-**Everything is Q1**: 22 DOF (legs 6×2 + arms 4×2 + waist 2), 26 links, 88 cm / 16 kg. MJCF/URDF assets come from the official QYRO repositories (referenced, not redistributed).
+**First locked embodiment — Q1**: 22 DOF (legs 6×2 + arms 4×2 + waist 2), 26 links, 88 cm / 16 kg. MJCF/URDF assets come from the official QyroTech repositories (referenced, not redistributed). T1 plugin stub lives in `embodiments/t1.py` with explicit `None` dimensions so Q1's 22-DoF contract is never silently reused.
 
 ## Role
 
@@ -14,7 +16,7 @@ This repository is the **tasks, data and heterogeneous-execution hub** of the Ge
 QyroTech/primebot_rl_mjlab  ← official Q1 tasks, assets and precision reference
             │
             ▼
-GewisLab/q1-task-bench          ← tasks / data / benchmark + Ascend training, inference, physics ops
+GewisLab/qyro-ascend             ← multi-embodiment tasks / data / benchmark + GoldenPacks + Ascend runtime
             │
             ▼
 GewisLab/qyro-env                ← No-Docker one-command env bootstrap & doctor (renamed from q1-docker)

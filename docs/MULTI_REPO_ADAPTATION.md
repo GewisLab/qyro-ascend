@@ -9,8 +9,8 @@
 ```text
 官方 mjlab / primebot_rl_mjlab / rsl_rl
         ↑ 适配器，不改官方源码
-q1-task-bench/ascend
-  - contracts / runtime / envs / kernels / benchmark
+qyro-ascend (原 q1-task-bench)
+  - embodiments/{base,q1,t1} / ascend / kernels / golden_packs / benchmark
         ↑ 安装与运行
 qyro-env
   - 无 Docker 一键环境 / 隔离 venv / doctor 自检
