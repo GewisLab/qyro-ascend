@@ -82,3 +82,23 @@ PY
 ```
 
 随后按 `~/qyro-ascend` 的 Q-Loop 合同推进 **B01（PPO 连续 3 步 + Welford）→ D1/D3/D4/D5/D6 全维度 910B 精度对齐 → B02/B03 OM/Triton-Ascend 性能对齐与 S08 对比**，仅推送 AtomGit（`origin`）并发出本轮 `qloop stage-report`。
+
+---
+
+## 5. 【2026-12-27 12:15 升级】RTX 5090 全量 Q1（含 `model_30000.pt` + 4 份官方 ONNX）与 T1 14-DoF 双黄金包已封存（零回退）
+
+在 RTX 5090（`CUDA 12.8` / `torch 2.8.0+cu128` / `onnxruntime-gpu 1.22.0` 实卡 `CUDAExecutionProvider` 零回退）已完成 **Q1 与 T1 全部 GPU 基线采集**，两份黄金包均已通过 `G2`/`G3`/`G4 (strict_multi_dim=True)` 并通过 Git LFS 推送 AtomGit：
+
+1. **Q1 升级版全量黄金包**：`golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6/`（`44` 个清单元件，`89.8 MB`）
+   - **同时覆盖**：官方正式训练权重 `model_30000.pt`（`6,290,695` B -> `checkpoint.pt`）、确定性随机初始化权重（`init_checkpoint.pt`），以及官方发布的 **全部 4 份 ONNX 模型**（`q1_getUp_os.onnx`、`2026-10-10_17-46-17.onnx`、`q1_getUp_v4.0_20260708.onnx`、`q1_lie_v1.1_20260709.onnx`）在实卡 `CUDAExecutionProvider` 下的推理真值（`d5_official_onnx_suite.npz`）。
+   - **D2 (B01)**：`d2_ppo_short_update.npz` 同时包含 `random_init`（`init_parameter_*`）与 `trained_init`（`trained_init_parameter_*`）两组连续 3 步 `SGD`/`Adam` 真值及 `Welford 13+19=32`。
+   - **S08 RTX 5090 基线（`model_30000.pt`）**：`4096 envs` 实测 `91,747.38 env_steps/s`（`917,473.80 phys_steps/s`）。
+2. **T1 首版 14-DoF 全量黄金包**：`golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/`（`25` 个清单元件，`24.4 MB`，基于官方 `QyroTech/qyro-t1-urdf` @ `fcf05c56` `xml/T1-V2.xml`）
+   - **硬件维度**：`dof=14, num_links=17, action_dim=14`（12 腿关节 `+-32 Nm` + 2 后轮 `+-16 Nm`），`sensordata=58`；`obs_dim` 在 `embodiments/t1.py` 暂保持 `None` 直至官方 T1 RL 仓库发布。
+   - **覆盖范围**：`ActorCritic(58, 14)` `D1`、`D2`（PPO 3 步 + Welford）、`D3/D4` 3 个工况（`t1_quadruped_stand` / `t1_wheel_drive` / `t1_mode_transition_adversarial` × 3 后端 500 步）、`D5`（`policy.onnx` 实卡 CUDA EP）、`D6 + S08`（RTX 5090 `4096 envs = 12,877.88 env_steps/s`）。
+3. **请 910B 立即执行更新并推进 Stage N3 → N4（无需再等待任何 GPU 任务）**：
+
+```bash
+git -C ~/qyro-ascend pull --ff-only origin main
+git -C ~/qyro-ascend lfs pull
+```

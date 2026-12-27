@@ -1,0 +1,919 @@
+{
+  "schema_version": "qloop-golden-pack-v1",
+  "embodiment": "t1",
+  "target_repo": "qyro-t1-urdf",
+  "upstream_sha": "fcf05c563dc6fad857f4c6f15acc1864de0214fc",
+  "gpu_model": "NVIDIA GeForce RTX 5090",
+  "gpu_info_raw": "NVIDIA GeForce RTX 5090, 580.105.08, 32607 MiB",
+  "cuda_toolkit": "12.8",
+  "torch_version": "2.8.0+cu128",
+  "python": "3.12.3",
+  "generated_at_utc": "2026-12-27T04:13:39.490588+00:00",
+  "generated_via": "deterministic_golden_capture",
+  "dimensions": [
+    "D1_op_isolated",
+    "D2_short_update",
+    "D3_physics_multi_regime",
+    "D4_cross_motion_ood",
+    "D5_export_and_sim2sim",
+    "D6_invariants_and_faults"
+  ],
+  "motions": [
+    "t1_quadruped_stand",
+    "t1_wheel_drive",
+    "t1_mode_transition_adversarial"
+  ],
+  "summaries": {
+    "d1": {
+      "batches": {
+        "1": {
+          "max_abs": 3.725290298461914e-08,
+          "rmse": 2.122575012750125e-08,
+          "mean_abs": 1.7828174999782017e-08
+        },
+        "2": {
+          "max_abs": 5.21540641784668e-08,
+          "rmse": 2.822208165803472e-08,
+          "mean_abs": 2.514570951461792e-08
+        },
+        "63": {
+          "max_abs": 1.7881393432617188e-07,
+          "rmse": 5.02394785217475e-08,
+          "mean_abs": 3.914564189051284e-08
+        },
+        "64": {
+          "max_abs": 1.7881393432617188e-07,
+          "rmse": 5.0331240575148996e-08,
+          "mean_abs": 3.974076077741172e-08
+        },
+        "129": {
+          "max_abs": 1.9371509552001953e-07,
+          "rmse": 4.6675944039729865e-08,
+          "mean_abs": 3.6762231096608825e-08
+        }
+      },
+      "edge_zero": {
+        "max_abs": 1.4901161193847656e-08,
+        "rmse": 6.125134065358445e-09,
+        "mean_abs": 4.440412989684514e-09
+      },
+      "edge_extreme": {
+        "max_abs": 1.7881393432617188e-07,
+        "rmse": 9.339797057628761e-08,
+        "mean_abs": 7.66345432826451e-08
+      },
+      "edge_noncontig": {
+        "max_abs": 1.043081283569336e-07,
+        "rmse": 3.442970666424264e-08,
+        "mean_abs": 2.73243391088077e-08
+      },
+      "gae_adv": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0
+      },
+      "gae_ret": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0
+      },
+      "reset": {
+        "model_dims": {
+          "nq": 21,
+          "nv": 20,
+          "nu": 14,
+          "nsensor": 47,
+          "nbody": 18
+        },
+        "warp_cuda_vs_warp_cpu": {
+          "qpos": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "mean_abs": 0.0
+          },
+          "qvel": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "mean_abs": 0.0
+          },
+          "xpos": {
+            "max_abs": 2.9802322387695312e-08,
+            "rmse": 1.7086472313064912e-08,
+            "mean_abs": 1.0210054892080802e-08
+          },
+          "xquat": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 3.7170026568312855e-08,
+            "mean_abs": 1.655684577094184e-08
+          },
+          "sensordata": {
+            "max_abs": 9.349819762860534e-08,
+            "rmse": 1.3146561775301991e-08,
+            "mean_abs": 2.3838715522656614e-09
+          }
+        },
+        "warp_cpu_vs_native_mujoco": {
+          "qpos": {
+            "max_abs": 4.768371586472142e-08,
+            "rmse": 2.1608518785819693e-08,
+            "mean_abs": 1.1920928955606803e-08
+          },
+          "qvel": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "mean_abs": 0.0
+          },
+          "xpos": {
+            "max_abs": 2.0100396014299804e-08,
+            "rmse": 8.197622903233028e-09,
+            "mean_abs": 5.996595403362298e-09
+          },
+          "xquat": {
+            "max_abs": 3.799979508833928e-08,
+            "rmse": 1.4858904065404668e-08,
+            "mean_abs": 7.730664876766843e-09
+          },
+          "sensordata": {
+            "max_abs": 2.8061933220449535e-07,
+            "rmse": 4.674035464617366e-08,
+            "mean_abs": 1.0052065223600289e-08
+          }
+        }
+      }
+    },
+    "d2": {
+      "sgd": {
+        "step_0": {
+          "loss": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 1.1920928955078125e-07,
+            "mean_abs": 1.1920928955078125e-07
+          },
+          "max_grad_diff": 1.1175870895385742e-08,
+          "max_param_diff": 3.725290298461914e-09
+        },
+        "step_1": {
+          "loss": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 1.1920928955078125e-07,
+            "mean_abs": 1.1920928955078125e-07
+          },
+          "max_grad_diff": 9.313225746154785e-09,
+          "max_param_diff": 3.725290298461914e-09
+        },
+        "step_2": {
+          "loss": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "mean_abs": 0.0
+          },
+          "max_grad_diff": 1.1641532182693481e-08,
+          "max_param_diff": 3.725290298461914e-09
+        }
+      },
+      "adam": {
+        "step_0": {
+          "loss": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 1.1920928955078125e-07,
+            "mean_abs": 1.1920928955078125e-07
+          },
+          "max_grad_diff": 1.1175870895385742e-08,
+          "max_param_diff": 2.171844244003296e-05
+        },
+        "step_1": {
+          "loss": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "mean_abs": 0.0
+          },
+          "max_grad_diff": 4.877801984548569e-08,
+          "max_param_diff": 2.171844244003296e-05
+        },
+        "step_2": {
+          "loss": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "mean_abs": 0.0
+          },
+          "max_grad_diff": 5.1149982027709484e-08,
+          "max_param_diff": 2.171844244003296e-05
+        }
+      }
+    },
+    "d34": {
+      "t1_quadruped_stand": {
+        "warp_cuda_vs_warp_cpu/zero/20": {
+          "qpos": {
+            "max_abs": 0.0090101957321167,
+            "rmse": 0.0010026756920378016,
+            "mean_abs": 0.0002931142836263964
+          },
+          "qvel": {
+            "max_abs": 0.48943495750427246,
+            "rmse": 0.03086340630275325,
+            "mean_abs": 0.007166239070934348
+          },
+          "sensordata": {
+            "max_abs": 0.7828445434570312,
+            "rmse": 0.03475182704382798,
+            "mean_abs": 0.004399480313271344
+          }
+        },
+        "warp_cpu_vs_native_mujoco/zero/20": {
+          "qpos": {
+            "max_abs": 0.0035160186149756356,
+            "rmse": 0.0005719725627738306,
+            "mean_abs": 0.0001927877123853053
+          },
+          "qvel": {
+            "max_abs": 0.1084303558514681,
+            "rmse": 0.016080556363356237,
+            "mean_abs": 0.00587000107375575
+          },
+          "sensordata": {
+            "max_abs": 0.29322052001953125,
+            "rmse": 0.01626238212566866,
+            "mean_abs": 0.003053011838654912
+          }
+        },
+        "warp_cuda_vs_warp_cpu/zero/100": {
+          "qpos": {
+            "max_abs": 0.025151729583740234,
+            "rmse": 0.0025304094296276823,
+            "mean_abs": 0.000698548862234224
+          },
+          "qvel": {
+            "max_abs": 0.8465249538421631,
+            "rmse": 0.041646756110923534,
+            "mean_abs": 0.009482061321468336
+          },
+          "sensordata": {
+            "max_abs": 7.271623939275742,
+            "rmse": 0.1535381794358423,
+            "mean_abs": 0.010166238976493708
+          }
+        },
+        "warp_cpu_vs_native_mujoco/zero/100": {
+          "qpos": {
+            "max_abs": 0.005813177158134786,
+            "rmse": 0.0008670509463514931,
+            "mean_abs": 0.000374656985513721
+          },
+          "qvel": {
+            "max_abs": 0.4782812085245567,
+            "rmse": 0.021129096349444675,
+            "mean_abs": 0.00481327009148914
+          },
+          "sensordata": {
+            "max_abs": 7.265902280807495,
+            "rmse": 0.14117907892893644,
+            "mean_abs": 0.00624183587729516
+          }
+        },
+        "warp_cuda_vs_warp_cpu/zero/500": {
+          "qpos": {
+            "max_abs": 0.025151729583740234,
+            "rmse": 0.0012100453917731865,
+            "mean_abs": 0.0002669946791294475
+          },
+          "qvel": {
+            "max_abs": 0.8465249538421631,
+            "rmse": 0.018625487543103062,
+            "mean_abs": 0.0019198434324033528
+          },
+          "sensordata": {
+            "max_abs": 7.271623939275742,
+            "rmse": 0.06866579666608587,
+            "mean_abs": 0.0021023468634481456
+          }
+        },
+        "warp_cpu_vs_native_mujoco/zero/500": {
+          "qpos": {
+            "max_abs": 0.005813177158134786,
+            "rmse": 0.0010604708016545407,
+            "mean_abs": 0.0003756356483056511
+          },
+          "qvel": {
+            "max_abs": 0.4782812085245567,
+            "rmse": 0.00945063369000081,
+            "mean_abs": 0.0010080403734619673
+          },
+          "sensordata": {
+            "max_abs": 7.265902280807495,
+            "rmse": 0.06314164179508559,
+            "mean_abs": 0.001393303167336282
+          }
+        },
+        "warp_cuda_vs_warp_cpu/pd_hold/20": {
+          "qpos": {
+            "max_abs": 0.00022149085998535156,
+            "rmse": 1.828463516624977e-05,
+            "mean_abs": 4.241594814673243e-06
+          },
+          "qvel": {
+            "max_abs": 0.0023040771484375,
+            "rmse": 0.0002928871934276124,
+            "mean_abs": 8.617323968792335e-05
+          },
+          "sensordata": {
+            "max_abs": 0.002300262451171875,
+            "rmse": 0.0001787848221638458,
+            "mean_abs": 3.663611368492952e-05
+          }
+        },
+        "warp_cpu_vs_native_mujoco/pd_hold/20": {
+          "qpos": {
+            "max_abs": 0.02921738576068611,
+            "rmse": 0.0028582717433266536,
+            "mean_abs": 0.0007111162563434482
+          },
+          "qvel": {
+            "max_abs": 0.8026882269337534,
+            "rmse": 0.09075467818791848,
+            "mean_abs": 0.026009970124268166
+          },
+          "sensordata": {
+            "max_abs": 4.186557769775391,
+            "rmse": 0.18646349547932334,
+            "mean_abs": 0.022873115537342906
+          }
+        },
+        "warp_cuda_vs_warp_cpu/pd_hold/100": {
+          "qpos": {
+            "max_abs": 0.5139522552490234,
+            "rmse": 0.044272531152019456,
+            "mean_abs": 0.008183520479817942
+          },
+          "qvel": {
+            "max_abs": 3.6772842407226562,
+            "rmse": 0.19996973318546338,
+            "mean_abs": 0.06383149181240878
+          },
+          "sensordata": {
+            "max_abs": 25.525177508592606,
+            "rmse": 0.41569546487927406,
+            "mean_abs": 0.04308692753393
+          }
+        },
+        "warp_cpu_vs_native_mujoco/pd_hold/100": {
+          "qpos": {
+            "max_abs": 2.043694611608213,
+            "rmse": 0.4273086396346676,
+            "mean_abs": 0.1580313161385294
+          },
+          "qvel": {
+            "max_abs": 19.605610358865675,
+            "rmse": 1.5027436945547399,
+            "mean_abs": 0.6467335588345906
+          },
+          "sensordata": {
+            "max_abs": 29.53584909439087,
+            "rmse": 1.1573046183662974,
+            "mean_abs": 0.36986859152153495
+          }
+        },
+        "warp_cuda_vs_warp_cpu/pd_hold/500": {
+          "qpos": {
+            "max_abs": 9.989659309387207,
+            "rmse": 0.9723612733162172,
+            "mean_abs": 0.2677128704639285
+          },
+          "qvel": {
+            "max_abs": 38.785251542925835,
+            "rmse": 2.382341936638709,
+            "mean_abs": 0.7641397105258825
+          },
+          "sensordata": {
+            "max_abs": 38.6014002263546,
+            "rmse": 1.586658107684428,
+            "mean_abs": 0.40611124709676344
+          }
+        },
+        "warp_cpu_vs_native_mujoco/pd_hold/500": {
+          "qpos": {
+            "max_abs": 5.634075853743314,
+            "rmse": 1.1610345446321475,
+            "mean_abs": 0.5513866968986255
+          },
+          "qvel": {
+            "max_abs": 44.755342542927046,
+            "rmse": 2.2449690644199585,
+            "mean_abs": 0.7258241902212991
+          },
+          "sensordata": {
+            "max_abs": 44.12548828125,
+            "rmse": 1.5730157790282522,
+            "mean_abs": 0.49985090349510447
+          }
+        }
+      },
+      "t1_wheel_drive": {
+        "warp_cuda_vs_warp_cpu/wheel_spin/20": {
+          "qpos": {
+            "max_abs": 9.441375732421875e-05,
+            "rmse": 1.0951368751522299e-05,
+            "mean_abs": 3.314008323026688e-06
+          },
+          "qvel": {
+            "max_abs": 0.0045166015625,
+            "rmse": 0.0003405559183957695,
+            "mean_abs": 9.09802527166903e-05
+          },
+          "sensordata": {
+            "max_abs": 0.004486083984375,
+            "rmse": 0.000245176401731776,
+            "mean_abs": 4.5854938999300114e-05
+          }
+        },
+        "warp_cpu_vs_native_mujoco/wheel_spin/20": {
+          "qpos": {
+            "max_abs": 0.030428152022039967,
+            "rmse": 0.001713588178567186,
+            "mean_abs": 0.00020483468255975816
+          },
+          "qvel": {
+            "max_abs": 5.4631961512306475,
+            "rmse": 0.3082631276424118,
+            "mean_abs": 0.029908687197394198
+          },
+          "sensordata": {
+            "max_abs": 5.461944580078125,
+            "rmse": 0.18391054518328942,
+            "mean_abs": 0.012269532433671477
+          }
+        },
+        "warp_cuda_vs_warp_cpu/wheel_spin/100": {
+          "qpos": {
+            "max_abs": 1592.089599609375,
+            "rmse": 135.84898299742576,
+            "mean_abs": 20.592297584084484
+          },
+          "qvel": {
+            "max_abs": 2869.5357880592346,
+            "rmse": 394.7927981924469,
+            "mean_abs": 75.16940107476408
+          },
+          "sensordata": {
+            "max_abs": 2871.8131704330444,
+            "rmse": 245.3614964674792,
+            "mean_abs": 33.48774546310215
+          }
+        },
+        "warp_cpu_vs_native_mujoco/wheel_spin/100": {
+          "qpos": {
+            "max_abs": 1122.8722578813326,
+            "rmse": 135.51304041900693,
+            "mean_abs": 26.576057503939445
+          },
+          "qvel": {
+            "max_abs": 2982.319251234408,
+            "rmse": 306.5526681069763,
+            "mean_abs": 58.98755568549319
+          },
+          "sensordata": {
+            "max_abs": 2978.9570922851562,
+            "rmse": 196.92264331719016,
+            "mean_abs": 30.23816535599434
+          }
+        },
+        "warp_cuda_vs_warp_cpu/wheel_spin/500": {
+          "qpos": {
+            "max_abs": 7910.20556640625,
+            "rmse": 1425.380542636676,
+            "mean_abs": 336.51069992232675
+          },
+          "qvel": {
+            "max_abs": 2869.5357880592346,
+            "rmse": 348.96166621210807,
+            "mean_abs": 73.15911409590184
+          },
+          "sensordata": {
+            "max_abs": 7910.29541015625,
+            "rmse": 881.705341626564,
+            "mean_abs": 147.27478312420968
+          }
+        },
+        "warp_cpu_vs_native_mujoco/wheel_spin/500": {
+          "qpos": {
+            "max_abs": 8954.63856363689,
+            "rmse": 1522.7108806747349,
+            "mean_abs": 367.91487137185374
+          },
+          "qvel": {
+            "max_abs": 2982.319251234408,
+            "rmse": 411.11731341987837,
+            "mean_abs": 113.41061279444357
+          },
+          "sensordata": {
+            "max_abs": 8950.59912109375,
+            "rmse": 947.2781723240124,
+            "mean_abs": 172.53121119869982
+          }
+        }
+      },
+      "t1_mode_transition_adversarial": {
+        "warp_cuda_vs_warp_cpu/adversarial/20": {
+          "qpos": {
+            "max_abs": 0.08123362064361572,
+            "rmse": 0.011781576071902796,
+            "mean_abs": 0.0043731262777804486
+          },
+          "qvel": {
+            "max_abs": 2.305211067199707,
+            "rmse": 0.3204252925711281,
+            "mean_abs": 0.11919933023513295
+          },
+          "sensordata": {
+            "max_abs": 3.870631694793701,
+            "rmse": 0.30420499519486427,
+            "mean_abs": 0.06769385994324191
+          }
+        },
+        "warp_cpu_vs_native_mujoco/adversarial/20": {
+          "qpos": {
+            "max_abs": 0.8135233045372843,
+            "rmse": 0.07042618430570396,
+            "mean_abs": 0.01412344232434224
+          },
+          "qvel": {
+            "max_abs": 9.747748099158116,
+            "rmse": 1.1034133828159962,
+            "mean_abs": 0.33618951362962185
+          },
+          "sensordata": {
+            "max_abs": 9.79296875,
+            "rmse": 0.7771594342272935,
+            "mean_abs": 0.1577533061502969
+          }
+        },
+        "warp_cuda_vs_warp_cpu/adversarial/100": {
+          "qpos": {
+            "max_abs": 521.6266784667969,
+            "rmse": 67.05776687758778,
+            "mean_abs": 13.508869418579353
+          },
+          "qvel": {
+            "max_abs": 1300.6959228515625,
+            "rmse": 132.21554549562558,
+            "mean_abs": 29.782610510501254
+          },
+          "sensordata": {
+            "max_abs": 1304.203125,
+            "rmse": 87.71398096863298,
+            "mean_abs": 15.808158088239253
+          }
+        },
+        "warp_cpu_vs_native_mujoco/adversarial/100": {
+          "qpos": {
+            "max_abs": 832.7530088084073,
+            "rmse": 93.88402974889617,
+            "mean_abs": 15.741356411533513
+          },
+          "qvel": {
+            "max_abs": 1834.9405107737853,
+            "rmse": 162.14304607899402,
+            "mean_abs": 35.44135683994029
+          },
+          "sensordata": {
+            "max_abs": 1835.0264892578125,
+            "rmse": 111.10406613662256,
+            "mean_abs": 18.5090300044417
+          }
+        },
+        "warp_cuda_vs_warp_cpu/adversarial/500": {
+          "qpos": {
+            "max_abs": 4011.44189453125,
+            "rmse": 437.6516142047231,
+            "mean_abs": 100.82871230391663
+          },
+          "qvel": {
+            "max_abs": 1657.5789794921875,
+            "rmse": 203.89332528547723,
+            "mean_abs": 55.651416329847464
+          },
+          "sensordata": {
+            "max_abs": 4009.82763671875,
+            "rmse": 289.1799288617269,
+            "mean_abs": 56.57337407851995
+          }
+        },
+        "warp_cpu_vs_native_mujoco/adversarial/500": {
+          "qpos": {
+            "max_abs": 4002.3343316954474,
+            "rmse": 592.6843249440269,
+            "mean_abs": 139.1914244555154
+          },
+          "qvel": {
+            "max_abs": 2789.9916544135326,
+            "rmse": 221.1075235180328,
+            "mean_abs": 57.332267252269446
+          },
+          "sensordata": {
+            "max_abs": 4002.297119140625,
+            "rmse": 379.5337712277996,
+            "mean_abs": 71.02991836456366
+          }
+        }
+      }
+    },
+    "d5": {
+      "providers": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "active_cuda_ep": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "batches": {
+        "1": {
+          "torch_cpu_vs_cuda": {
+            "max_abs": 5.960464477539063e-08,
+            "rmse": 3.0816183966831284e-08,
+            "mean_abs": 2.394829477582659e-08
+          },
+          "CPUExecutionProvider": {
+            "max_abs": 1.1920928955078125e-07,
+            "rmse": 6.166452675032187e-08,
+            "mean_abs": 4.842877388000488e-08
+          },
+          "CUDAExecutionProvider": {
+            "max_abs": 8.940696716308594e-08,
+            "rmse": 3.469009162641479e-08,
+            "mean_abs": 2.394829477582659e-08
+          },
+          "ort_cpu_vs_cuda": {
+            "max_abs": 1.1175870895385742e-07,
+            "rmse": 5.834400650577012e-08,
+            "mean_abs": 4.789658955165318e-08
+          }
+        },
+        "2": {
+          "torch_cpu_vs_cuda": {
+            "max_abs": 6.705522537231445e-08,
+            "rmse": 3.191636581532308e-08,
+            "mean_abs": 2.6675739458629063e-08
+          },
+          "CPUExecutionProvider": {
+            "max_abs": 1.7881393432617188e-07,
+            "rmse": 6.610703565010849e-08,
+            "mean_abs": 5.022489598819188e-08
+          },
+          "CUDAExecutionProvider": {
+            "max_abs": 7.450580596923828e-08,
+            "rmse": 3.4332850186464866e-08,
+            "mean_abs": 2.787315419742039e-08
+          },
+          "ort_cpu_vs_cuda": {
+            "max_abs": 1.7881393432617188e-07,
+            "rmse": 6.964400073826282e-08,
+            "mean_abs": 5.4282801491873604e-08
+          }
+        },
+        "63": {
+          "torch_cpu_vs_cuda": {
+            "max_abs": 1.4901161193847656e-07,
+            "rmse": 4.763527939428502e-08,
+            "mean_abs": 3.740231584664645e-08
+          },
+          "CPUExecutionProvider": {
+            "max_abs": 1.4901161193847656e-07,
+            "rmse": 3.388706390002343e-08,
+            "mean_abs": 2.690117865327805e-08
+          },
+          "CUDAExecutionProvider": {
+            "max_abs": 1.6391277313232422e-07,
+            "rmse": 4.847846045493101e-08,
+            "mean_abs": 3.779406264390535e-08
+          },
+          "ort_cpu_vs_cuda": {
+            "max_abs": 1.7881393432617188e-07,
+            "rmse": 4.93545973883962e-08,
+            "mean_abs": 3.871218620244067e-08
+          }
+        },
+        "64": {
+          "torch_cpu_vs_cuda": {
+            "max_abs": 2.2351741790771484e-07,
+            "rmse": 5.068604950065126e-08,
+            "mean_abs": 3.954482963308692e-08
+          },
+          "CPUExecutionProvider": {
+            "max_abs": 1.564621925354004e-07,
+            "rmse": 3.579845172577423e-08,
+            "mean_abs": 2.7861200838482806e-08
+          },
+          "CUDAExecutionProvider": {
+            "max_abs": 1.9371509552001953e-07,
+            "rmse": 5.231625192422614e-08,
+            "mean_abs": 4.066584681692932e-08
+          },
+          "ort_cpu_vs_cuda": {
+            "max_abs": 2.0116567611694336e-07,
+            "rmse": 5.322038561439541e-08,
+            "mean_abs": 4.154467855447105e-08
+          }
+        },
+        "129": {
+          "torch_cpu_vs_cuda": {
+            "max_abs": 1.7881393432617188e-07,
+            "rmse": 4.594614999427385e-08,
+            "mean_abs": 3.618247505867336e-08
+          },
+          "CPUExecutionProvider": {
+            "max_abs": 1.4901161193847656e-07,
+            "rmse": 3.619715682243871e-08,
+            "mean_abs": 2.818372397624773e-08
+          },
+          "CUDAExecutionProvider": {
+            "max_abs": 2.086162567138672e-07,
+            "rmse": 5.07323827560986e-08,
+            "mean_abs": 3.965276036646675e-08
+          },
+          "ort_cpu_vs_cuda": {
+            "max_abs": 1.7881393432617188e-07,
+            "rmse": 5.0355371937177905e-08,
+            "mean_abs": 3.973823473897091e-08
+          }
+        }
+      }
+    },
+    "d6_and_s08": {
+      "d6_invariants": {
+        "d1_all_finite": true,
+        "batch1_vs_batch64_slice_diff": {
+          "max_abs": 3.725290298461914e-08,
+          "rmse": 2.1886788183948416e-08,
+          "mean_abs": 1.955777406692505e-08
+        },
+        "reset_xquat_unit_norm_max_err": 1.1920928955078125e-07,
+        "actuator_limits_verified": true
+      },
+      "s08_gpu_throughput": {
+        "env_sweep": {
+          "64": {
+            "warmup_steps": 5,
+            "measured_steps": 20,
+            "wall_s": 1.1256497614085674,
+            "env_steps_per_sec": 1137.121015686343,
+            "physics_steps_per_sec": 11371.210156863432,
+            "peak_vram_mib": 18.95166015625
+          },
+          "256": {
+            "warmup_steps": 10,
+            "measured_steps": 30,
+            "wall_s": 2.373516019433737,
+            "env_steps_per_sec": 3235.7059893921682,
+            "physics_steps_per_sec": 32357.059893921683,
+            "peak_vram_mib": 19.5771484375
+          },
+          "1024": {
+            "warmup_steps": 10,
+            "measured_steps": 50,
+            "wall_s": 4.630313064903021,
+            "env_steps_per_sec": 11057.56765953629,
+            "physics_steps_per_sec": 110575.6765953629,
+            "peak_vram_mib": 22.0791015625
+          },
+          "4096": {
+            "warmup_steps": 50,
+            "measured_steps": 200,
+            "wall_s": 63.6129359267652,
+            "env_steps_per_sec": 12877.883846504259,
+            "physics_steps_per_sec": 128778.83846504259,
+            "peak_vram_mib": 35.0869140625
+          }
+        }
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/checkpoint.pt",
+      "sha256": "f5998578d8622fb59883f8dacd4f8443b17e887ca54141eacfdbf0da0c7f1a17",
+      "bytes": 1570485
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d1_op_isolated.npz",
+      "sha256": "b8324372676206dcf6c181940b3e2f196b6f964c2da85332c5112ca6d8e7fce0",
+      "bytes": 127238
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cuda.npz",
+      "sha256": "5f5e5971ff4ea757fd0e564002bb69f7020cfb166f6223b0bae7a2f873965391",
+      "bytes": 1180
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_warp_cpu.npz",
+      "sha256": "3e281f04dc30342ce7682f7eb95221d6fc04c69e9ce3656db7342aacc3419361",
+      "bytes": 1181
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/reset_native_mujoco.npz",
+      "sha256": "2d86193a5c0d49e65cfe9863d4271a7214e1890570a779ae2ddf6a92ca083864",
+      "bytes": 1279
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d2_ppo_short_update.npz",
+      "sha256": "4b9624f0e97201080a012ad633ae27442a3bb543d9c2844858cad04033b50ae6",
+      "bytes": 19153419
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_torques.npz",
+      "sha256": "181c74d41c46d4ac24fa0a10a5c8b1376b90f4a54ffa1ba9dc7851a19252af37",
+      "bytes": 268
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cuda_500.npz",
+      "sha256": "dc0c802188c0c9bb8d28f2be5ee8197dfb862cca62b4443a43a8c92396079247",
+      "bytes": 159800
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_warp_cpu_500.npz",
+      "sha256": "973db68df76a1ac9c64bdb599bd7061fbb7067a34751dd056ba2dc48dab6c05c",
+      "bytes": 159543
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/zero_native_mujoco_500.npz",
+      "sha256": "3a54d8c8560dd6e04f35552f757533d9a93645e3960ddbe47ecae5e81bbe064f",
+      "bytes": 228546
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_torques.npz",
+      "sha256": "1f9ed47d3ee7c7de9ea54a5b3885da138b89342a549f979c0a44e0d5fe5599c5",
+      "bytes": 8121
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cuda_500.npz",
+      "sha256": "9cc41dfd282ccad40edff650d916e6b34b72de09463cce15d5c2b04cf312ece5",
+      "bytes": 192717
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_warp_cpu_500.npz",
+      "sha256": "e303a651ec3ac8b2c22911861469231f5a915290d3263d7d1879b9f222e11136",
+      "bytes": 192050
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_quadruped_stand/pd_hold_native_mujoco_500.npz",
+      "sha256": "d2db8d378365ccd67ca79bd966a9b6fa182a4495d14b1307712c574a24d6022d",
+      "bytes": 258537
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_torques.npz",
+      "sha256": "543eba3db3a5d109bad38e15d7da3833bbb732c8ef194a354ab26c476f285a16",
+      "bytes": 12210
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cuda_500.npz",
+      "sha256": "4aa9a250e8f25a8863e668d087f48cb2f631848a5eaf7f8f3630dc4569649f6b",
+      "bytes": 202900
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_warp_cpu_500.npz",
+      "sha256": "a91674b687f7307cb5682f3595da8129511ce1e93640586a26b1c4fe6214150b",
+      "bytes": 200636
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_wheel_drive/wheel_spin_native_mujoco_500.npz",
+      "sha256": "b00cb936c64d2e34bb20c4b5f234afdbcc0449a0bfb04e7432daf4141b51a7e8",
+      "bytes": 269125
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_torques.npz",
+      "sha256": "3024293d6073660fecd910fc46e16e3b9c099d214acb0026e88fbb7188492c94",
+      "bytes": 26182
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cuda_500.npz",
+      "sha256": "c723d2fe4c6807b2082ca0c2690010ed50edd31938b07a6bc006576e6f39a72b",
+      "bytes": 229611
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_warp_cpu_500.npz",
+      "sha256": "371f8eb6b9e2eaa3c1e04d5614941f987a17febb0732b6a8989ccb9094745593",
+      "bytes": 229819
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/dynamics/t1_mode_transition_adversarial/adversarial_native_mujoco_500.npz",
+      "sha256": "e8add3cee57d53051bb32c549f4f8a29373af71cef0434621a8558650001c797",
+      "bytes": 295865
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/policy.onnx",
+      "sha256": "809e999743707a1e34c710baa0b37e4a7c429697dc8e0ca8aded9bade634c0dd",
+      "bytes": 787568
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d5_onnx_export.npz",
+      "sha256": "f6d12ead156af7523e22d49b1e91f4af52826e21cd944445bec40b5b37ef89dc",
+      "bytes": 115374
+    },
+    {
+      "path": "golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/d6_invariants_and_s08_perf.json",
+      "sha256": "53f07f87a4e5249fb5aa32e2ec1c6b11d8a97966679685f440a1e94796a79af1",
+      "bytes": 1411
+    }
+  ]
+}

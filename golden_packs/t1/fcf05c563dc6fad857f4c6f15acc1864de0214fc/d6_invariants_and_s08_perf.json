@@ -1,0 +1,48 @@
+{
+  "d6_invariants": {
+    "d1_all_finite": true,
+    "batch1_vs_batch64_slice_diff": {
+      "max_abs": 3.725290298461914e-08,
+      "rmse": 2.1886788183948416e-08,
+      "mean_abs": 1.955777406692505e-08
+    },
+    "reset_xquat_unit_norm_max_err": 1.1920928955078125e-07,
+    "actuator_limits_verified": true
+  },
+  "s08_gpu_throughput": {
+    "env_sweep": {
+      "64": {
+        "warmup_steps": 5,
+        "measured_steps": 20,
+        "wall_s": 1.1256497614085674,
+        "env_steps_per_sec": 1137.121015686343,
+        "physics_steps_per_sec": 11371.210156863432,
+        "peak_vram_mib": 18.95166015625
+      },
+      "256": {
+        "warmup_steps": 10,
+        "measured_steps": 30,
+        "wall_s": 2.373516019433737,
+        "env_steps_per_sec": 3235.7059893921682,
+        "physics_steps_per_sec": 32357.059893921683,
+        "peak_vram_mib": 19.5771484375
+      },
+      "1024": {
+        "warmup_steps": 10,
+        "measured_steps": 50,
+        "wall_s": 4.630313064903021,
+        "env_steps_per_sec": 11057.56765953629,
+        "physics_steps_per_sec": 110575.6765953629,
+        "peak_vram_mib": 22.0791015625
+      },
+      "4096": {
+        "warmup_steps": 50,
+        "measured_steps": 200,
+        "wall_s": 63.6129359267652,
+        "env_steps_per_sec": 12877.883846504259,
+        "physics_steps_per_sec": 128778.83846504259,
+        "peak_vram_mib": 35.0869140625
+      }
+    }
+  }
+}

@@ -2,9 +2,14 @@
   "d6_invariants": {
     "d1_all_finite": true,
     "batch1_vs_batch64_slice_diff": {
-      "max_abs": 5.960464477539063e-08,
-      "rmse": 2.5557821498953266e-08,
-      "mean_abs": 2.01504338871349e-08
+      "max_abs": 1.6689300537109375e-06,
+      "rmse": 6.000125399324382e-07,
+      "mean_abs": 4.280697215687145e-07
+    },
+    "init_batch1_vs_batch64_slice_diff": {
+      "max_abs": 8.195638656616211e-08,
+      "rmse": 4.137077787826076e-08,
+      "mean_abs": 3.378160975196145e-08
     },
     "reset_xquat_unit_norm_max_err": 1.1920928955078125e-07
   },
@@ -13,34 +18,34 @@
       "64": {
         "warmup_steps": 5,
         "measured_steps": 20,
-        "wall_s": 0.786641851067543,
-        "env_steps_per_sec": 1627.169973556487,
-        "physics_steps_per_sec": 16271.699735564871,
-        "peak_vram_mib": 26.26171875
+        "wall_s": 0.5468667112290859,
+        "env_steps_per_sec": 2340.6069042366703,
+        "physics_steps_per_sec": 23406.069042366704,
+        "peak_vram_mib": 28.939453125
       },
       "256": {
         "warmup_steps": 10,
         "measured_steps": 30,
-        "wall_s": 1.211429312825203,
-        "env_steps_per_sec": 6339.618761650476,
-        "physics_steps_per_sec": 63396.18761650476,
-        "peak_vram_mib": 29.30517578125
+        "wall_s": 0.8475078083574772,
+        "env_steps_per_sec": 9061.863412072058,
+        "physics_steps_per_sec": 90618.63412072058,
+        "peak_vram_mib": 31.98291015625
       },
       "1024": {
         "warmup_steps": 10,
         "measured_steps": 50,
-        "wall_s": 2.2248090654611588,
-        "env_steps_per_sec": 23013.21079406302,
-        "physics_steps_per_sec": 230132.1079406302,
-        "peak_vram_mib": 37.58740234375
+        "wall_s": 1.5033951848745346,
+        "env_steps_per_sec": 34056.24849348768,
+        "physics_steps_per_sec": 340562.4849348768,
+        "peak_vram_mib": 40.26513671875
       },
       "4096": {
         "warmup_steps": 50,
         "measured_steps": 200,
-        "wall_s": 13.900022644549608,
-        "env_steps_per_sec": 58935.155787046126,
-        "physics_steps_per_sec": 589351.5578704613,
-        "peak_vram_mib": 69.87353515625
+        "wall_s": 8.928865291178226,
+        "env_steps_per_sec": 91747.38035407194,
+        "physics_steps_per_sec": 917473.8035407194,
+        "peak_vram_mib": 70.23046875
       }
     }
   }
