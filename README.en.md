@@ -94,6 +94,17 @@ See `datasets/README.md` for details.
 - Issue/PR flow uses a **temporary fork**: `ag-cli repo fork` → modify → PR → delete fork after merge
 - In progress: AtomGit `QyroTech/primebot_rl_mjlab#1,#2` & GitHub `QyroTech/qyro_rl_mjlab#1` + PR `#2`
 
+## 2026-12-27 Milestone Summary (RTX 5090 + Ascend 910B)
+
+- **Frozen 6D GPU GoldenPacks (RTX 5090 / CUDA 12.8 / `allow_tf32=False` / Zero-Fallback `CUDAExecutionProvider`)**:
+  - **Q1** ([`golden_packs/q1/c03c9c76...`](golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6/GPU_REPORT.md)): `44` manifest artifacts covering official `model_30000.pt`, random-init baseline, all `4` published ONNX models, and `S08 = 91,747.38 env_steps/s` (`4096 envs`).
+  - **T1** ([`golden_packs/t1/fcf05c56...`](golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/GPU_REPORT.md)): `25` artifacts grounded on official `QyroTech/qyro-t1-urdf` @ `fcf05c56` (`T1-V2.xml` 14-DoF wheel-legged), `S08 = 12,877.88 env_steps/s` (`4096 envs`).
+- **Ascend 910B Offline Adaptation (`Ascend910_9382` / CANN 9.2.0 / Stages N3–N5)**:
+  - Repaired `benchmark/acl_om_infer.py` and passed all Q1 (`6` models, `max_abs <= 2.29e-5`) and T1 (`5` batches, `max_abs <= 2.41e-7`) ONNX → ATC (`must_keep_origin_dtype`) → ACL OM hardware parity gates.
+  - Generalized physics operators across Q1/T1; accelerated T1 hybrid CPU C++/OpenMP rollout from `1,644.13` to `10,110.54 env-steps/s` (`2304 envs`, bit-exact against serial `mj_step`).
+  - Verified 20-iter real 910B PPO training → ONNX export → ATC OM closed-loop inference (`max_abs = 8.34e-7`).
+  - **Open N6 Blocker**: Full NPU contact/constraint solver parity (`efc_R` regularization, friction cone, T1 `wheel-spin` frame-500 non-finite output) remains honestly `BLOCKED`; see [`reports/N5_PERFORMANCE_CONTACT_2026-12-27.md`](reports/N5_PERFORMANCE_CONTACT_2026-12-27.md).
+
 ## License
 
 Original code in this repository is Apache-2.0. Official Q1 assets (MJCF/URDF/motion) follow their own repository terms; this repository only references them and does not redistribute them.

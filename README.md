@@ -93,6 +93,17 @@ q1-ascend-physics-bench --output reports/physics_benchmark.json
 - 当前进行中：AtomGit `QyroTech/primebot_rl_mjlab#1,#2` & GitHub `QyroTech/qyro_rl_mjlab#1` + PR `#2`（vendor-neutral device/benchmark/parity bundle）
 - AtomGit 是唯一开发主仓；GitHub `GewisLab/*` 由 GitHub Actions 定期镜像；官方 `QyroTech/*` PR/Issue 仅由 Maintainer 控制面提交。
 
+## 2026-12-27 阶段成果总览（RTX 5090 + Ascend 910B）
+
+- **GPU 冻结 6D 黄金参考包（RTX 5090 / CUDA 12.8 / `allow_tf32=False` / 零回退 `CUDAExecutionProvider`）**：
+  - **Q1**（[`golden_packs/q1/c03c9c76...`](golden_packs/q1/c03c9c76358d2a75c425200f4cef80fd4f02e8a6/GPU_REPORT.md)）：`44` 个清单元件，涵盖官方 `model_30000.pt`、随机初始化权重、全部 `4` 份官方发布 ONNX，及 `4096 envs = 91,747.38 env_steps/s`。
+  - **T1**（[`golden_packs/t1/fcf05c56...`](golden_packs/t1/fcf05c563dc6fad857f4c6f15acc1864de0214fc/GPU_REPORT.md)）：基于官方 `QyroTech/qyro-t1-urdf` @ `fcf05c56`（`T1-V2.xml` 14-DoF 轮腿），`25` 个清单元件，`4096 envs = 12,877.88 env_steps/s`。
+- **昇腾 910B 离线适配（`Ascend910_9382` / CANN 9.2.0 / 阶段 N3 + N4 + N5）**：
+  - 修复 `benchmark/acl_om_infer.py` 并全部通过 Q1（`6` 组 ONNX/OM，`max_abs <= 2.29e-5`）与 T1（`5` 个 batch，`max_abs <= 2.41e-7`）实卡 ATC OM 推理精度门禁（`--precision_mode=must_keep_origin_dtype`）。
+  - 完成 Q1/T1 维度泛化 `FK`/`RNEA`/`Mass`/`GAE`/`ObsNormalizer` 910B 算子校验；T1 `2304 envs` 从 `1,644.13` 提升至 `10,110.54 env-steps/s`（C++/OpenMP 位级对账）。
+  - 完成 910B 短程真实 PPO（20 iterations → ONNX → ATC OM 实卡误差 `8.34e-7`）。
+  - **已知未解决阻塞（N6 待攻关）**：完整多体接触约束（`efc_R` 正则化、摩擦锥、`T1 wheel-spin` 第 500 步数值发散）尚未通过 20/100/500 步精度门禁，详见 [`reports/N5_PERFORMANCE_CONTACT_2026-12-27.md`](reports/N5_PERFORMANCE_CONTACT_2026-12-27.md)。
+
 ## 许可
 
 本仓库的原创代码采用 Apache-2.0。Q1 官方资产（MJCF/URDF/motion）遵守各自仓库
